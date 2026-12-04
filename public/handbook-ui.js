@@ -81,7 +81,16 @@ function initHandbook(sections) {
     fitAllCompactBadges();
   });
 
-  function decorateItem(el, { slot, pc, mb, fmt, sm, pcRatio, mbRatio }) {
+  function decorateItem(el, spec) {
+    var slot = spec.slot;
+    var pc = spec.pc;
+    var mb = spec.mb;
+    var fmt = spec.fmt;
+    var sm = spec.sm;
+    var pcRatio = spec.pcRatio;
+    var mbRatio = spec.mbRatio;
+    var sourceLabel = spec.sourceLabel || 'US source';
+    var copyTitle = spec.copyTitle || 'Click to copy US source sizes and aspect ratios';
     if (!el || el.querySelector(':scope > .hb-spec-box')) return;
     if (window.getComputedStyle(el).position === 'static') {
       el.style.position = 'relative';
@@ -90,10 +99,10 @@ function initHandbook(sections) {
     var box = document.createElement('div');
     box.className = 'hb-spec-box' + (sm ? ' hb-spec-box--sm' : '');
     var desktopRatio = pcRatio || formatAspectRatio(pc);
-    var mobileRatio = mbRatio || formatAspectRatio(mb);
-    box.title = 'Click to copy US source sizes and aspect ratios';
+    var mobileRatio = mb ? (mbRatio || formatAspectRatio(mb)) : '';
+    box.title = copyTitle;
     box.innerHTML =
-      '<div class="hb-spec-slot"><span>' + slot + '</span><span class="hb-spec-fmt">US source' +
+      '<div class="hb-spec-slot"><span>' + slot + '</span><span class="hb-spec-fmt">' + sourceLabel +
       (sm ? '' : ' · ' + fmt) + '</span></div>' +
       specLine('Desktop', pc, desktopRatio) +
       (mb ? specLine('Mobile', mb, mobileRatio) : '');
@@ -154,7 +163,7 @@ function initHandbook(sections) {
     if (jumpSelect && !isEmbed) {
       var opt = document.createElement('option');
       opt.value = tagId;
-      opt.textContent = cfg.id + ' · ' + cfg.name;
+      opt.textContent = cfg.jumpLabel || (cfg.id + ' · ' + cfg.name);
       jumpSelect.add(opt, jumpSelect.querySelector('[data-hb-extra]'));
     }
 

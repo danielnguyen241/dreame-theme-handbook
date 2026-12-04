@@ -525,6 +525,8 @@ function g1BuildTable() {
   }
 }
 
+if (window.g1CmsBlocks) g1MountCmsHandbook();
+else if (g1Sections[0] && g1Sections[0].module) {
 g1BuildPreview();
 mountG1Controls(g1Stage);
 const g1Configs = g1Sections.map((section, index) => {
@@ -867,4 +869,5 @@ for (const [index, section] of g1Sections.entries()) {
       requestAnimationFrame(() => scrollToHandbookSection(tag));
     }, { once: true });
   }
+}
 }
