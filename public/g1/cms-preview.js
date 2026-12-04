@@ -715,6 +715,22 @@ function g1PlusButton() {
   return g1Live('+', 'span', 'g1-meta-plus');
 }
 
+function g1EntryCluster(name, more, withPlus = true) {
+  const cluster = g1Node('div', '', 'g1-meta-cluster');
+  const chip = g1Node('span', '', 'g1-meta-product');
+  chip.title = name;
+  chip.append(g1Node('span', '', 'g1-meta-thumb g1-meta-thumb--entry'), g1Live(name, 'span', 'is-cut'));
+  cluster.append(chip);
+  if (more > 0) {
+    const button = g1Node('button', 'Show ' + more + ' more', 'g1-meta-more');
+    button.type = 'button';
+    button.translate = false;
+    cluster.append(button);
+  }
+  if (withPlus) cluster.append(g1PlusButton());
+  return cluster;
+}
+
 function g1CmsMetafieldsView() {
   const section = g1Node('section', '', 'g3 g3-section g3-light-panel g1-block');
   section.id = 'g1-meta';
@@ -761,7 +777,11 @@ function g1CmsMetafieldsView() {
     'Tự làm sạch trạm sạc|√3° generation', 'Giá Online|24490000', 'Giá Offline|22490000', 'Bnundle Gift|Floor cleaner 1L',
   ]) specRest.append(g1APill(line));
   moreSpecs.addEventListener('click', () => { specRest.hidden = !specRest.hidden; });
-  specs.append(moreSpecs, g1PlusButton(), specRest);
+  const clearSpecs = g1Node('button', '×', 'g1-meta-clear');
+  clearSpecs.type = 'button';
+  clearSpecs.translate = false;
+  clearSpecs.setAttribute('aria-label', 'Clear');
+  specs.append(moreSpecs, g1PlusButton(), clearSpecs, specRest);
   card.append(g1MetaRow('[PDP] Thông số kỹ thuật', specs));
 
   const file = g1Node('span', '', 'g1-meta-file');
@@ -804,24 +824,50 @@ function g1CmsMetafieldsView() {
   card.append(g1MetaRow('[Filter] Trạm sạc', dock));
   card.append(g1MetaRow('[Filter] Chổi chính', g1APill('Chổi đôi chống rối')));
 
-  const rest = [
-    ['[Filter] Giẻ lau', g1APill('Giẻ lau xoay')],
-    ['[Filter] Lực hút', g1APill('≥ 20.000Pa')],
-    ['[Filter] Xoè chổi cạnh', g1APill('Có')],
-    ['[Filter] Lau sàn nước nóng', g1APill('Không')],
-    ['[Filter] Loại sàn phù hợp', g1APill('Sàn gỗ')],
-    ['[Filter] Chế độ lau sàn', g1AddPill()],
-    ['[Filter] Cuộn lăn tràn viền', g1AddPill()],
-    ['[Filter] Ngã phẳng 180 độ', g1AddPill()],
-    ['[Filter] Chống rối, cắt tóc', g1AddPill()],
-    ['[Filter] Diện tích', g1AddPill()],
-    ['[Filter] Bộ lọc', g1AddPill()],
-    ['[PDP] Ẩn nút cuộn trang', g1AddPill()],
-    ['[PDP] Ẩn nút Zalo', g1AddPill()],
-    ['[PDP] Ẩn nút Messenger', g1AddPill()],
-    ['[PDP] Ẩn nút Rewards', g1AddPill()],
+  card.append(g1MetaRow('[Filter] Giẻ lau', g1APill('Giẻ lau xoay')));
+  card.append(g1MetaRow('[Filter] Lực hút', g1APill('≥ 20.000Pa')));
+  card.append(g1MetaRow('[Filter] Xoè chổi cạnh', g1APill('Có')));
+  card.append(g1MetaRow('[Filter] Lau sàn nước nóng', g1APill('Không')));
+  card.append(g1MetaRow('[Filter] Loại sàn phù hợp', g1APill('Sàn gỗ')));
+  for (const label of ['[Filter] Chế độ lau sàn', '[Filter] Cuộn lăn tràn viền', '[Filter] Ngã phẳng 180 độ', '[Filter] Chống rối, cắt tóc', '[Filter] Diện tích', '[Filter] Bộ lọc']) {
+    card.append(g1MetaRow(label, g1AddPill()));
+  }
+  const flagship = [
+    ['[Flagship] 1.1 Banner đầu trang', '[X60 Ultra, X50 Ultra] Khối media + chữ · Dreame X50 Ultra', 19],
+    ['[Flagship] 1.2 Lưới tính năng nổi bật', '[X60 Ultra, X50 Ultra] Lưới tính năng nổi bật · HyperStream™ DuoBrush chống rối tóc', 8],
+    ['[Flagship] 1.3 Chuyên gia nói gì', '[X60 Ultra, X50 Ultra, TP10] Chuyên gia nói gì · Max Tech', 2],
+    ['[Flagship] 1.4 Truyền thông nói gì', '[X60 Ultra, X50 Ultra] Truyền thông nói gì · featured-item-npspf0pt', 5],
+    ['[Flagship] 2.1 · 3.1 · 4.1 · 5.1 Video cuộn hiện chữ', '[X50 Ultra] Video cuộn hiện chữ · Công nghệ vượt chướng ngại vật đầu tiên – cho hiệu quả làm sạch tối ưu.', 3],
+    ['[Flagship] 2.2 Tab ghim cuộn 1', '[X60 Ultra, X50 Ultra] Tab ghim cuộn 1 · Vượt chướng ngại vật cao tới 6cm', 1],
+    ['[Flagship] 2.3 So sánh 2 media', '[X60 Ultra, X50 Ultra] So sánh 2 media · featured-item-hg436tyy', 1],
+    ['[Flagship] 2.4 · 2.6 · 2.7 · 3.2 · 3.3 · 4.2 · 4.4 · 5.2 · 5.4 · 5.7 · 5.9 Khối media + chữ', '[X60 Ultra, X50 Ultra] Khối media + chữ · Dreame X50 Ultra', 11],
+    ['[Flagship] 2.5 Tab ghim cuộn 2', '[X60 Ultra, X50 Ultra] Tab ghim cuộn 2 · Quét 360°', 1],
+    ['[Flagship] 3.4 Media dạng tab 1', '[X60 Ultra, X50 Ultra] Media dạng tab 1 · Chổi cao su có lông', 1],
+    ['[Flagship] 3.5 Ảnh trượt khi cuộn', '[X50 Ultra] Ảnh trượt khi cuộn · Vươn xa hơn với SideReach™', 0],
+    ['[Flagship] 3.6 Ảnh + chữ 2 cột', '[X60 Ultra, X50 Ultra] Ảnh + chữ 2 cột · Giữ chổi luôn khô ráo', 1],
+    ['[Flagship] 4.3 Accordion media 1', '[X60 Ultra, X50 Ultra] Accordion media 1 · Tự động giặt giẻ lau bằng nước nóng', 4],
+    ['[Flagship] 4.5 Accordion media 2', '[X60 Ultra, X50 Ultra] Accordion media 2 · Tùy chọn giặt lại giẻ lau*', 1],
+    ['[Flagship] 5.3 Media dạng tab 2', '[X60 Ultra, X50 Ultra] Media dạng tab 2 · Nâng miếng lau', 3],
+    ['[Flagship] 5.5 Carousel thẻ ảnh', '[X60 Ultra, X50 Ultra] Carousel thẻ ảnh · Làm sạch điểm bẩn linh hoạt', 4],
+    ['[Flagship] Carousel thẻ ảnh 2', '', -1],
+    ['[Flagship] 5.6 Media cuộn', '[X60 Ultra, X50 Ultra] Media cuộn · Né rèm cửa như chuyên gia', 2],
+    ['[Flagship] 5.8 Lưới thẻ ảnh', '[X50 Ultra] Lưới thẻ ảnh · Tương thích Apple Watch', 2],
+    ['[Flagship] 6.1 Trong hộp – Danh sách', '[X60 Ultra, X50 Ultra] Trong hộp · Robot hút bụi', 14],
   ];
-  for (const [label, control] of rest) card.append(g1MetaRow(label, control));
+  for (const [label, name, more] of flagship) {
+    card.append(g1MetaRow(label, more < 0 ? g1AddPill() : g1EntryCluster(name, more)));
+  }
+  const fileName = g1Node('span', '', 'g1-meta-file');
+  fileName.title = 'https://cdn.shopify.com/s/files/1/0738/3678/9830/files/x50-ultra-box-robot-base-station.png?v=1791544550';
+  fileName.append(g1Live('🖼', 'span'), g1Live('x50-ultra-box-robot-base-station.png', 'span'));
+  card.append(g1MetaRow('[Flagship] 6.1 Trong hộp – Ảnh tổng', fileName));
+  card.append(g1MetaRow('[Flagship] 6.1 Trong hộp – Tên ảnh tổng', g1APill('X50 Ultra')));
+  card.append(g1MetaRow('[Flagship] 6.2 Bảng thông số', g1EntryCluster('[X50 Ultra] Bảng thông số · X50 Ultra', 0, false)));
+  card.append(g1MetaRow('[Flagship] 6.3 So sánh model', g1EntryCluster('[X50 Ultra] So sánh model · X50 Ultra', 1)));
+  const remarks = g1Node('div', '', 'g1-meta-multiline');
+  remarks.append(g1Live('*Như chưa từng có: Trừ khi có ghi chú khác, các so sánh được thực hiện với sản phẩm thế hệ trước của chúng tôi, số liệu tính đến ngày ra mắt.', 'div'));
+  card.append(g1MetaRow('[Flagship] 6.4 Ghi chú', remarks));
+  card.append(g1MetaRow('[Flagship] 6.5 Câu hỏi thường gặp', g1EntryCluster('[X60 Ultra, X50 Ultra] Câu hỏi thường gặp · X50 Ultra có những nâng cấp chính nào so với X40 Ultra?', 4)));
 
   body.append(card);
   section.append(body);
@@ -1229,23 +1275,34 @@ function g1PolishEditorLabels() {
 function g1EditorIcon(kind) {
   const icon = g1Node('span', '', 'g1-editor-ico g1-editor-ico--' + kind);
   icon.setAttribute('aria-hidden', 'true');
-  icon.textContent = kind === 'link' ? '⧉' : kind === 'code' ? '</>' : kind === 'eye' ? '◌' : '▤';
+  const svg = {
+    section: '<svg viewBox="0 0 20 20" width="16" height="16"><path fill="currentColor" d="M3.5 4.5A1.5 1.5 0 0 1 5 3h10a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 15 17H5a1.5 1.5 0 0 1-1.5-1.5v-11zM5 5v2h10V5H5zm0 3.5V11h6V8.5H5zM5 12.5V15h10v-2.5H5z"/></svg>',
+    link: '<svg viewBox="0 0 20 20" width="16" height="16"><path fill="currentColor" d="M8.2 11.8a1 1 0 0 1 0-1.4l2.2-2.2a2.5 2.5 0 0 1 3.5 3.5l-1.1 1.1a1 1 0 1 1-1.4-1.4l1.1-1.1a.5.5 0 0 0-.7-.7L9.6 11.8a1 1 0 0 1-1.4 0zm3.6-3.6a1 1 0 0 1 0 1.4L9.6 11.8a2.5 2.5 0 1 1-3.5-3.5l1.1-1.1a1 1 0 1 1 1.4 1.4L7.5 9.7a.5.5 0 0 0 .7.7l2.2-2.2a1 1 0 0 1 1.4 0z"/></svg>',
+    code: '',
+    color: '<svg viewBox="0 0 20 20" width="16" height="16"><path fill="currentColor" d="M10 3.5c2.2 2.4 4 4.6 4 7.1a4 4 0 1 1-8 0c0-2.5 1.8-4.7 4-7.1z"/></svg>',
+    popup: '<svg viewBox="0 0 20 20" width="16" height="16"><path fill="currentColor" d="M4 4.5A1.5 1.5 0 0 1 5.5 3H11v2H5v10h10V9h2v6.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 15.5v-11zM12 3h5v5h-2V6.4l-3.8 3.8-1.4-1.4L13.6 5H12V3z"/></svg>',
+    drawer: '<svg viewBox="0 0 20 20" width="16" height="16"><path fill="currentColor" d="M3 4.5A1.5 1.5 0 0 1 4.5 3h11A1.5 1.5 0 0 1 17 4.5v11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 15.5v-11zM11 5v10h4V5h-4z"/></svg>',
+    cookie: '<svg viewBox="0 0 20 20" width="16" height="16"><path fill="currentColor" d="M10 3a7 7 0 1 0 6.3 10.1 3 3 0 0 1-3.4-3.4A7 7 0 0 0 10 3zm1.2 4.2a1 1 0 1 1-2 0 1 1 0 0 1 2 0zM7.5 9a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm-.2 3.2a1 1 0 1 1 0-2 1 1 0 0 1 0 2zM11 13.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>',
+    eye: '<svg viewBox="0 0 20 20" width="14" height="14"><path fill="currentColor" d="M3 3.7 16.3 17l-1.1 1.1-2.2-2.2A9 9 0 0 1 2.2 10a9 9 0 0 1 3.2-3.8L1.9 2.6 3 1.5zm7 3.2 4.6 4.6a4 4 0 0 0-4.6-4.6zM10 6a4 4 0 0 1 4 4c0 .3 0 .6-.1.9l2.4 2.4A9 9 0 0 0 17.8 10 9 9 0 0 0 8.7 5.2L10.6 7A4 4 0 0 1 10 6z"/></svg>',
+    chevron: '<svg viewBox="0 0 20 20" width="16" height="16"><path fill="currentColor" d="M7.2 4.7 12.5 10l-5.3 5.3-1.1-1.1L10.3 10 6.1 5.8z"/></svg>',
+  };
+  if (kind === 'code') {
+    icon.textContent = '</>';
+    return icon;
+  }
+  icon.innerHTML = svg[kind] || svg.section;
   return icon;
 }
 
 function g1EditorRow(name, href, children, icon) {
   const item = g1Node('div', '', 'g1-editor-sec' + (children ? ' is-branch' : ''));
   const bar = g1Node('div', '', 'g1-editor-sec__bar');
-  bar.append(g1EditorIcon(icon || 'section'));
-  const link = g1Node('a', name, 'g1-editor-sec__link');
-  link.href = href || '#g1-preview';
-  link.translate = false;
-  bar.append(link);
   if (children) {
     const toggle = g1Node('button', '', 'g1-editor-sec__toggle');
     toggle.type = 'button';
     toggle.setAttribute('aria-expanded', 'false');
     toggle.setAttribute('aria-label', name);
+    toggle.append(g1EditorIcon('chevron'));
     const blocks = g1Node('div', '', 'g1-editor-sec__blocks');
     blocks.hidden = true;
     toggle.addEventListener('click', () => {
@@ -1255,20 +1312,23 @@ function g1EditorRow(name, href, children, icon) {
     });
     bar.append(toggle);
     for (const child of children) {
-      const id = child[0];
-      const text = child[1];
-      const disabled = child[2];
-      const row = g1Node('a', '', 'g1-editor-block' + (disabled ? ' is-disabled' : ''));
-      row.href = '#' + id;
+      const row = g1Node('a', '', 'g1-editor-block' + (child[2] ? ' is-disabled' : ''));
+      row.href = '#' + child[0];
       row.translate = false;
-      if (disabled) row.append(g1EditorIcon('eye'));
-      row.append(g1Live(text, 'span'));
+      if (child[2]) row.append(g1EditorIcon('eye'));
+      row.append(g1Live(child[1], 'span'));
       blocks.append(row);
     }
     item.append(bar, blocks);
-    return item;
+  } else {
+    bar.append(g1Node('span', '', 'g1-editor-chevron-gap'));
+    item.append(bar);
   }
-  item.append(bar);
+  bar.append(g1EditorIcon(icon || 'section'));
+  const link = g1Node('a', name, 'g1-editor-sec__link');
+  link.href = href || '#g1-preview';
+  link.translate = false;
+  bar.append(link);
   return item;
 }
 
@@ -1298,15 +1358,17 @@ function g1BuildEditorSidebar() {
   list.append(g1EditorRow('Đánh giá khách hàng', '#g1-reviews', [['g1-reviews-widget', 'Judge.me review widget']], 'section'));
   list.append(g1AddSectionButton());
   aside.append(list);
-  const extra = g1Node('div', '', 'g1-editor-extra');
-  extra.append(g1Live('Footer Group', 'p', 'g1-editor-group'));
-  extra.append(g1AddSectionButton());
-  extra.append(g1EditorRow('Footer', '', [['g1-not-product', 'Không phải nội dung sản phẩm']], 'section'));
-  extra.append(g1EditorRow('Color swatches', '', [['g1-not-product', 'Không phải nội dung sản phẩm']], 'section'));
-  extra.append(g1EditorRow('Quick view popup', '', [['g1-not-product', 'Không phải nội dung sản phẩm']], 'section'));
-  extra.append(g1EditorRow('Quick add drawer', '', null, 'section'));
-  extra.append(g1EditorRow('Cookies banner', '', null, 'section'));
-  aside.append(extra);
+  const footer = g1Node('div', '', 'g1-editor-foot');
+  footer.append(g1Live('Footer Group', 'p', 'g1-editor-group'));
+  footer.append(g1AddSectionButton());
+  footer.append(g1EditorRow('Footer', '', [['g1-not-product', 'Không phải nội dung sản phẩm']], 'section'));
+  aside.append(footer);
+  const themeRows = g1Node('div', '', 'g1-editor-theme');
+  themeRows.append(g1EditorRow('Color swatches', '', [['g1-not-product', 'Không phải nội dung sản phẩm']], 'color'));
+  themeRows.append(g1EditorRow('Quick view popup', '', [['g1-not-product', 'Không phải nội dung sản phẩm']], 'popup'));
+  themeRows.append(g1EditorRow('Quick add drawer', '', null, 'drawer'));
+  themeRows.append(g1EditorRow('Cookies banner', '', null, 'cookie'));
+  aside.append(themeRows);
   const marker = g1Node('span');
   marker.id = 'g1-not-product';
   marker.hidden = true;
