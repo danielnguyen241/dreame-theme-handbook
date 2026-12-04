@@ -127,8 +127,8 @@ function g1CmsIntro(stage) {
     'h2',
   ));
   note.append(g1Bi(
-    'Theme Editor order: Thông tin sản phẩm Dreame, Menu sản phẩm, Mô tả (khi chưa có nội dung flagship), 1. Tổng quan through 6. Phụ kiện & Thông số, then Đánh giá khách hàng. Blocks 1.1–6.5 sit inside those six sections. Empty metafields hide the block. The theme crops images to the frame.',
-    'Thứ tự Theme Editor: Thông tin sản phẩm Dreame, Menu sản phẩm, Mô tả (khi chưa có nội dung flagship), 1. Tổng quan đến 6. Phụ kiện & Thông số, rồi Đánh giá khách hàng. Khối 1.1–6.5 nằm trong sáu section đó. Metafield trống thì khối ẩn. Theme cắt ảnh theo khung.',
+    'Open Jump to section, then Details on that block. The six tabs are 1. Tổng quan, 2. Vượt chướng ngại vật, 3. Làm sạch mạnh mẽ, 4. Trạm sạc đa năng, 5. Thông minh, 6. Phụ kiện & Thông số, then Đánh giá. The custom-liquid fallback (Mô tả khi chưa có nội dung flagship) is not its own row. It shows only when media_banners, feature_highlights, and media_features are all empty.',
+    'Mở Jump to section, rồi bấm Chi tiết của khối đó. Sáu tab là 1. Tổng quan, 2. Vượt chướng ngại vật, 3. Làm sạch mạnh mẽ, 4. Trạm sạc đa năng, 5. Thông minh, 6. Phụ kiện & Thông số, rồi Đánh giá. Khối custom-liquid (Mô tả khi chưa có nội dung flagship) không có dòng riêng. Nó chỉ hiện khi media_banners, feature_highlights và media_features đều trống.',
     'p',
   ));
   note.append(g1Bi(
@@ -981,16 +981,66 @@ function g1CmsSpecs(block) {
   }).filter(spec => spec.pc);
 }
 
+function g1CmsJumpBlocks() {
+  const byId = new Map(g1CmsBlocks.map(block => [block.id, block]));
+  return g1Sections.map(row => byId.get(row.id)).filter(Boolean);
+}
+
 function g1CmsConfigs() {
-  return g1CmsBlocks.map(block => ({
-    id: block.id,
-    sel: '#' + g1CmsId(block),
-    name: block.en,
-    meta: block.group === 'meta' ? 'Admin card' : (g1EditorSections[block.group] || block.group),
-    req: true,
-    specs: g1CmsSpecs(block),
-    cms: block,
-  }));
+  const byId = new Map(g1CmsBlocks.map(block => [block.id, block]));
+  return g1Sections.map(row => {
+    const block = byId.get(row.id);
+    if (!block) return null;
+    return {
+      id: row.tagId,
+      jumpLabel: row.jump,
+      sel: '#' + g1CmsId(block),
+      name: row.tagName,
+      meta: row.theme,
+      req: true,
+      specs: g1CmsSpecs(block),
+      cms: block,
+    };
+  }).filter(Boolean);
+}
+
+function g1CmsAnswer(block) {
+  if (block.id === 'Buy') {
+    return {
+      en: 'Add this in Theme Editor section Thông tin sản phẩm Dreame (main-product-dreame). Product title, gallery (product media, 1:1, SOP ≥1600×1600, frame 590×590 / 366×366, thumbnail crop 216×216), price and compare-at (VND, badge Giảm), option Màu with a variant image on each swatch, the Judge.me rating line, DealEasy blocks whose types are gift-with-product and bogo-banner (no Theme Editor display name was captured), [PDP] Lưu ý (custom.pdp_notice, optional, empty on X50), and Thường được mua cùng = Shopify Search & Discovery complementary products, max 4, not custom.pdp_accessories. Buttons are Thêm vào giỏ / Mua ngay. Fixed by the theme, not per product: 4 service tiles, the share row, the breadcrumb, and the sticky buy bar. Mô tả sản phẩm is disabled on this template.',
+      vi: 'Thêm trong section Theme Editor Thông tin sản phẩm Dreame (main-product-dreame). Tên sản phẩm, gallery (Media của sản phẩm, 1:1, SOP ≥1600×1600, khung 590×590 / 366×366, thumbnail cắt 216×216), giá và giá gốc (VND, nhãn Giảm), tùy chọn Màu với ảnh biến thể, dòng sao Judge.me, khối DealEasy loại gift-with-product và bogo-banner (không bịa tên hiển thị trong Theme Editor), [PDP] Lưu ý (custom.pdp_notice, không bắt buộc, X50 đang trống), Thường được mua cùng = sản phẩm bổ trợ Shopify Search & Discovery, tối đa 4, không phải custom.pdp_accessories. Nút Thêm vào giỏ / Mua ngay. Theme gắn sẵn, không nhập theo sản phẩm: 4 ô chính sách, hàng chia sẻ, breadcrumb, thanh mua dính. Mô tả sản phẩm đang tắt trên template này.',
+    };
+  }
+  if (block.id === 'Menu') {
+    return {
+      en: 'Section Menu sản phẩm (mc-product-tabbar). Do not type the menu items here. The left label is [Thẻ SP] Tên ngắn (custom.card_title), or the product title if that is empty. Each mc-product-content section’s Menu label becomes an item, in page order. A section whose blocks all render nothing is dropped. Live X50: Tổng quan · Vượt chướng ngại vật · Làm sạch mạnh mẽ · Trạm sạc đa năng · Thông minh · Phụ kiện & Thông số · Đánh giá.',
+      vi: 'Section Menu sản phẩm (mc-product-tabbar). Không gõ từng mục menu ở đây. Nhãn trái là [Thẻ SP] Tên ngắn (custom.card_title), trống thì dùng tên sản phẩm. Nhãn Menu của mỗi section mc-product-content thành một mục, theo thứ tự trang. Section mà mọi khối không ra gì thì bị bỏ. X50 đang là: Tổng quan · Vượt chướng ngại vật · Làm sạch mạnh mẽ · Trạm sạc đa năng · Thông minh · Phụ kiện & Thông số · Đánh giá.',
+    };
+  }
+  if (block.id === 'Reviews') {
+    return {
+      en: 'Section Đánh giá khách hàng (mc-product-reviews), Judge.me, heading “Đánh giá của khách hàng”, menu label “Đánh giá”. Content does not enter a product metafield here.',
+      vi: 'Section Đánh giá khách hàng (mc-product-reviews), Judge.me, tiêu đề “Đánh giá của khách hàng”, menu “Đánh giá”. Không nhập metafield sản phẩm ở đây.',
+    };
+  }
+  const shown = (block.fields || []).filter(field => field.code !== 'admin_title');
+  const fieldsEn = shown.map(field => field.code + (field.req ? ' (required)' : '')).join(', ');
+  const fieldsVi = shown.map(field => field.code + (field.req ? ' (bắt buộc)' : '')).join(', ');
+  const sizesEn = (block.sizes || []).map(size => size.name + ': SOP ' + size.sopD + ' / ' + size.sopM + '. X50 ' + size.x50D + ' / ' + size.x50M + '. Frame ' + size.frameD + ' / ' + size.frameM).join(' ');
+  const sizesVi = (block.sizes || []).map(size => {
+    const shifted = /known shift/i.test(size.x50D);
+    const x50 = shifted ? 'đang lệch, đừng lấy file đang hiện làm đúng mục' : (size.x50D + ' / ' + size.x50M);
+    const sopM = /portrait/i.test(size.sopM) ? 'dọc, thường 780 × 1440–1688' : size.sopM;
+    return size.name + ': SOP ' + size.sopD + ' / ' + sopM + '. X50 ' + x50 + '. Khung ' + size.frameD + ' / ' + size.frameM;
+  }).join(' ');
+  const sharedEn = block.mo && block.mo !== '—' ? ' If this entry is also used by another product, choose Add entry. Do not edit the shared entry.' : '';
+  const sharedVi = block.mo && block.mo !== '—' ? ' Nếu mục này đang được sản phẩm khác dùng, chọn Add entry, đừng sửa mục chung.' : '';
+  const bugEn = block.knownEn ? ' ' + block.knownEn : '';
+  const bugVi = block.knownVi ? ' ' + block.knownVi : '';
+  return {
+    en: 'Theme Editor tab: ' + block.themeEn + '. Block: ' + block.block + '. Add it at Product → Metafields → ' + block.metaLabel + ', code ' + block.meta + '. ' + block.entryEn + ' Fields: ' + (fieldsEn || 'none') + '. If it is empty, the block hides and the tab can disappear from the menu. ' + sizesEn + sharedEn + (block.id === '6.1' ? ' This is not [PDP] Trọn bộ sản phẩm. The overview file is [Flagship] 6.1 Trong hộp – Ảnh tổng (custom.box_overview) and its name is [Flagship] 6.1 Trong hộp – Tên ảnh tổng (custom.box_overview_title).' : '') + (block.id === '6.2' ? ' One custom.flagship_spec_sheet, not the [PDP] Thông số kỹ thuật list (custom.specifications).' : '') + bugEn,
+    vi: 'Tab Theme Editor: ' + block.themeVi + '. Khối: ' + block.block + '. Thêm ở Sản phẩm → Metafields → ' + block.metaLabel + ', mã ' + block.meta + '. ' + block.entryVi + ' Ô: ' + (fieldsVi || 'không có') + '. Trống thì khối ẩn, tab có thể mất khỏi menu. ' + sizesVi + sharedVi + (block.id === '6.1' ? ' Không phải [PDP] Trọn bộ sản phẩm. Ảnh tổng là [Flagship] 6.1 Trong hộp – Ảnh tổng (custom.box_overview), tên ảnh là [Flagship] 6.1 Trong hộp – Tên ảnh tổng (custom.box_overview_title).' : '') + (block.id === '6.2' ? ' Một mục custom.flagship_spec_sheet, không phải danh sách [PDP] Thông số kỹ thuật (custom.specifications).' : '') + bugVi,
+  };
 }
 
 function g1CmsErrorRows(block) {
@@ -1038,6 +1088,10 @@ function g1CmsDetails(block, panel) {
     ['Entry rule', 'Quy tắc đánh số', g1CmsPick(block, 'entry')],
     ['Legacy handbook id', 'Mã handbook cũ', block.legacy || '—'],
   ];
+  const answer = g1CmsAnswer(block);
+  const lead = g1Bi(answer.en, answer.vi, 'p', 'g1-cms-answer');
+  design.append(lead.cloneNode(true));
+  text.append(lead);
   const factNodes = g1Node('div', '', 'g1-cms-identity');
   for (const [en, vi, value] of identity) {
     const row = g1Node('p');
@@ -1150,10 +1204,10 @@ function g1CmsDetails(block, panel) {
 }
 
 function g1MountCmsDetails() {
-  for (const block of g1CmsBlocks) {
-    const tag = document.getElementById('sec-' + g1CmsId(block).replace(/^g1-/, ''));
-    const realTag = document.getElementById('sec-' + String(block.id).toLowerCase().replace(/[^a-z0-9]+/g, '-'));
-    const heading = realTag || tag;
+  const rows = new Map(g1Sections.map(row => [row.id, row]));
+  for (const block of g1CmsJumpBlocks()) {
+    const row = rows.get(block.id);
+    const heading = row && document.getElementById('sec-' + row.tagId.toLowerCase().replace(/[^a-z0-9]+/g, '-'));
     if (!heading) continue;
     const button = g1Node('button', '', 'g3-section-toggle');
     button.type = 'button';
@@ -1200,7 +1254,7 @@ function g1CmsTable() {
     head.append(g1Node('th', label));
   }
   const body = table.createTBody();
-  for (const block of g1CmsBlocks) {
+  for (const block of g1CmsJumpBlocks()) {
     for (const size of block.sizes) {
       const row = body.insertRow();
       row.insertCell().textContent = block.id;
@@ -1252,54 +1306,16 @@ function g1RebuildJump() {
     if (opt.value && !opt.hasAttribute('data-hb-extra')) opt.remove();
   });
   const extra = select.querySelector('[data-hb-extra]');
-  for (const key of ['buy', 'menu', 'desc', '1', '2', '3', '4', '5', '6', 'reviews', 'meta']) {
-    const blocks = g1CmsBlocks.filter(block => block.group === key);
-    if (!blocks.length) continue;
-    const single = blocks.length === 1 && !/^\d/.test(String(blocks[0].id));
-    if (single) {
-      const opt = document.createElement('option');
-      opt.value = g1TagId(blocks[0]);
-      opt.textContent = g1EditorSections[key];
-      opt.translate = false;
-      select.insertBefore(opt, extra);
-      continue;
-    }
-    const group = document.createElement('optgroup');
-    group.label = g1EditorSections[key];
-    group.translate = false;
-    const head = document.createElement('option');
-    head.value = 'g1-tab-' + key;
-    head.textContent = g1EditorSections[key];
-    head.translate = false;
-    group.append(head);
-    for (const block of blocks) {
-      const opt = document.createElement('option');
-      opt.value = g1TagId(block);
-      opt.textContent = block.block;
-      opt.translate = false;
-      group.append(opt);
-    }
-    select.insertBefore(group, extra);
+  for (const row of g1Sections) {
+    const opt = document.createElement('option');
+    opt.value = 'sec-' + row.tagId.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    opt.textContent = row.jump;
+    opt.translate = false;
+    select.insertBefore(opt, extra);
   }
 }
 
 function g1PolishEditorLabels() {
-  for (const block of g1CmsBlocks) {
-    const tag = document.getElementById(g1TagId(block));
-    if (!tag) continue;
-    const idEl = tag.querySelector('.hb-sec-id');
-    const titleEl = tag.querySelector('.hb-sec-title');
-    const parent = !/^\d/.test(String(block.id));
-    if (idEl) {
-      idEl.textContent = parent ? g1EditorSections[block.group] : block.id;
-      idEl.translate = false;
-    }
-    if (titleEl) {
-      titleEl.textContent = parent ? '' : block.block;
-      titleEl.hidden = parent;
-      titleEl.translate = false;
-    }
-  }
   g1RebuildJump();
 }
 
@@ -1416,12 +1432,11 @@ function g1MountCmsHandbook() {
   const stage = document.getElementById('g1-preview');
   g1CmsIntro(stage);
   const seen = new Set();
-  for (const block of g1CmsBlocks) {
+  for (const block of g1CmsJumpBlocks()) {
     g1CmsGroup(stage, block, seen);
     const render = g1CmsRenderers[block.layout];
-    stage.append(render(block));
+    if (render) stage.append(render(block));
   }
-  g1BuildEditorSidebar();
   mountG1Controls(stage);
   g1CmsTable();
   const date = document.getElementById('g1-audit-date');

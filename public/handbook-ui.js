@@ -163,7 +163,7 @@ function initHandbook(sections) {
     if (jumpSelect && !isEmbed) {
       var opt = document.createElement('option');
       opt.value = tagId;
-      opt.textContent = cfg.id + ' · ' + cfg.name;
+      opt.textContent = cfg.jumpLabel || (cfg.id + ' · ' + cfg.name);
       jumpSelect.add(opt, jumpSelect.querySelector('[data-hb-extra]'));
     }
 

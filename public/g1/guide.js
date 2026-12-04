@@ -526,7 +526,7 @@ function g1BuildTable() {
 }
 
 if (window.g1CmsBlocks) g1MountCmsHandbook();
-else {
+else if (g1Sections[0] && g1Sections[0].module) {
 g1BuildPreview();
 mountG1Controls(g1Stage);
 const g1Configs = g1Sections.map((section, index) => {
