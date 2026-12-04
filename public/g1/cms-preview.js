@@ -26,6 +26,21 @@ const g1EditorSections = {
   meta: 'Product metafields',
 };
 
+const g1SchemaBlocks = [
+  ['g1-schema-title', 'Tên sản phẩm'],
+  ['g1-schema-rating', 'Đánh giá'],
+  ['g1-schema-price', 'Giá'],
+  ['g1-schema-gift', 'App block DealEasy gift-with-product'],
+  ['g1-schema-bogo', 'App block DealEasy bogo-banner'],
+  ['g1-schema-description', 'Mô tả sản phẩm'],
+  ['g1-schema-notice', 'Lưu ý sản phẩm'],
+  ['g1-schema-variant', 'Lựa chọn phiên bản'],
+  ['g1-schema-accessories', 'Sản phẩm mua kèm'],
+  ['g1-schema-buttons', 'Nút mua hàng'],
+  ['g1-schema-services', 'Chính sách bán hàng'],
+  ['g1-schema-share', 'Chia sẻ'],
+];
+
 function g1CmsId(block) {
   return 'g1-' + String(block.id).toLowerCase().replace(/[^a-z0-9]+/g, '-');
 }
@@ -137,11 +152,22 @@ function g1CmsBuy(block) {
   column.append(gallery);
   const buy = g1Node('div', '', 'g1-buy');
   const tree = g1Node('ol', '', 'g1-editor-blocks');
-  for (const name of ['Title', 'Rating', 'Price', 'DealEasy gift-with-product', 'DealEasy bogo-banner', 'Description (disabled)', 'Lưu ý', 'Màu', 'Thường được mua cùng', 'Buy buttons', 'Services', 'Share']) {
-    tree.append(g1Live(name, 'li'));
+  for (const [id, name] of g1SchemaBlocks) {
+    const item = g1Node('li');
+    item.id = id;
+    item.append(g1Live(name, 'span'));
+    if (id === 'g1-schema-description') item.append(g1Live(' (tắt trên template này)', 'span'));
+    if (id === 'g1-schema-gift' || id === 'g1-schema-bogo') item.append(g1Live(' — tên trong Theme Editor chưa chụp được', 'span'));
+    tree.append(item);
   }
   buy.append(g1Live('Thông tin sản phẩm Dreame', 'p', 'g1-slot__kicker'));
   buy.append(tree);
+  buy.append(g1Bi(
+    'Theme Editor names are above. On the storefront this template shows: option name Màu, heading Thường được mua cùng, notice label Lưu ý, buttons Thêm vào giỏ / Mua ngay. The two DealEasy rows are app blocks; the exact name in the Theme Editor was not captured.',
+    'Tên ở trên là tên khối trong Theme Editor. Trên trang, template này hiện: option tên Màu, tiêu đề Thường được mua cùng, nhãn Lưu ý, nút Thêm vào giỏ / Mua ngay. Hai dòng DealEasy là app block; tên đúng trong Theme Editor chưa chụp được.',
+    'p',
+    'g1-cms-muted',
+  ));
   buy.append(g1Live('Robot hút bụi lau sàn chuyên dụng Dreame X50 Ultra', 'h1'));
   const rating = g1Node('p', '', 'g1-buy__rating');
   rating.append(g1Live('★★★★★ '), g1Bi('Write a review', 'Viết đánh giá', 'span'));
@@ -188,7 +214,7 @@ function g1CmsBuy(block) {
   for (const name of ['Facebook', 'TikTok', 'Instagram', 'Shopee']) share.append(g1Live(name, 'span'));
   buy.append(share);
   const sticky = g1Node('div', '', 'g1-cms-sticky-buy');
-  sticky.append(g1Bi('Sticky buy bar (on scroll)', 'Thanh mua dính (khi cuộn)', 'span'));
+  sticky.append(g1Bi('Buy bar on scroll', 'Thanh mua khi cuộn', 'span'));
   sticky.append(g1Live('21.990.000đ', 'strong'));
   sticky.append(g1Live('Thêm vào giỏ', 'span', 'g1-btn'));
   sticky.append(g1Live('Mua ngay', 'span', 'g1-btn g1-btn--solid'));
@@ -668,37 +694,42 @@ function g1CmsMetafieldsView() {
   const section = g1Node('section', '', 'g3 g3-section g3-light-panel g1-block');
   section.id = 'g1-meta';
   const body = g1Node('div', '', 'g3-wrap g1-block__inner');
-  body.append(g1Live('Product metafields', 'h2', 'g3-group-heading'));
-  body.append(g1Bi(
-    'Same card as Products → product → Product metafields. X50 Ultra values were read on 2026-12-04. This is not a Theme Editor section.',
-    'Đúng thẻ Products → sản phẩm → Product metafields. Giá trị X50 Ultra đọc ngày 2026-12-04. Đây không phải section trong Theme Editor.',
+  const card = g1Node('div', '', 'g1-meta-card');
+  const head = g1Node('div', '', 'g1-meta-card__head');
+  head.append(g1Live('Product metafields', 'h2'));
+  const actions = g1Node('div', '', 'g1-meta-card__actions');
+  actions.append(g1Live('View all', 'span'), g1Live('Add definition', 'span'));
+  head.append(actions);
+  card.append(head);
+  card.append(g1Bi(
+    'X50 Ultra values read from Shopify on 2026-12-04. This card is not in the Theme Editor sidebar. A grey line under the value says whether the Flagship template reads that field.',
+    'Giá trị X50 Ultra đọc từ Shopify ngày 2026-12-04. Thẻ này không nằm trong sidebar Theme Editor. Dòng xám dưới giá trị nói template Flagship có đọc field đó hay không.',
     'p',
+    'g1-cms-muted',
   ));
-  const table = g1Node('table', '', 'g1-meta-table');
-  const head = table.createTHead().insertRow();
-  for (const label of ['Nhãn trong admin', 'namespace.key', 'Kiểu', 'Có ra Flagship PDP?', 'Ví dụ X50 Ultra']) {
-    const cell = g1Node('th', label);
-    cell.translate = false;
-    head.append(cell);
-  }
-  const rows = table.createTBody();
   let last = '';
   for (const [group, label, key, type, feeds, example] of g1CmsMetafields) {
-    if (group !== last) {
+    if (group !== last && group !== 'shown') {
       last = group;
-      const banner = rows.insertRow();
-      const cell = banner.insertCell();
-      cell.colSpan = 5;
-      cell.append(g1Live(group === 'shown' ? 'Đúng thứ tự trên thẻ X50' : group === 'filter' ? 'Phần còn lại: bộ lọc và nút ẩn, không phải layout Flagship' : group === 'flagship' ? 'Metafield [Flagship] mà khối 1.1–6.5 đọc' : 'Không dùng trên template Flagship'));
+      card.append(g1Live(
+        group === 'filter' ? 'Phần còn lại trên thẻ: bộ lọc và nút ẩn' : group === 'flagship' ? 'Metafield [Flagship] mà template này đọc' : 'Không dùng trên template Flagship',
+        'h3',
+        'g1-meta-card__group',
+      ));
+    } else {
+      last = group;
     }
-    const row = rows.insertRow();
-    row.insertCell().append(g1Live(label));
-    row.insertCell().append(g1CmsCode(key));
-    row.insertCell().append(g1Live(type));
-    row.insertCell().append(g1Live(feeds));
-    row.insertCell().append(g1Live(example));
+    const row = g1Node('div', '', 'g1-meta-row');
+    const name = g1Node('div', '', 'g1-meta-row__name');
+    name.append(g1Live(label, 'strong'));
+    name.append(g1CmsCode(key + ' · ' + type));
+    name.append(g1Live(feeds, 'small'));
+    const value = g1Node('div', '', example === '+ Add' ? 'g1-meta-add' : 'g1-meta-row__value');
+    value.append(g1Live(example));
+    row.append(name, value);
+    card.append(row);
   }
-  body.append(table);
+  body.append(card);
   section.append(body);
   return section;
 }
@@ -1093,11 +1124,69 @@ function g1PolishEditorLabels() {
       idEl.translate = false;
     }
     if (titleEl) {
-      titleEl.textContent = parent ? (block.group === 'meta' ? 'Products → product' : block.liquid) : block.block;
+      titleEl.textContent = parent ? '' : block.block;
+      titleEl.hidden = parent;
       titleEl.translate = false;
     }
   }
   g1RebuildJump();
+}
+
+function g1EditorRow(name, href, children, open) {
+  const item = g1Node('div', '', 'g1-editor-sec' + (children ? ' is-branch' : ''));
+  if (!children) {
+    const link = g1Node('a', name, 'g1-editor-sec__link');
+    link.href = href;
+    link.translate = false;
+    item.append(link);
+    return item;
+  }
+  const bar = g1Node('div', '', 'g1-editor-sec__bar');
+  const toggle = g1Node('button', '', 'g1-editor-sec__toggle');
+  toggle.type = 'button';
+  toggle.setAttribute('aria-expanded', String(!!open));
+  toggle.setAttribute('aria-label', name);
+  const blocks = g1Node('div', '', 'g1-editor-sec__blocks');
+  blocks.hidden = !open;
+  toggle.addEventListener('click', () => {
+    const next = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(next));
+    blocks.hidden = !next;
+  });
+  const link = g1Node('a', name, 'g1-editor-sec__link');
+  link.href = href;
+  link.translate = false;
+  bar.append(toggle, link);
+  for (const [id, text] of children) {
+    const child = g1Node('a', text, 'g1-editor-block');
+    child.href = '#' + id;
+    child.translate = false;
+    blocks.append(child);
+  }
+  item.append(bar, blocks);
+  return item;
+}
+
+function g1BuildEditorSidebar() {
+  const aside = g1Node('aside', '', 'g1-editor-sidebar');
+  aside.id = 'g1-editor-sidebar';
+  aside.setAttribute('aria-label', 'Theme Editor');
+  const head = g1Node('div', '', 'g1-editor-sidebar__head');
+  head.append(g1Live('dreame-flagship-product', 'strong'));
+  head.append(g1Live('dreame-vn-main-3Dec-15pm-…', 'span'));
+  aside.append(head);
+  const list = g1Node('nav', '', 'g1-editor-sidebar__list');
+  list.append(g1EditorRow('Thông tin sản phẩm Dreame', '#g1-buy', g1SchemaBlocks, true));
+  list.append(g1EditorRow('Menu sản phẩm', '#g1-menu'));
+  list.append(g1EditorRow('Mô tả (khi chưa có nội dung flagship)', '#g1-desc'));
+  for (const key of ['1', '2', '3', '4', '5', '6']) {
+    const blocks = g1CmsBlocks.filter(block => block.group === key).map(block => [g1CmsId(block), block.block]);
+    list.append(g1EditorRow(g1EditorSections[key], '#g1-tab-' + key, blocks, key === '1'));
+  }
+  list.append(g1EditorRow('Đánh giá khách hàng', '#g1-reviews'));
+  aside.append(list);
+  aside.append(g1Live('Không phải nội dung sản phẩm: Footer Group, Color swatches, Quick view, Quick add, Cookies banner. Không nằm trong template Flagship này.', 'p', 'g1-editor-sidebar__note'));
+  document.body.append(aside);
 }
 
 function g1MountCmsHandbook() {
@@ -1109,6 +1198,7 @@ function g1MountCmsHandbook() {
     const render = g1CmsRenderers[block.layout];
     stage.append(render(block));
   }
+  g1BuildEditorSidebar();
   mountG1Controls(stage);
   g1CmsTable();
   const date = document.getElementById('g1-audit-date');
