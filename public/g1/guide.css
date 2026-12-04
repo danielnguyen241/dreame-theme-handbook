@@ -1672,6 +1672,14 @@ body.hb-show-all .g1-versus__poster {
 }
 @media (max-width: 720px) {
   .g1-cms-identity { grid-template-columns: 1fr; }
+  .g3-section-fields__content table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .g3-section-fields__content thead th {
+    white-space: nowrap;
+  }
 }
 .g3-section-fields table { width: 100%; }
 #g1-preview { overflow-x: clip; }
