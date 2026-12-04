@@ -1356,6 +1356,13 @@ body.hb-show-all .g1-versus__poster {
 }
 .g1-cms-box figure { margin: 0; min-width: 0; }
 .g1-cms-identity p { margin: 6px 0; }
+.g1-editor-blocks { margin: 0 0 12px; padding-left: 18px; color: #5c564c; font-size: 13px; }
+.g1-meta-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.g1-meta-table th, .g1-meta-table td { border-bottom: 1px solid #e6e0d8; padding: 8px 10px; text-align: left; vertical-align: top; }
+.g1-meta-table tr td[colspan] { background: #f6f1e8; font-weight: 650; }
+@media (max-width: 850px) {
+  .g1-meta-table { display: block; overflow-x: auto; }
+}
 .g3-section-fields table { width: 100%; }
 #g1-preview { overflow-x: clip; }
 #g1-preview .g1-compare-table { display: block; max-width: 100%; overflow-x: auto; }

@@ -3,14 +3,28 @@
 const g1CmsProduct = 'https://dreametech.com.vn/products/robot-hut-bui-hieu-dreame-model-x50-ultra-mau-den';
 
 const g1CmsTabs = [
-  ['1', 'Tổng quan', 'Overview', '1.1'],
-  ['2', 'Vượt chướng ngại vật', 'Clear reaches', '2.1'],
-  ['3', 'Làm sạch mạnh mẽ', 'Powerful cleaning', '3.1'],
-  ['4', 'Trạm sạc đa năng', 'PowerDock', '4.1'],
-  ['5', 'Thông minh', 'Intelligence', '5.1'],
-  ['6', 'Phụ kiện & Thông số', 'Package and specs', '6.1'],
-  ['reviews', 'Đánh giá', 'Reviews', 'Reviews'],
+  ['1', 'Tổng quan', '1. Tổng quan', '1.1'],
+  ['2', 'Vượt chướng ngại vật', '2. Vượt chướng ngại vật', '2.1'],
+  ['3', 'Làm sạch mạnh mẽ', '3. Làm sạch mạnh mẽ', '3.1'],
+  ['4', 'Trạm sạc đa năng', '4. Trạm sạc đa năng', '4.1'],
+  ['5', 'Thông minh', '5. Thông minh', '5.1'],
+  ['6', 'Phụ kiện & Thông số', '6. Phụ kiện & Thông số', '6.1'],
+  ['reviews', 'Đánh giá', 'Đánh giá', 'Reviews'],
 ];
+
+const g1EditorSections = {
+  buy: 'Thông tin sản phẩm Dreame',
+  menu: 'Menu sản phẩm',
+  desc: 'Mô tả (khi chưa có nội dung flagship)',
+  1: '1. Tổng quan',
+  2: '2. Vượt chướng ngại vật',
+  3: '3. Làm sạch mạnh mẽ',
+  4: '4. Trạm sạc đa năng',
+  5: '5. Thông minh',
+  6: '6. Phụ kiện & Thông số',
+  reviews: 'Đánh giá khách hàng',
+  meta: 'Product metafields',
+};
 
 function g1CmsId(block) {
   return 'g1-' + String(block.id).toLowerCase().replace(/[^a-z0-9]+/g, '-');
@@ -98,8 +112,8 @@ function g1CmsIntro(stage) {
     'h2',
   ));
   note.append(g1Bi(
-    'Page order matches the live Flagship template: buy box, sticky menu, tabs 1.1–6.5, then Judge.me. Section numbers are the CMS block numbers. Empty metafields hide the block. The theme crops images to the frame and does not enforce the SOP size.',
-    'Thứ tự trang theo template Flagship đang live: khối mua, menu dính, tab 1.1–6.5, rồi Judge.me. Số section là số khối CMS. Metafield trống thì khối ẩn. Theme cắt ảnh theo khung và không kiểm tra cỡ SOP.',
+    'Theme Editor order: Thông tin sản phẩm Dreame, Menu sản phẩm, Mô tả (khi chưa có nội dung flagship), 1. Tổng quan through 6. Phụ kiện & Thông số, then Đánh giá khách hàng. Blocks 1.1–6.5 sit inside those six sections. Empty metafields hide the block. The theme crops images to the frame.',
+    'Thứ tự Theme Editor: Thông tin sản phẩm Dreame, Menu sản phẩm, Mô tả (khi chưa có nội dung flagship), 1. Tổng quan đến 6. Phụ kiện & Thông số, rồi Đánh giá khách hàng. Khối 1.1–6.5 nằm trong sáu section đó. Metafield trống thì khối ẩn. Theme cắt ảnh theo khung.',
     'p',
   ));
   note.append(g1Bi(
@@ -122,6 +136,12 @@ function g1CmsBuy(block) {
   gallery.id = 'g1-buy-gallery';
   column.append(gallery);
   const buy = g1Node('div', '', 'g1-buy');
+  const tree = g1Node('ol', '', 'g1-editor-blocks');
+  for (const name of ['Title', 'Rating', 'Price', 'DealEasy gift-with-product', 'DealEasy bogo-banner', 'Description (disabled)', 'Lưu ý', 'Màu', 'Thường được mua cùng', 'Buy buttons', 'Services', 'Share']) {
+    tree.append(g1Live(name, 'li'));
+  }
+  buy.append(g1Live('Thông tin sản phẩm Dreame', 'p', 'g1-slot__kicker'));
+  buy.append(tree);
   buy.append(g1Live('Robot hút bụi lau sàn chuyên dụng Dreame X50 Ultra', 'h1'));
   const rating = g1Node('p', '', 'g1-buy__rating');
   rating.append(g1Live('★★★★★ '), g1Bi('Write a review', 'Viết đánh giá', 'span'));
@@ -206,8 +226,8 @@ function g1CmsMenu(block) {
   navWrap.append(nav);
   section.append(navWrap);
   section.append(g1Bi(
-    'X50 has no short card title, so the live bar uses the product title. The seventh item, Đánh giá, is the Judge.me section.',
-    'X50 chưa có tên ngắn trên thẻ, nên thanh đang dùng tên sản phẩm. Mục thứ bảy, Đánh giá, là section Judge.me.',
+    'Theme Editor name: Menu sản phẩm. The left label is custom.card_title. On X50 that value is X50 Ultra. The seventh menu item is Đánh giá, the menu label of the section Đánh giá khách hàng.',
+    'Tên trong Theme Editor: Menu sản phẩm. Nhãn trái là custom.card_title. X50 đang là X50 Ultra. Mục menu thứ bảy là Đánh giá, nhãn menu của section Đánh giá khách hàng.',
     'p',
     'g1-cms-muted g3-wrap',
   ));
@@ -628,6 +648,61 @@ function g1CmsFaq(block) {
   return section;
 }
 
+function g1CmsFallback(block) {
+  const section = g1CmsBlock(block);
+  section.classList.add('g3-light-panel');
+  const body = g1Node('div', '', 'g3-wrap g1-block__inner');
+  body.append(g1Live('Mô tả (khi chưa có nội dung flagship)', 'h2', 'g3-group-heading'));
+  body.append(g1Bi(block.entryEn, block.entryVi, 'p'));
+  body.append(g1Bi(
+    'Do not enter Flagship content here.',
+    'Không nhập nội dung Flagship ở section này.',
+    'p',
+    'g1-cms-warn',
+  ));
+  section.append(body);
+  return section;
+}
+
+function g1CmsMetafieldsView() {
+  const section = g1Node('section', '', 'g3 g3-section g3-light-panel g1-block');
+  section.id = 'g1-meta';
+  const body = g1Node('div', '', 'g3-wrap g1-block__inner');
+  body.append(g1Live('Product metafields', 'h2', 'g3-group-heading'));
+  body.append(g1Bi(
+    'Same card as Products → product → Product metafields. X50 Ultra values were read on 2026-12-04. This is not a Theme Editor section.',
+    'Đúng thẻ Products → sản phẩm → Product metafields. Giá trị X50 Ultra đọc ngày 2026-12-04. Đây không phải section trong Theme Editor.',
+    'p',
+  ));
+  const table = g1Node('table', '', 'g1-meta-table');
+  const head = table.createTHead().insertRow();
+  for (const label of ['Nhãn trong admin', 'namespace.key', 'Kiểu', 'Có ra Flagship PDP?', 'Ví dụ X50 Ultra']) {
+    const cell = g1Node('th', label);
+    cell.translate = false;
+    head.append(cell);
+  }
+  const rows = table.createTBody();
+  let last = '';
+  for (const [group, label, key, type, feeds, example] of g1CmsMetafields) {
+    if (group !== last) {
+      last = group;
+      const banner = rows.insertRow();
+      const cell = banner.insertCell();
+      cell.colSpan = 5;
+      cell.append(g1Live(group === 'shown' ? 'Đúng thứ tự trên thẻ X50' : group === 'filter' ? 'Phần còn lại: bộ lọc và nút ẩn, không phải layout Flagship' : group === 'flagship' ? 'Metafield [Flagship] mà khối 1.1–6.5 đọc' : 'Không dùng trên template Flagship'));
+    }
+    const row = rows.insertRow();
+    row.insertCell().append(g1Live(label));
+    row.insertCell().append(g1CmsCode(key));
+    row.insertCell().append(g1Live(type));
+    row.insertCell().append(g1Live(feeds));
+    row.insertCell().append(g1Live(example));
+  }
+  body.append(table);
+  section.append(body);
+  return section;
+}
+
 function g1CmsReviews(block) {
   const section = g1CmsBlock(block);
   section.classList.add('g3-light-panel');
@@ -667,15 +742,16 @@ const g1CmsRenderers = {
   remarks: g1CmsRemarks,
   faq: g1CmsFaq,
   reviews: g1CmsReviews,
+  fallback: g1CmsFallback,
+  metafields: g1CmsMetafieldsView,
 };
 
 function g1CmsGroup(stage, block, seen) {
-  if (seen.has(block.group) || block.group === 'buy' || block.group === 'menu') return;
+  if (seen.has(block.group) || !/^[1-6]$/.test(block.group)) return;
   seen.add(block.group);
-  const tab = g1CmsTabs.find(item => item[0] === block.group);
-  if (!tab) return;
   const band = g1Node('div', '', 'g1-cms-tab');
-  band.append(g1Bi('Tab ' + tab[0] + ' · ' + tab[2], 'Tab ' + tab[0] + ' · ' + tab[1], 'h2'));
+  band.id = 'g1-tab-' + block.group;
+  band.append(g1Live(g1EditorSections[block.group], 'h2'));
   stage.append(band);
 }
 
@@ -708,9 +784,7 @@ function g1CmsConfigs() {
     id: block.id,
     sel: '#' + g1CmsId(block),
     name: block.en,
-    meta: block.group === 'buy' || block.group === 'menu' || block.group === 'reviews'
-      ? 'In template'
-      : 'Tab ' + block.group,
+    meta: block.group === 'meta' ? 'Admin card' : (g1EditorSections[block.group] || block.group),
     req: true,
     specs: g1CmsSpecs(block),
     cms: block,
@@ -964,6 +1038,68 @@ function g1RegisterCmsLanguage() {
   }
 }
 
+function g1TagId(block) {
+  return 'sec-' + String(block.id).toLowerCase().replace(/[^a-z0-9]+/g, '-');
+}
+
+function g1RebuildJump() {
+  const select = document.getElementById('hb-jump');
+  if (!select) return;
+  select.querySelectorAll('optgroup').forEach(node => node.remove());
+  [...select.options].forEach(opt => {
+    if (opt.value && !opt.hasAttribute('data-hb-extra')) opt.remove();
+  });
+  const extra = select.querySelector('[data-hb-extra]');
+  for (const key of ['buy', 'menu', 'desc', '1', '2', '3', '4', '5', '6', 'reviews', 'meta']) {
+    const blocks = g1CmsBlocks.filter(block => block.group === key);
+    if (!blocks.length) continue;
+    const single = blocks.length === 1 && !/^\d/.test(String(blocks[0].id));
+    if (single) {
+      const opt = document.createElement('option');
+      opt.value = g1TagId(blocks[0]);
+      opt.textContent = g1EditorSections[key];
+      opt.translate = false;
+      select.insertBefore(opt, extra);
+      continue;
+    }
+    const group = document.createElement('optgroup');
+    group.label = g1EditorSections[key];
+    group.translate = false;
+    const head = document.createElement('option');
+    head.value = 'g1-tab-' + key;
+    head.textContent = g1EditorSections[key];
+    head.translate = false;
+    group.append(head);
+    for (const block of blocks) {
+      const opt = document.createElement('option');
+      opt.value = g1TagId(block);
+      opt.textContent = block.block;
+      opt.translate = false;
+      group.append(opt);
+    }
+    select.insertBefore(group, extra);
+  }
+}
+
+function g1PolishEditorLabels() {
+  for (const block of g1CmsBlocks) {
+    const tag = document.getElementById(g1TagId(block));
+    if (!tag) continue;
+    const idEl = tag.querySelector('.hb-sec-id');
+    const titleEl = tag.querySelector('.hb-sec-title');
+    const parent = !/^\d/.test(String(block.id));
+    if (idEl) {
+      idEl.textContent = parent ? g1EditorSections[block.group] : block.id;
+      idEl.translate = false;
+    }
+    if (titleEl) {
+      titleEl.textContent = parent ? (block.group === 'meta' ? 'Products → product' : block.liquid) : block.block;
+      titleEl.translate = false;
+    }
+  }
+  g1RebuildJump();
+}
+
 function g1MountCmsHandbook() {
   const stage = document.getElementById('g1-preview');
   g1CmsIntro(stage);
@@ -981,16 +1117,25 @@ function g1MountCmsHandbook() {
   g1RegisterCmsLanguage();
   const configs = g1CmsConfigs();
   initHandbook(configs);
-  const browser = prepareG1CmsFieldBrowser(configs);
-  window.g1FieldBrowser = initG3ShopifyFields(browser.sections, {
-    sectionData: browser.sectionData,
-    defaultSection: '1.1',
-    previewStylesheet: '/g1/guide.css',
-    mountControls: mountG1Controls,
-    sourceURL: g1CmsProduct,
-    exampleHeading: 'What to enter',
-    inline: false,
-  });
+  try {
+    const browser = prepareG1CmsFieldBrowser(configs);
+    window.g1FieldBrowser = initG3ShopifyFields(browser.sections, {
+      sectionData: browser.sectionData,
+      defaultSection: '1.1',
+      previewStylesheet: '/g1/guide.css',
+      mountControls: mountG1Controls,
+      sourceURL: g1CmsProduct,
+      exampleHeading: 'What to enter',
+      inline: false,
+    });
+  } catch (error) {
+    const note = document.createElement('p');
+    note.id = 'g1-boot-error';
+    note.textContent = String(error && error.stack || error);
+    document.body.prepend(note);
+  }
+  g1PolishEditorLabels();
+  document.addEventListener('hb-language-change', g1PolishEditorLabels);
   g1MountCmsDetails();
   document.querySelector('[data-g3-open-fields]')?.addEventListener('click', event => {
     const current = document.getElementById('hb-jump')?.value.replace(/^sec-/, '');
