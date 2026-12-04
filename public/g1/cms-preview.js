@@ -784,21 +784,26 @@ function g1CmsMetafieldsView() {
   specs.append(moreSpecs, g1PlusButton(), clearSpecs, specRest);
   card.append(g1MetaRow('[PDP] Thông số kỹ thuật', specs));
 
+  const boxUrl = 'https://cdn.shopify.com/s/files/1/0738/3678/9830/files/X50_Ultra_Co8_41e75201-6d15-45a1-a5df-91a46e8a24e3.jpg?v=1788769535';
   const file = g1Node('span', '', 'g1-meta-file');
-  file.title = 'https://cdn.shopify.com/s/files/1/0738/3678/9830/files/X50_Ultra_Co8_41e75201-6d15-45a1-a5df-91a46e8a24e3.jpg?v=1788769535';
-  file.append(g1Live('🔗', 'span', 'g1-meta-file-icon'), g1Live('https://cdn.shopify.com/s/files/1/0738/3678/9830/files/X50_Ultra_Co8_…', 'span'));
+  file.title = boxUrl;
+  const fileIcon = g1Node('span', '', 'g1-meta-file-icon');
+  fileIcon.innerHTML = '<svg viewBox="0 0 20 20" width="16" height="16"><path fill="currentColor" fill-rule="evenodd" d="M12.207 3.793a4 4 0 0 1 0 5.657l-1.414 1.414a1 1 0 0 1-1.414-1.414l1.414-1.414a2 2 0 0 0-2.828-2.828L5.843 7.33a2 2 0 0 0 0 2.829 1 1 0 0 1-1.414 1.414 4 4 0 0 1 0-5.657l2.121-2.122a4 4 0 0 1 5.657 0Zm-4.414 12.414a4 4 0 0 1 0-5.657l1.414-1.414a1 1 0 0 1 1.414 1.414l-1.414 1.414a2 2 0 1 0 2.828 2.828l2.122-2.121a2 2 0 0 0 0-2.829 1 1 0 1 1 1.414-1.414 4 4 0 0 1 0 5.657l-2.121 2.122a4 4 0 0 1-5.657 0Z"/></svg>';
+  file.append(fileIcon, g1Live(boxUrl, 'span', 'g1-url'));
   card.append(g1MetaRow('[PDP] Trọn bộ sản phẩm (lin…', file));
 
+  const guideField = g1Node('div', '', 'g1-meta-link-field');
   const guide = g1Node('a', 'Xem hướng dẫn lắp đặt', 'g1-meta-link');
   guide.href = 'https://youtu.be/Q2gTf6D--YQ?si=B2sNs3Hh-7osHwgp';
   guide.target = '_blank';
   guide.rel = 'noopener';
   guide.translate = false;
-  card.append(g1MetaRow('[PDP] Hướng dẫn lắp đặt', guide));
+  guideField.append(guide);
+  card.append(g1MetaRow('[PDP] Hướng dẫn lắp đặt', guideField));
 
   const related = g1Node('div', '', 'g1-meta-cluster');
-  const relatedMain = g1Node('span', '', 'g1-meta-product');
-  relatedMain.append(g1Node('span', '', 'g1-meta-thumb'), g1Live('Robot hút bụi lau sàn chuyên dụng thông minh m…', 'span'));
+  const relatedMain = g1Node('span', '', 'g1-meta-product is-related');
+  relatedMain.append(g1Node('span', '', 'g1-meta-thumb'), g1Live('Robot hút bụi lau sàn chuyên dụng thông minh Dreame X50 Pro Ultra', 'span', 'is-cut'));
   const relatedMore = g1Node('button', 'Show 1 more', 'g1-meta-more');
   relatedMore.type = 'button';
   relatedMore.translate = false;
@@ -810,7 +815,7 @@ function g1CmsMetafieldsView() {
   card.append(g1MetaRow('Related products', related));
 
   const comp = g1Node('div', '', 'g1-meta-cluster');
-  const compMain = g1Node('span', '', 'g1-meta-product');
+  const compMain = g1Node('span', '', 'g1-meta-product is-full');
   compMain.append(g1Node('span', '', 'g1-meta-thumb g1-meta-thumb--app'), g1Live('Nước lau sàn chuyên dụng Dreame', 'span'));
   comp.append(compMain, g1PlusButton());
   card.append(g1MetaRow('Complementary products', comp));
@@ -1277,7 +1282,7 @@ function g1EditorIcon(kind) {
   icon.setAttribute('aria-hidden', 'true');
   const svg = {
     section: '<svg viewBox="0 0 20 20" width="16" height="16"><path fill="currentColor" d="M3.5 4.5A1.5 1.5 0 0 1 5 3h10a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 15 17H5a1.5 1.5 0 0 1-1.5-1.5v-11zM5 5v2h10V5H5zm0 3.5V11h6V8.5H5zM5 12.5V15h10v-2.5H5z"/></svg>',
-    link: '<svg viewBox="0 0 20 20" width="16" height="16"><path fill="currentColor" d="M8.2 11.8a1 1 0 0 1 0-1.4l2.2-2.2a2.5 2.5 0 0 1 3.5 3.5l-1.1 1.1a1 1 0 1 1-1.4-1.4l1.1-1.1a.5.5 0 0 0-.7-.7L9.6 11.8a1 1 0 0 1-1.4 0zm3.6-3.6a1 1 0 0 1 0 1.4L9.6 11.8a2.5 2.5 0 1 1-3.5-3.5l1.1-1.1a1 1 0 1 1 1.4 1.4L7.5 9.7a.5.5 0 0 0 .7.7l2.2-2.2a1 1 0 0 1 1.4 0z"/></svg>',
+    link: '<svg viewBox="0 0 20 20" width="16" height="16"><path fill="currentColor" fill-rule="evenodd" d="M12.207 3.793a4 4 0 0 1 0 5.657l-1.414 1.414a1 1 0 0 1-1.414-1.414l1.414-1.414a2 2 0 0 0-2.828-2.828L5.843 7.33a2 2 0 0 0 0 2.829 1 1 0 0 1-1.414 1.414 4 4 0 0 1 0-5.657l2.121-2.122a4 4 0 0 1 5.657 0Zm-4.414 12.414a4 4 0 0 1 0-5.657l1.414-1.414a1 1 0 0 1 1.414 1.414l-1.414 1.414a2 2 0 1 0 2.828 2.828l2.122-2.121a2 2 0 0 0 0-2.829 1 1 0 1 1 1.414-1.414 4 4 0 0 1 0 5.657l-2.121 2.122a4 4 0 0 1-5.657 0Z"/></svg>',
     code: '',
     color: '<svg viewBox="0 0 20 20" width="16" height="16"><path fill="currentColor" d="M10 3.5c2.2 2.4 4 4.6 4 7.1a4 4 0 1 1-8 0c0-2.5 1.8-4.7 4-7.1z"/></svg>',
     popup: '<svg viewBox="0 0 20 20" width="16" height="16"><path fill="currentColor" d="M4 4.5A1.5 1.5 0 0 1 5.5 3H11v2H5v10h10V9h2v6.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 15.5v-11zM12 3h5v5h-2V6.4l-3.8 3.8-1.4-1.4L13.6 5H12V3z"/></svg>',
@@ -1335,7 +1340,10 @@ function g1EditorRow(name, href, children, icon) {
 function g1AddSectionButton() {
   const button = g1Node('button', '', 'g1-editor-add');
   button.type = 'button';
-  button.append(g1Live('+ Add section', 'span'));
+  const icon = g1Node('span', '', 'g1-editor-add__icon');
+  icon.setAttribute('aria-hidden', 'true');
+  icon.innerHTML = '<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="10" cy="10" r="7"/><path d="M10 6.4v7.2M6.4 10h7.2" stroke-linecap="round"/></svg>';
+  button.append(icon, g1Live('Add section', 'span'));
   return button;
 }
 
