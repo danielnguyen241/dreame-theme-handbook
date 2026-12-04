@@ -403,40 +403,124 @@ function g1CmsCompare(block) {
   return section;
 }
 
-// US handbook files so the frame is visible. Not the VN CMS entry, and not the shifted X50 list.
-const g1CmsSlotMedia = {
-  '2.4': '11-0',
-  '2.6': '12-0',
-  '2.7': '12-1',
-  '3.2': '12-3',
-  '3.3': '12-4',
-  '4.2': '16-1',
-  '4.4': '17-7',
-  '5.2': '19-1',
-  '5.4': '20-4',
-  '5.7': '23-1',
-  '5.9': '23-3',
-};
+function g1CmsRef(block, key, chip) {
+  const asset = g1CmsAsset(key);
+  if (chip) {
+    const media = g1FeatureMedia(asset, block.id + '-0', chip);
+    media.querySelector('[data-g1-media]')?.classList.remove('g1-desktop-art');
+    return media;
+  }
+  const media = g1MediaElement(asset, block.id + '-0');
+  media.classList.remove('g1-desktop-art');
+  return media;
+}
+
+function g1CmsStatChip(value, label, valueFirst) {
+  const chip = g1Node('p', '', 'g1-stat-chip');
+  const strong = g1Node('strong', value);
+  const span = g1Node('span', label);
+  chip.append(...(valueFirst ? [strong, span] : [span, strong]));
+  return chip;
+}
+
+function g1CmsTwoText(title, body, media) {
+  const intro = g1Node('div', '', 'g1-twotext');
+  const head = g1Node('div', '', 'g1-twotext__head');
+  head.append(g1Node('h2', title), g1Node('p', body, 'g1-twotext__desk'));
+  intro.append(head, media, g1Node('p', body, 'g1-twotext__mob'));
+  return intro;
+}
+
+function g1CmsCover(block, key, placement, ...nodes) {
+  const wrap = g1CoverCopy(g1CmsAsset(key), block.id + '-0', ...nodes);
+  if (placement) wrap.classList.add('g1-cover-copy--' + placement);
+  return wrap;
+}
+
+function g1CmsSlotScene(block) {
+  if (block.id === '2.4') {
+    const wrap = g1Node('div', '', 'g3-wrap g1-block__inner g1-us-stack');
+    wrap.append(
+      g1Node('h2', g1Copy.legs.title, 'g3-group-heading'),
+      g1CmsRef(block, '11-0'),
+      g1Node('p', g1Copy.legs.body, 'g1-us-lead'),
+    );
+    return wrap;
+  }
+  if (block.id === '2.6') {
+    const copy = g1Copy.avoid.obstacles;
+    return g1CmsTwoText(copy.title, copy.body, g1CmsRef(block, '12-0', g1CmsStatChip(copy.stat, copy.statLabel, true)));
+  }
+  if (block.id === '2.7') {
+    const copy = g1Copy.avoid.light;
+    return g1CmsCover(block, '12-1', 'bottom', g1Node('h2', copy.title), g1Node('p', copy.body));
+  }
+  if (block.id === '3.2') {
+    const copy = g1Copy.avoid.turbo;
+    const scene = g1Node('div', '', 'g1-us-media-text');
+    const text = g1Node('div', '', 'g1-us-media-text__copy');
+    text.append(g1Node('h2', copy.title, 'g3-group-heading'), g1Node('p', copy.body));
+    scene.append(g1CmsRef(block, '12-3'), text);
+    return scene;
+  }
+  if (block.id === '3.3') {
+    const copy = g1Copy.avoid.hair;
+    const stats = g1Node('div', '', 'g1-hair-stats');
+    for (const [value, label] of copy.stats) stats.append(g1Stat(value, label));
+    const hair = g1Node('div', '', 'g1-hair');
+    hair.append(g1Node('h2', copy.title), g1CmsRef(block, '12-4', stats), g1Node('p', copy.body));
+    return hair;
+  }
+  if (block.id === '4.2') {
+    const copy = g1Copy.dock;
+    return g1CmsTwoText(copy.title, copy.body, g1CmsRef(block, '16-1', g1CmsStatChip(copy.stat, copy.statLabel, false)));
+  }
+  if (block.id === '4.4') {
+    const copy = g1Copy.dockFeatures;
+    return g1CmsCover(block, '17-7', 'top', g1Node('h2', copy.dirtTitle), g1Node('p', copy.dirtBody));
+  }
+  if (block.id === '5.2') {
+    const copy = g1Copy.carpetApp;
+    const follow = g1Node('div', '', 'g1-follow');
+    const inner = g1Node('div', '', 'g1-follow__inner');
+    inner.append(g1Node('h2', copy.title), g1Node('p', copy.body), g1CmsRef(block, '19-1'));
+    follow.append(inner);
+    return follow;
+  }
+  if (block.id === '5.4') {
+    return g1CmsCover(block, '20-4', 'start', g1Node('h2', g1Copy.carpetModes.end));
+  }
+  if (block.id === '5.7') {
+    const copy = g1Copy.connected.voice;
+    const wrap = g1Node('div', '', 'g3-wrap g1-block__inner g1-us-stack');
+    wrap.append(g1Node('h2', copy.title, 'g3-group-heading'), g1Node('p', copy.body, 'g1-us-lead'));
+    const icons = g1Node('div', '', 'g1-connected-icons');
+    icons.dataset.g1Media = block.id + '-0';
+    icons.dataset.g3Media = block.id + '-0';
+    (g1Media[23] || []).slice(4, 8).forEach((asset, index) => {
+      const item = g1Node('div');
+      item.append(g1MediaElement(asset, block.id + '-icon-' + index), g1Node('span', copy.icons[index]));
+      icons.append(item);
+    });
+    wrap.append(icons);
+    return wrap;
+  }
+  const copy = g1Copy.connected.charge;
+  const charge = g1Node('div', '', 'g1-charge');
+  charge.append(g1Node('h2', copy.title, 'g3-group-heading'), g1Node('p', copy.body, 'g1-us-lead'), g1CmsRef(block, '23-3'));
+  const stats = g1Node('div', '', 'g1-statrow g1-statrow--four');
+  for (const stat of copy.stats) stats.append(g1Node('p', stat));
+  charge.append(stats);
+  return charge;
+}
 
 function g1CmsSlotView(block) {
   const section = g1CmsBlock(block);
-  const body = g1Node('div', '', 'g3-wrap g1-block__inner g1-slot g1-slot--' + block.slotLayout + ' g1-slot--mob-' + block.mobilePos);
-  body.append(g1Live(block.meta + ' · mục #' + block.entryIndex, 'p', 'g1-slot__kicker'));
-  const stage = g1Node('div', '', 'g1-slot__stage');
-  const copy = g1Node('div', '', 'g1-slot__copy');
-  copy.append(g1Bi(block.slotLayoutEn, block.slotLayoutVi, 'h2', 'g3-group-heading'));
-  copy.append(g1Bi(
-    'Template block ' + block.id + '. Mobile text: ' + block.mobilePos + '.',
-    'Khối template ' + block.id + '. Chữ mobile: ' + block.mobilePos + '.',
-    'p',
-  ));
-  const size = block.sizes[0];
-  const media = g1CmsPicture(g1CmsAsset(g1CmsSlotMedia[block.id]), block.id + '-0', size.frameD, size.frameM);
-  media.classList.remove('g1-desktop-art');
-  stage.append(media, copy);
-  body.append(stage);
-  body.append(g1Bi(block.knownEn, block.knownVi, 'p', 'g1-cms-warn'));
-  section.append(body);
+  section.append(g1CmsSlotScene(block));
+  const note = g1Node('div', '', 'g3-wrap g1-slot__note');
+  note.append(g1Live(block.meta + ' · mục #' + block.entryIndex, 'p', 'g1-slot__kicker'));
+  note.append(g1Bi(block.knownEn, block.knownVi, 'p', 'g1-cms-warn'));
+  section.append(note);
   return section;
 }
 
