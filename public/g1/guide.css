@@ -1677,7 +1677,8 @@ body.hb-show-all .g1-versus__poster {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
   }
-  .g3-section-fields__content thead th {
+  .g3-section-fields__content thead th,
+  .g3-section-fields__content tbody td:first-child {
     white-space: nowrap;
   }
 }
