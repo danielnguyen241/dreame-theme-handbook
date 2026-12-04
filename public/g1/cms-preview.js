@@ -715,6 +715,16 @@ function g1PlusButton() {
   return g1Live('+', 'span', 'g1-meta-plus');
 }
 
+function g1ProductThumb(url) {
+  const img = document.createElement('img');
+  img.className = 'g1-meta-thumb g1-meta-thumb--photo';
+  img.src = url;
+  img.alt = '';
+  img.width = 20;
+  img.height = 20;
+  return img;
+}
+
 function g1EntryCluster(name, more, withPlus = true) {
   const cluster = g1Node('div', '', 'g1-meta-cluster');
   const chip = g1Node('span', '', 'g1-meta-product');
@@ -777,12 +787,15 @@ function g1CmsMetafieldsView() {
     'Tự làm sạch trạm sạc|√3° generation', 'Giá Online|24490000', 'Giá Offline|22490000', 'Bnundle Gift|Floor cleaner 1L',
   ]) specRest.append(g1APill(line));
   moreSpecs.addEventListener('click', () => { specRest.hidden = !specRest.hidden; });
+  specs.append(moreSpecs, g1PlusButton(), specRest);
   const clearSpecs = g1Node('button', '×', 'g1-meta-clear');
   clearSpecs.type = 'button';
   clearSpecs.translate = false;
   clearSpecs.setAttribute('aria-label', 'Clear');
-  specs.append(moreSpecs, g1PlusButton(), clearSpecs, specRest);
-  card.append(g1MetaRow('[PDP] Thông số kỹ thuật', specs));
+  const specsRow = g1MetaRow('[PDP] Thông số kỹ thuật', specs);
+  specsRow.classList.add('g1-meta-row--clear');
+  specsRow.append(clearSpecs);
+  card.append(specsRow);
 
   const boxUrl = 'https://cdn.shopify.com/s/files/1/0738/3678/9830/files/X50_Ultra_Co8_41e75201-6d15-45a1-a5df-91a46e8a24e3.jpg?v=1788769535';
   const file = g1Node('span', '', 'g1-meta-file');
@@ -803,20 +816,29 @@ function g1CmsMetafieldsView() {
 
   const related = g1Node('div', '', 'g1-meta-cluster');
   const relatedMain = g1Node('span', '', 'g1-meta-product is-related');
-  relatedMain.append(g1Node('span', '', 'g1-meta-thumb'), g1Live('Robot hút bụi lau sàn chuyên dụng thông minh Dreame X50 Pro Ultra', 'span', 'is-cut'));
+  relatedMain.append(
+    g1ProductThumb('https://cdn.shopify.com/s/files/1/0738/3678/9830/files/Thumbnail_Dreame_web_T11_BFriday_Vacuum_X50_Pro_Ultra.jpg?v=1795168665'),
+    g1Live('Robot hút bụi lau sàn chuyên dụng thông minh Dreame X50 Pro Ultra', 'span', 'is-cut'),
+  );
   const relatedMore = g1Node('button', 'Show 1 more', 'g1-meta-more');
   relatedMore.type = 'button';
   relatedMore.translate = false;
   const relatedRest = g1Node('span', '', 'g1-meta-product');
   relatedRest.hidden = true;
-  relatedRest.append(g1Node('span', '', 'g1-meta-thumb'), g1Live('Robot hút bụi lau sàn chuyên dụng thông minh Dreame X60 Ultra', 'span'));
+  relatedRest.append(
+    g1ProductThumb('https://cdn.shopify.com/s/files/1/0738/3678/9830/files/Thumbnail_Dreame_web_T11_BFriday_Vacuum_X60_Ultra.jpg?v=1795168626'),
+    g1Live('Robot hút bụi lau sàn chuyên dụng thông minh Dreame X60 Ultra', 'span'),
+  );
   relatedMore.addEventListener('click', () => { relatedRest.hidden = !relatedRest.hidden; });
   related.append(relatedMain, relatedMore, g1PlusButton(), relatedRest);
   card.append(g1MetaRow('Related products', related));
 
   const comp = g1Node('div', '', 'g1-meta-cluster');
   const compMain = g1Node('span', '', 'g1-meta-product is-full');
-  compMain.append(g1Node('span', '', 'g1-meta-thumb g1-meta-thumb--app'), g1Live('Nước lau sàn chuyên dụng Dreame', 'span'));
+  compMain.append(
+    g1ProductThumb('https://cdn.shopify.com/s/files/1/0738/3678/9830/files/mova_nuoc_lau_san-recovered_2f4fb5cbd9bb41eda52bfe0f5d45733a.jpg?v=1784286073'),
+    g1Live('Nước lau sàn chuyên dụng Dreame', 'span'),
+  );
   comp.append(compMain, g1PlusButton());
   card.append(g1MetaRow('Complementary products', comp));
 
@@ -1281,13 +1303,11 @@ function g1EditorIcon(kind) {
   const icon = g1Node('span', '', 'g1-editor-ico g1-editor-ico--' + kind);
   icon.setAttribute('aria-hidden', 'true');
   const svg = {
-    section: '<svg viewBox="0 0 20 20" width="16" height="16"><path fill="currentColor" d="M3.5 4.5A1.5 1.5 0 0 1 5 3h10a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 15 17H5a1.5 1.5 0 0 1-1.5-1.5v-11zM5 5v2h10V5H5zm0 3.5V11h6V8.5H5zM5 12.5V15h10v-2.5H5z"/></svg>',
-    link: '<svg viewBox="0 0 20 20" width="16" height="16"><path fill="currentColor" fill-rule="evenodd" d="M12.207 3.793a4 4 0 0 1 0 5.657l-1.414 1.414a1 1 0 0 1-1.414-1.414l1.414-1.414a2 2 0 0 0-2.828-2.828L5.843 7.33a2 2 0 0 0 0 2.829 1 1 0 0 1-1.414 1.414 4 4 0 0 1 0-5.657l2.121-2.122a4 4 0 0 1 5.657 0Zm-4.414 12.414a4 4 0 0 1 0-5.657l1.414-1.414a1 1 0 0 1 1.414 1.414l-1.414 1.414a2 2 0 1 0 2.828 2.828l2.122-2.121a2 2 0 0 0 0-2.829 1 1 0 1 1 1.414-1.414 4 4 0 0 1 0 5.657l-2.121 2.122a4 4 0 0 1-5.657 0Z"/></svg>',
+    section: '<svg viewBox="0 0 20 20" width="16" height="16"><path fill="currentColor" d="M3.5 6.25c0-1.519 1.231-2.75 2.75-2.75.414 0 .75.336.75.75s-.336.75-.75.75c-.69 0-1.25.56-1.25 1.25 0 .414-.336.75-.75.75s-.75-.336-.75-.75Z"/><path fill="currentColor" fill-rule="evenodd" d="M3.5 9.25c0-.966.784-1.75 1.75-1.75h9.5c.966 0 1.75.784 1.75 1.75v1.5c0 .966-.784 1.75-1.75 1.75h-9.5c-.966 0-1.75-.784-1.75-1.75v-1.5Zm1.75-.25c-.138 0-.25.112-.25.25v1.5c0 .138.112.25.25.25h9.5c.138 0 .25-.112.25-.25v-1.5c0-.138-.112-.25-.25-.25h-9.5Z"/><path fill="currentColor" d="M3.5 13.75c0 1.519 1.231 2.75 2.75 2.75.414 0 .75-.336.75-.75s-.336-.75-.75-.75c-.69 0-1.25-.56-1.25-1.25 0-.414-.336-.75-.75-.75s-.75.336-.75.75Z"/><path fill="currentColor" d="M13.75 3.5c1.519 0 2.75 1.231 2.75 2.75 0 .414-.336.75-.75.75s-.75-.336-.75-.75c0-.69-.56-1.25-1.25-1.25-.414 0-.75-.336-.75-.75s.336-.75.75-.75Z"/><path fill="currentColor" d="M13.75 16.5c1.519 0 2.75-1.231 2.75-2.75 0-.414-.336-.75-.75-.75s-.75.336-.75.75c0 .69-.56 1.25-1.25 1.25-.414 0-.75.336-.75.75s.336.75.75.75Z"/><path fill="currentColor" d="M11.75 4.25c0 .414-.336.75-.75.75h-2c-.414 0-.75-.336-.75-.75s.336-.75.75-.75h2c.414 0 .75.336.75.75Z"/><path fill="currentColor" d="M11 16.5c.414 0 .75-.336.75-.75s-.336-.75-.75-.75h-2c-.414 0-.75.336-.75.75s.336.75.75.75h2Z"/></svg>',
+    content: '<svg viewBox="0 0 20 20" width="16" height="16"><path fill="currentColor" d="M7.25 6.5a.75.75 0 0 0 0 1.5h5.5a.75.75 0 0 0 0-1.5h-5.5Zm-.75 3.5a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 0 1.5h-5.5a.75.75 0 0 1-.75-.75Zm.75 2a.75.75 0 0 0 0 1.5h3.5a.75.75 0 0 0 0-1.5h-3.5Z"/><path fill="currentColor" fill-rule="evenodd" d="M7.25 3.5a3.75 3.75 0 0 0-3.75 3.75v5.5a3.75 3.75 0 0 0 3.75 3.75h5.5a3.75 3.75 0 0 0 3.75-3.75v-5.5a3.75 3.75 0 0 0-3.75-3.75h-5.5Zm-2.25 3.75a2.25 2.25 0 0 1 2.25-2.25h5.5a2.25 2.25 0 0 1 2.25 2.25v5.5a2.25 2.25 0 0 1-2.25 2.25h-5.5a2.25 2.25 0 0 1-2.25-2.25v-5.5Z"/></svg>',
+    link: '<svg viewBox="0 0 20 20" width="16" height="16"><path fill="currentColor" fill-rule="evenodd" d="M15.842 4.175a3.746 3.746 0 0 0-5.298 0l-2.116 2.117a3.75 3.75 0 0 0 .01 5.313l.338.336a.75.75 0 1 0 1.057-1.064l-.339-.337a2.25 2.25 0 0 1-.005-3.187l2.116-2.117a2.246 2.246 0 1 1 3.173 3.18l-1.052 1.047a.75.75 0 0 0 1.058 1.064l1.052-1.047a3.746 3.746 0 0 0 .006-5.305Zm-11.664 11.67a3.75 3.75 0 0 0 5.304 0l2.121-2.121a3.75 3.75 0 0 0 0-5.303l-.362-.362a.75.75 0 0 0-1.06 1.06l.362.362a2.25 2.25 0 0 1 0 3.182l-2.122 2.122a2.25 2.25 0 1 1-3.182-3.182l1.07-1.07a.75.75 0 1 0-1.062-1.06l-1.069 1.069a3.75 3.75 0 0 0 0 5.303Z"/></svg>',
     code: '',
-    color: '<svg viewBox="0 0 20 20" width="16" height="16"><path fill="currentColor" d="M10 3.5c2.2 2.4 4 4.6 4 7.1a4 4 0 1 1-8 0c0-2.5 1.8-4.7 4-7.1z"/></svg>',
-    popup: '<svg viewBox="0 0 20 20" width="16" height="16"><path fill="currentColor" d="M4 4.5A1.5 1.5 0 0 1 5.5 3H11v2H5v10h10V9h2v6.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 15.5v-11zM12 3h5v5h-2V6.4l-3.8 3.8-1.4-1.4L13.6 5H12V3z"/></svg>',
-    drawer: '<svg viewBox="0 0 20 20" width="16" height="16"><path fill="currentColor" d="M3 4.5A1.5 1.5 0 0 1 4.5 3h11A1.5 1.5 0 0 1 17 4.5v11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 15.5v-11zM11 5v10h4V5h-4z"/></svg>',
-    cookie: '<svg viewBox="0 0 20 20" width="16" height="16"><path fill="currentColor" d="M10 3a7 7 0 1 0 6.3 10.1 3 3 0 0 1-3.4-3.4A7 7 0 0 0 10 3zm1.2 4.2a1 1 0 1 1-2 0 1 1 0 0 1 2 0zM7.5 9a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm-.2 3.2a1 1 0 1 1 0-2 1 1 0 0 1 0 2zM11 13.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>',
+    color: '<svg viewBox="0 0 20 20" width="16" height="16"><path fill="currentColor" fill-rule="evenodd" d="M5 3a.75.75 0 0 0 0 1.5h2.69l-5.013 5.012a1.75 1.75 0 0 0 0 2.475l4.086 4.086a1.75 1.75 0 0 0 2.474 0l6.543-6.543a.75.75 0 0 0 0-1.06l-4.793-4.793-.013-.014-.444-.443a.75.75 0 0 0-.53-.22H5Zm4.921 1.732.799.798.009.01 3.46 3.46-1.69 1.69-1.865-1.867a1.25 1.25 0 0 0-1.768 0l-1.293 1.293a1.25 1.25 0 0 0 0 1.768l1.866 1.866-1.262 1.262a.25.25 0 0 1-.354 0l-4.086-4.085a.25.25 0 0 1 0-.354l5.836-5.836a.25.25 0 0 1 .348-.005Zm.579 7.957.94-.94-1.69-1.688-.94.939 1.69 1.69Z"/><path fill="currentColor" d="M17 15a1.5 1.5 0 1 1-3 0c0-.53.614-2.122 1.057-3.2a.476.476 0 0 1 .886 0c.443 1.078 1.057 2.67 1.057 3.2Z"/></svg>',
     eye: '<svg viewBox="0 0 20 20" width="14" height="14"><path fill="currentColor" d="M3 3.7 16.3 17l-1.1 1.1-2.2-2.2A9 9 0 0 1 2.2 10a9 9 0 0 1 3.2-3.8L1.9 2.6 3 1.5zm7 3.2 4.6 4.6a4 4 0 0 0-4.6-4.6zM10 6a4 4 0 0 1 4 4c0 .3 0 .6-.1.9l2.4 2.4A9 9 0 0 0 17.8 10 9 9 0 0 0 8.7 5.2L10.6 7A4 4 0 0 1 10 6z"/></svg>',
     chevron: '<svg viewBox="0 0 20 20" width="16" height="16"><path fill="currentColor" d="M7.2 4.7 12.5 10l-5.3 5.3-1.1-1.1L10.3 10 6.1 5.8z"/></svg>',
   };
@@ -1361,7 +1381,7 @@ function g1BuildEditorSidebar() {
   list.append(g1EditorRow('Mô tả (khi chưa có nội dung flagship)', '#g1-desc', null, 'code'));
   for (const key of ['1', '2', '3', '4', '5', '6']) {
     const blocks = g1CmsBlocks.filter(block => block.group === key).map(block => [g1CmsId(block), block.block]);
-    list.append(g1EditorRow(g1EditorSections[key], '#g1-tab-' + key, blocks, 'section'));
+    list.append(g1EditorRow(g1EditorSections[key], '#g1-tab-' + key, blocks, 'content'));
   }
   list.append(g1EditorRow('Đánh giá khách hàng', '#g1-reviews', [['g1-reviews-widget', 'Judge.me review widget']], 'section'));
   list.append(g1AddSectionButton());
@@ -1373,9 +1393,9 @@ function g1BuildEditorSidebar() {
   aside.append(footer);
   const themeRows = g1Node('div', '', 'g1-editor-theme');
   themeRows.append(g1EditorRow('Color swatches', '', [['g1-not-product', 'Không phải nội dung sản phẩm']], 'color'));
-  themeRows.append(g1EditorRow('Quick view popup', '', [['g1-not-product', 'Không phải nội dung sản phẩm']], 'popup'));
-  themeRows.append(g1EditorRow('Quick add drawer', '', null, 'drawer'));
-  themeRows.append(g1EditorRow('Cookies banner', '', null, 'cookie'));
+  themeRows.append(g1EditorRow('Quick view popup', '', [['g1-not-product', 'Không phải nội dung sản phẩm']], 'section'));
+  themeRows.append(g1EditorRow('Quick add drawer', '', null, 'section'));
+  themeRows.append(g1EditorRow('Cookies banner', '', null, 'section'));
   aside.append(themeRows);
   const marker = g1Node('span');
   marker.id = 'g1-not-product';
