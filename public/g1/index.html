@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Dreame G1 Layout · Media Handbook</title>
+  <title>Dreame G1 · Flagship CMS handbook</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -26,6 +26,8 @@
   <script src="/g1/layout.js" defer></script>
   <script src="/g1/vi.js" defer></script>
   <script src="/g1/vi-copy.js" defer></script>
+  <script src="/g1/cms.js" defer></script>
+  <script src="/g1/cms-preview.js" defer></script>
   <script src="/g1/guide.js" defer></script>
   <script src="/g3/dreame-g3.js" defer></script>
 </head>
@@ -74,7 +76,7 @@
         </span>
         <div class="g3-guide-links">
           <button type="button" class="hb-media-link g3-fields-link" data-g3-open-fields>Shopify fields</button>
-          <a class="hb-media-link" href="/g1/us-design-order.csv" download>US design order</a>
+          <a class="hb-media-link" href="/g1/us-design-order.csv" download>Legacy US order</a>
           <a class="hb-media-link" href="#media-specs" data-hb-table-link>Media specs</a>
         </div>
       </div>
@@ -85,11 +87,11 @@
     <div id="g1-preview"></div>
     <section id="media-specs" class="guide-inventory" aria-labelledby="g1-inventory-heading">
       <div class="guide-inventory__heading">
-        <h2 id="g1-inventory-heading">X50 Ultra reference media specs</h2>
+        <h2 id="g1-inventory-heading">Flagship reference sizes</h2>
         <a class="hb-btn hb-link" href="/g1/media.csv" download data-hb-csv="/g1/media.vi.csv">Download CSV</a>
       </div>
-      <p>Original file sizes and the rendered frames measured on the live US PDP at 1440 × 900 and 390 × 844. A dash means the frame was not measured in the captured state.</p>
-      <p><span>US reference checked on</span> <time id="g1-audit-date"></time></p>
+      <p>SOP size is the upload target. X50 is the file on the live product. Frame is the measured render. The theme crops to the frame.</p>
+      <p><span>Checked against the live Flagship template on</span> <time id="g1-audit-date"></time></p>
       <div class="guide-table" tabindex="0" role="region" aria-label="G1 media table"><table id="g1-media-table"></table></div>
     </section>
   </main>
@@ -130,7 +132,7 @@
           </button>
         </div>
         <div id="g3-fields-content" class="g3-fields__content"></div>
-        <div class="g3-fields__footer"><a id="g3-fields-source" target="_blank" rel="noopener">Dreame US X50 Ultra</a></div>
+        <div class="g3-fields__footer"><a id="g3-fields-source" href="https://dreametech.com.vn/products/robot-hut-bui-hieu-dreame-model-x50-ultra-mau-den" target="_blank" rel="noopener">Live X50 Ultra</a></div>
       </section>
     </div>
   </dialog>

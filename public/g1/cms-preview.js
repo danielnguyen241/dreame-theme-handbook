@@ -1,0 +1,1004 @@
+'use strict';
+
+const g1CmsProduct = 'https://dreametech.com.vn/products/robot-hut-bui-hieu-dreame-model-x50-ultra-mau-den';
+
+const g1CmsTabs = [
+  ['1', 'Tổng quan', 'Overview', '1.1'],
+  ['2', 'Vượt chướng ngại vật', 'Clear reaches', '2.1'],
+  ['3', 'Làm sạch mạnh mẽ', 'Powerful cleaning', '3.1'],
+  ['4', 'Trạm sạc đa năng', 'PowerDock', '4.1'],
+  ['5', 'Thông minh', 'Intelligence', '5.1'],
+  ['6', 'Phụ kiện & Thông số', 'Package and specs', '6.1'],
+  ['reviews', 'Đánh giá', 'Reviews', 'Reviews'],
+];
+
+function g1CmsId(block) {
+  return 'g1-' + String(block.id).toLowerCase().replace(/[^a-z0-9]+/g, '-');
+}
+
+function g1Bi(en, vi, tag, className) {
+  const node = g1Node(tag || 'span', handbookLanguage.current() === 'vi' ? vi : en, className || '');
+  node.translate = false;
+  node.dataset.g1En = en;
+  node.dataset.g1Vi = vi;
+  return node;
+}
+
+function g1Live(text, tag, className) {
+  const node = g1Node(tag || 'p', text, className || '');
+  node.translate = false;
+  return node;
+}
+
+function g1CmsLang() {
+  return handbookLanguage.current() === 'vi' ? 'vi' : 'en';
+}
+
+function g1CmsPick(block, key) {
+  return block[key + (g1CmsLang() === 'vi' ? 'Vi' : 'En')] || block[key + 'En'] || '';
+}
+
+function g1RefreshCmsLanguage() {
+  const vi = g1CmsLang() === 'vi';
+  for (const node of document.querySelectorAll('[data-g1-en]')) {
+    node.textContent = vi ? node.dataset.g1Vi : node.dataset.g1En;
+  }
+}
+
+function g1CmsAsset(index) {
+  const [group, slot] = String(index).split('-');
+  return (g1Media[group] || [])[Number(slot)];
+}
+
+function g1CmsRatio(size) {
+  if (!size || size === '—') return '';
+  const parts = size.split('×').map(part => parseInt(part, 10));
+  if (parts.length < 2 || parts.some(part => !part)) return '';
+  return parts[0] + '/' + parts[1];
+}
+
+function g1CmsFrame(desktop, mobile, label) {
+  const frame = g1Node('div', '', 'g1-slot__frame g1-frame');
+  frame.style.setProperty('--g1-us-desktop-ratio', g1CmsRatio(desktop) || '16/9');
+  frame.style.setProperty('--g1-us-mobile-ratio', g1CmsRatio(mobile) || g1CmsRatio(desktop) || '16/9');
+  frame.append(g1Bi(label || 'Upload frame', label || 'Khung tải ảnh', 'span'));
+  return frame;
+}
+
+function g1CmsPicture(asset, slotId, desktop, mobile) {
+  if (!asset) return g1CmsFrame(desktop, mobile, 'Reference file missing');
+  const media = g1MediaElement(asset, slotId);
+  media.classList.add('g1-frame');
+  const desk = g1CmsRatio(desktop);
+  const mob = g1CmsRatio(mobile);
+  if (desk) media.style.setProperty('--g1-us-desktop-ratio', desk);
+  if (mob) media.style.setProperty('--g1-us-mobile-ratio', mob);
+  return media;
+}
+
+function g1CmsHeading(text) {
+  return g1Live(text, 'h2', 'g3-group-heading');
+}
+
+function g1CmsBlock(block) {
+  const section = g1Node('section', '', 'g3 g3-section g1-block');
+  section.id = g1CmsId(block);
+  if (block.layout === 'hero') section.className = 'g3 g3-hero g1-block g1-cms-hero';
+  if (['box', 'spec', 'models', 'remarks', 'faq', 'reviews', 'cards', 'carousel'].includes(block.layout)) {
+    section.classList.add('g3-light-panel');
+  }
+  return section;
+}
+
+function g1CmsIntro(stage) {
+  const note = g1Node('section', '', 'g1-cms-intro g3 g3-light-panel');
+  note.append(g1Bi(
+    'Flagship CMS entry guide',
+    'Cẩm nang nhập Flagship trên CMS',
+    'h2',
+  ));
+  note.append(g1Bi(
+    'Page order matches the live Flagship template: buy box, sticky menu, tabs 1.1–6.5, then Judge.me. Section numbers are the CMS block numbers. Empty metafields hide the block. The theme crops images to the frame and does not enforce the SOP size.',
+    'Thứ tự trang theo template Flagship đang live: khối mua, menu dính, tab 1.1–6.5, rồi Judge.me. Số section là số khối CMS. Metafield trống thì khối ẩn. Theme cắt ảnh theo khung và không kiểm tra cỡ SOP.',
+    'p',
+  ));
+  note.append(g1Bi(
+    'Artwork in the preview is the US reference file already in this handbook, used only so the frame is visible. Badges show the SOP upload size. X50 file size and the measured frame are in Details. The 11 media-and-text blocks are labeled by entry index. Live X50 is off by one, and that shifted pairing is not shown as the correct content.',
+    'Ảnh trong bản xem là file tham chiếu US sẵn có trong handbook, chỉ để thấy khung. Huy hiệu là cỡ SOP. Cỡ file X50 và khung đo nằm trong Chi tiết. 11 khối media + chữ ghi theo số mục. X50 đang lệch một mục, và cặp lệch đó không được trình bày như nội dung đúng.',
+    'p',
+  ));
+  stage.append(note);
+}
+
+function g1CmsBuy(block) {
+  const section = g1CmsBlock(block);
+  section.classList.add('g3-light-panel', 'guide-buybox');
+  const inner = g1Node('div', '', 'g3-wrap guide-buybox__inner');
+  const column = g1Node('div', '', 'guide-gallery-column');
+  column.append(g1Live('Dreame › Nhà có thú cưng › Robot hút bụi lau sàn chuyên dụng Dreame X50 Ultra', 'p', 'g1-crumb'));
+  const gallery = g1Switcher((g1Media[2] || []).slice(0, 6).map((asset, index) => ({
+    asset, label: asset.label, index,
+  })), 'buy', true);
+  gallery.id = 'g1-buy-gallery';
+  column.append(gallery);
+  const buy = g1Node('div', '', 'g1-buy');
+  buy.append(g1Live('Robot hút bụi lau sàn chuyên dụng Dreame X50 Ultra', 'h1'));
+  const rating = g1Node('p', '', 'g1-buy__rating');
+  rating.append(g1Live('★★★★★ '), g1Bi('Write a review', 'Viết đánh giá', 'span'));
+  buy.append(rating);
+  const price = g1Node('p', '', 'g1-buy__price');
+  price.append(g1Live('21.990.000đ', 'span'), g1Live('39.990.000đ', 's'), g1Live('Giảm 45%', 'span', 'g1-buy__off'));
+  buy.append(price);
+  const gift = g1Node('div', '', 'g1-cms-gift');
+  gift.append(g1Live('Buy 1, get a free gift!', 'p'));
+  gift.append(g1Live('[HÀNG TẶNG] Nước lau sàn chuyên dụng Dreame', 'p'));
+  gift.append(g1Live('Free 3.990.000đ', 'p'));
+  buy.append(gift);
+  buy.append(g1Live('Buy 1, get 1 — DealEasy BOGO', 'p', 'g1-cms-app'));
+  buy.append(g1Bi('Notice is hidden on X50 because [PDP] Lưu ý is empty.', 'Lưu ý đang ẩn trên X50 vì [PDP] Lưu ý trống.', 'p', 'g1-cms-muted'));
+  buy.append(g1Live('Màu: Đen', 'h2', 'g1-buy__label'));
+  const swatches = g1Node('div', '', 'g1-cms-swatches');
+  (g1Media[2] || []).slice(0, 2).forEach((asset, index) => {
+    const button = g1Node('button', '', 'g1-cms-swatch');
+    button.type = 'button';
+    button.append(g1CmsPicture(asset, 'buy-swatch-' + index, '80 × 80', '80 × 80'));
+    button.setAttribute('aria-pressed', String(index === 0));
+    swatches.append(button);
+  });
+  buy.append(swatches);
+  buy.append(g1Live('Thường được mua cùng', 'h2', 'g1-buy__label'));
+  buy.append(g1Live('Nước lau sàn chuyên dụng Dreame · 258.300đ', 'p'));
+  buy.append(g1Bi('Up to 4 complementary products. Not a product metafield.', 'Tối đa 4 sản phẩm bổ trợ. Không phải metafield sản phẩm.', 'p', 'g1-cms-muted'));
+  const actions = g1Node('div', '', 'g1-buy__actions');
+  actions.append(g1Live('THÊM VÀO GIỎ', 'span', 'g1-btn'), g1Live('MUA NGAY', 'span', 'g1-btn g1-btn--solid'));
+  buy.append(actions);
+  const services = g1Node('ul', '', 'g1-services g1-cms-services');
+  for (const [title, sub] of [
+    ['Bảo hành chính hãng', '24 tháng, hỗ trợ toàn quốc'],
+    ['Giao hàng miễn phí', 'Đối tác vận chuyển uy tín'],
+    ['Chính sách đổi mới trong 30 ngày', 'Quy trình đổi mới nhanh chóng, thuận tiện.'],
+    ['Hỗ trợ tận tâm', '9:00–18:00 · 1900 299 236'],
+  ]) {
+    const item = g1Node('li');
+    item.append(g1Live(title, 'strong'), g1Live(sub, 'span'));
+    services.append(item);
+  }
+  buy.append(services);
+  const share = g1Node('p', '', 'g1-cms-share');
+  for (const name of ['Facebook', 'TikTok', 'Instagram', 'Shopee']) share.append(g1Live(name, 'span'));
+  buy.append(share);
+  const sticky = g1Node('div', '', 'g1-cms-sticky-buy');
+  sticky.append(g1Bi('Sticky buy bar (on scroll)', 'Thanh mua dính (khi cuộn)', 'span'));
+  sticky.append(g1Live('21.990.000đ', 'strong'));
+  sticky.append(g1Live('Thêm vào giỏ', 'span', 'g1-btn'));
+  sticky.append(g1Live('Mua ngay', 'span', 'g1-btn g1-btn--solid'));
+  buy.append(sticky);
+  inner.append(column, buy);
+  section.append(inner);
+  return section;
+}
+
+function g1CmsMenu(block) {
+  const section = g1CmsBlock(block);
+  const navWrap = g1Node('div', '', 'g3-nav-section');
+  navWrap.dataset.hbStickyNav = '';
+  const nav = g1Node('nav', '', 'g3 g3-nav');
+  nav.setAttribute('aria-label', 'Product sections');
+  const bar = g1Node('div', '', 'g3-wrap g3-nav__inner');
+  const title = g1Node('a', '', 'g3-nav__brand');
+  title.href = '#g1-1-1';
+  title.append(g1Live('X50 Ultra'));
+  const toggle = g1Node('button', '⌄', 'g3-nav__toggle');
+  toggle.type = 'button';
+  toggle.dataset.g3NavToggle = '';
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.setAttribute('aria-controls', 'g1-nav-links');
+  const links = g1Node('div', '', 'g3-nav__links');
+  links.id = 'g1-nav-links';
+  for (const [, vi, , target] of g1CmsTabs) {
+    const link = g1Node('a');
+    link.href = '#' + g1CmsId({ id: target });
+    link.append(g1Live(vi));
+    links.append(link);
+  }
+  bar.append(title, toggle, links);
+  nav.append(bar);
+  navWrap.append(nav);
+  section.append(navWrap);
+  section.append(g1Bi(
+    'X50 has no short card title, so the live bar uses the product title. The seventh item, Đánh giá, is the Judge.me section.',
+    'X50 chưa có tên ngắn trên thẻ, nên thanh đang dùng tên sản phẩm. Mục thứ bảy, Đánh giá, là section Judge.me.',
+    'p',
+    'g1-cms-muted g3-wrap',
+  ));
+  return section;
+}
+
+function g1CmsHero(block) {
+  const section = g1CmsBlock(block);
+  const scene = g1Node('div', '', 'g3-hero__scene');
+  scene.append(g1CmsPicture(g1CmsAsset('4-0'), '1.1-0', '1440 × 600', '390 × 599'));
+  const copy = g1Node('div', '', 'g3-wrap g3-hero__copy');
+  copy.append(g1Live('Dreame X50 Ultra', 'h2'));
+  copy.dataset.g3Field = 'custom.media_banners.title';
+  const text = g1Live('Nâng tầm làm sạch,\nchinh phục mọi không gian bên dưới', 'p');
+  text.dataset.g3Field = 'custom.media_banners.text';
+  copy.append(text);
+  scene.append(copy);
+  section.append(scene);
+  return section;
+}
+
+function g1CmsBento(block) {
+  const section = g1CmsBlock(block);
+  const body = g1Node('div', '', 'g3-wrap g1-block__inner');
+  const titles = [
+    'HyperStream™ DuoBrush chống rối tóc',
+    'Hệ thống ProLeap™ đầu tiên trong ngành',
+    'Điều hướng VersaLift cho không gian gầm thấp',
+    'AceClean™ DryBoard thế hệ mới',
+    'Công nghệ cánh tay kép linh hoạt cho góc khuất',
+    'Trạm sạc thông minh thích ứng PowerDock™',
+    'Lực hút mạnh mẽ, kết quả hoàn hảo',
+    'Ứng dụng liền mạch',
+    'Điều khiển bằng giọng nói',
+  ];
+  const frames = [
+    ['349 × 293', '350 × 525'],
+    ['422 × 543', '350 × 525'],
+    ['349 × 293', '350 × 525'],
+    ['349 × 233', '350 × 525'],
+    ['349 × 233', '350 × 525'],
+    ['349 × 171', '350 × 525'],
+    ['349 × 171', '350 × 525'],
+    ['349 × 293', '350 × 525'],
+    ['349 × 293', '350 × 525'],
+  ];
+  const deck = g1Node('div', '', 'g1-cards g1-bento');
+  (g1Media[5] || []).slice(0, 9).forEach((asset, index) => {
+    const card = g1Node('article', '', 'g1-card');
+    card.append(g1CmsPicture(asset, '1.2-' + index, frames[index][0], frames[index][1]));
+    const title = g1Live(titles[index] || asset.label, 'h3');
+    title.dataset.g3Field = 'custom.feature_highlights.title';
+    card.append(title);
+    deck.append(card);
+  });
+  body.append(deck);
+  section.append(body);
+  return section;
+}
+
+function g1CmsExperts(block) {
+  const section = g1CmsBlock(block);
+  const body = g1Node('div', '', 'g3-wrap g1-block__inner');
+  body.append(g1CmsHeading('Chuyên gia nói gì'));
+  const grid = g1Node('div', '', 'g1-expert-grid');
+  const cards = [
+    ['Max Tech', '1,23 triệu người đăng ký', 'Q8yIdW3uoTE'],
+    ['Digital Trends', '1,3 triệu người đăng ký', '39OtFmiLcsM'],
+    ['sakitech', '1,4 triệu người đăng ký', '9nuiowaPHzQ'],
+  ];
+  cards.forEach((card, index) => {
+    const article = g1Node('article', '', 'g1-expert-card');
+    const assets = g1Media[6] || [];
+    if (assets[index * 2]) article.append(g1CmsPicture(assets[index * 2], '1.3-' + index, '640 × 360', '290 × 163'));
+    article.append(g1Live(card[0], 'h3'));
+    article.append(g1Live(card[1], 'p'));
+    const link = g1Node('a', '', 'g1-review-link');
+    link.href = 'https://www.youtube.com/watch?v=' + card[2];
+    link.append(g1Live('YouTube'));
+    article.append(link);
+    grid.append(article);
+  });
+  body.append(grid);
+  section.append(body);
+  return section;
+}
+
+function g1CmsPress(block) {
+  const section = g1CmsBlock(block);
+  const body = g1Node('div', '', 'g3-wrap g1-block__inner');
+  body.append(g1CmsHeading('Được truyền thông tin tưởng'));
+  const quotes = [
+    'ProLeap sử dụng các chân co giãn nâng khung máy lên, giúp robot vượt qua các bậc nhỏ cao tới 6cm.',
+    'Hệ thống ProLeap™ đầu tiên trong ngành giúp vươn tới những tầm cao mới, cùng VersaLift cho gầm thấp.',
+    'Robot có thể vượt qua các vật cản nhỏ và những chỗ chênh độ cao nhẹ.',
+    'Nhờ Dreame, robot hút bụi giờ đây đã có chân.',
+    'Dreame X50 Ultra không để chướng ngại vật cản trở việc làm sạch.',
+    'X50 Ultra có thể leo qua các bậc thấp.',
+  ];
+  const grid = g1Node('div', '', 'g1-press-grid');
+  (g1Media[7] || []).slice(0, 6).forEach((asset, index) => {
+    const card = g1Node('article', '', 'g3-quote');
+    card.append(g1CmsPicture(asset, '1.4-' + index, '400 × 400', '180 × 180'));
+    card.append(g1Live(quotes[index] || '', 'p'));
+    grid.append(card);
+  });
+  body.append(grid);
+  section.append(body);
+  return section;
+}
+
+function g1CmsReveal(block) {
+  const titles = {
+    '2.1': 'Công nghệ vượt chướng ngại vật đầu tiên – cho hiệu quả làm sạch tối ưu.',
+    '3.1': 'Tận hưởng không gian làm sạch yên tĩnh, không lo rối tóc',
+    '4.1': 'Làm sạch rảnh tay, nhẹ nhàng không áp lực',
+    '5.1': 'Làm sạch theo cách của bạn',
+  };
+  const section = g1CmsBlock(block);
+  const body = g1Node('div', '', 'g1-pin g1-cms-reveal');
+  body.append(g1CmsPicture(g1CmsAsset(block.mediaKey), block.id + '-0', '1440 × 898', '390 × 748'));
+  const copy = g1Node('div', '', 'g1-cms-reveal__copy');
+  copy.append(g1Live(titles[block.id] || '', 'h2'));
+  body.append(copy);
+  section.append(body);
+  return section;
+}
+
+function g1CmsPin(block) {
+  const data = {
+    '2.2': ['Chinh phục gờ cao, vận hành êm ái', ['Vượt chướng ngại vật cao tới 6cm', 'Vận hành êm hơn'], '9-0'],
+    '2.5': ['Bản đồ 360° thông minh & làm sạch gầm thấp', ['Quét 360°', 'Hạ thấp xuống 89mm'], '11-1'],
+  };
+  const [heading, tabs, mediaKey] = data[block.id];
+  const section = g1CmsBlock(block);
+  const body = g1Node('div', '', 'g3-wrap g1-block__inner');
+  body.append(g1CmsHeading(heading));
+  body.append(g1CmsPicture(g1CmsAsset(mediaKey), block.id + '-0', '1440 × 900', '350 × 197'));
+  const row = g1Node('div', '', 'g1-stack');
+  for (const tab of tabs) row.append(g1Live(tab, 'h3'));
+  body.append(row);
+  section.append(body);
+  return section;
+}
+
+function g1CmsCompare(block) {
+  const section = g1CmsBlock(block);
+  const body = g1Node('div', '', 'g3-wrap g1-block__inner');
+  const pair = g1Node('div', '', 'g1-compare-pair');
+  const cards = [
+    ['Với', 'DREAME', 'Vượt qua ngưỡng cửa một lớp cao 4,2cm một cách mượt mà, kết hợp né chướng ngại vật linh hoạt.'],
+    ['Với', 'Hãng khác', 'Không thể vượt qua ngưỡng cửa cao 4cm, dễ bị hư hỏng và va chạm với chướng ngại vật.'],
+  ];
+  cards.forEach((card, index) => {
+    const article = g1Node('article', '', 'g1-versus');
+    article.append(g1CmsPicture((g1Media[10] || [])[index], '2.3-' + index, '436 × 360', '350 × 280'));
+    const badge = g1Node('p', '', 'g1-versus__badge');
+    badge.append(g1Live(card[0], 'span'), g1Live(card[1], 'b'));
+    article.append(badge, g1Live(card[2], 'p'));
+    pair.append(article);
+  });
+  body.append(pair);
+  section.append(body);
+  return section;
+}
+
+function g1CmsSlotView(block) {
+  const section = g1CmsBlock(block);
+  const body = g1Node('div', '', 'g3-wrap g1-block__inner g1-slot g1-slot--' + block.slotLayout);
+  body.append(g1Live(block.meta + ' · mục #' + block.entryIndex, 'p', 'g1-slot__kicker'));
+  body.append(g1Bi(block.slotLayoutEn, block.slotLayoutVi, 'h2', 'g3-group-heading'));
+  body.append(g1Bi(
+    'Template block ' + block.id + '. Mobile text: ' + block.mobilePos + '.',
+    'Khối template ' + block.id + '. Chữ mobile: ' + block.mobilePos + '.',
+    'p',
+  ));
+  const size = block.sizes[0];
+  body.append(g1CmsFrame(size.frameD, size.frameM, size.frameD + ' / ' + size.frameM));
+  body.append(g1Bi(block.knownEn, block.knownVi, 'p', 'g1-cms-warn'));
+  section.append(body);
+  return section;
+}
+
+function g1CmsTabbed(block) {
+  const sets = {
+    '3.4': ['Chổi kép, hiệu quả gấp đôi', ['Chổi cao su có lông', 'Chổi cao su TPU'], 13],
+    '5.3': ['', ['Nâng miếng lau', 'Làm sạch chuyên sâu', 'Làm sạch thảm', 'Tránh thảm'], 20],
+  };
+  const [heading, tabs, mediaGroup] = sets[block.id];
+  const section = g1CmsBlock(block);
+  const body = g1Node('div', '', 'g3-wrap g1-block__inner');
+  if (heading) body.append(g1CmsHeading(heading));
+  const assets = (g1Media[mediaGroup] || []).slice(0, tabs.length);
+  body.append(g1CopyTabs(block.id, assets, tabs.map(title => ({ title, body: '' }))));
+  section.append(body);
+  return section;
+}
+
+function g1CmsPan(block) {
+  const section = g1CmsBlock(block);
+  const body = g1Node('div', '', 'g1-side-reach g1-bleed');
+  body.append(g1CmsPicture(g1CmsAsset('14-0'), '3.5-0', '1440 × 1305', '390 × 749'));
+  const copy = g1Node('div');
+  copy.append(g1Live('Vươn xa hơn với SideReach™', 'h2'));
+  copy.append(g1Live('Làm sạch tận góc khuất', 'h3'));
+  const stats = g1Node('dl', '', 'g1-sidereach-stats');
+  for (const [value, label] of [['100%', 'Độ phủ làm sạch*'], ['99%', 'Độ phủ cạnh'], ['<1mm', 'Sát mép'], ['4cm', 'Gầm đồ']]) {
+    stats.append(g1Live(label, 'dt'), g1Live(value, 'dd'));
+  }
+  body.append(copy, stats);
+  section.append(body);
+  return section;
+}
+
+function g1CmsColumns(block) {
+  const section = g1CmsBlock(block);
+  const body = g1Node('div', '', 'g3-wrap g1-block__inner');
+  const pair = g1Node('div', '', 'g1-cards g1-pair');
+  ['Giữ chổi luôn khô ráo', 'Bảo vệ thảm của bạn'].forEach((title, index) => {
+    const card = g1Node('article', '', 'g1-card');
+    card.append(g1CmsPicture((g1Media[15] || [])[index], '3.6-' + index, '420 × 298', '350 × 286'));
+    card.append(g1Live(title, 'h3'));
+    pair.append(card);
+  });
+  body.append(pair);
+  section.append(body);
+  return section;
+}
+
+function g1CmsAccordion(block) {
+  const sets = {
+    '4.3': ['Tự động giặt giẻ lau bằng nước nóng', '100 ngày đổ rác tự động', 'Tự động bổ sung dung dịch lau', 'Sấy khô giẻ lau bằng khí nóng', 'Tự động cấp nước cho bình chứa'],
+    '4.5': ['Tùy chọn giặt lại giẻ lau*', 'Lau lại để đạt hiệu quả tối đa*'],
+  };
+  const titles = sets[block.id];
+  const section = g1CmsBlock(block);
+  const body = g1Node('div', '', 'g3-wrap g1-block__inner');
+  const assets = (g1Media[block.mediaFrom] || []).slice(0, titles.length);
+  body.append(g1CopyAccordion(block.id, assets, titles.map(title => ({ title, body: '' }))));
+  section.append(body);
+  return section;
+}
+
+function g1CmsCarousel(block) {
+  const section = g1CmsBlock(block);
+  const body = g1Node('div', '', 'g3-wrap g1-block__inner');
+  body.append(g1CmsHeading('TEST'));
+  body.append(g1Bi(block.knownEn, block.knownVi, 'p', 'g1-cms-warn'));
+  const titles = [
+    'Làm sạch điểm bẩn linh hoạt',
+    'Tìm thú cưng dễ dàng',
+    'Luôn quan sát thú cưng',
+    'Chọn chiến lược làm sạch thân thiện với thú cưng',
+    'Tăng lực hút theo từng nhu cầu làm sạch',
+  ];
+  const deck = g1Node('div', '', 'g1-cards g1-carousel');
+  titles.forEach((title, index) => {
+    const card = g1Node('article', '', 'g1-card');
+    card.append(g1CmsPicture((g1Media[21] || [])[index], '5.5-' + index, '593 × 356', '227 × 198'));
+    card.append(g1Live(title, 'h3'));
+    deck.append(card);
+  });
+  body.append(g1ScrollCards(deck));
+  section.append(body);
+  return section;
+}
+
+function g1CmsScroll(block) {
+  const section = g1CmsBlock(block);
+  const body = g1Node('div', '', 'g3-wrap g1-block__inner');
+  const titles = [
+    'Né rèm cửa như chuyên gia',
+    'Linh hoạt với 4 chế độ làm sạch',
+    'Nói “Ok, Dreame” để bắt đầu làm sạch',
+  ];
+  titles.forEach((title, index) => {
+    const row = g1Node('article', '', 'g1-card');
+    row.append(g1CmsPicture((g1Media[22] || [])[index], '5.6-' + index, '900 × 450', '350 × 286'));
+    row.append(g1Live(title, 'h3'));
+    body.append(row);
+  });
+  section.append(body);
+  return section;
+}
+
+function g1CmsCards(block) {
+  const section = g1CmsBlock(block);
+  const body = g1Node('div', '', 'g3-wrap g1-block__inner');
+  body.append(g1CmsHeading('Kết nối toàn diện, làm sạch thông minh'));
+  const grid = g1Node('div', '', 'g1-connect');
+  const titles = ['Tương thích Apple Watch', 'Làm sạch cùng trợ lý ảo', 'Truy cập một chạm với Widget'];
+  titles.forEach((title, index) => {
+    const card = g1Node('article');
+    card.append(g1Live(title, 'h3'));
+    const asset = (g1Media[23] || [])[index];
+    if (asset && index !== 1) card.append(g1CmsPicture(asset, '5.8-' + index, index === 0 ? '900 × 401' : '443 × 401', '350 × 430'));
+    grid.append(card);
+  });
+  body.append(grid);
+  section.append(body);
+  return section;
+}
+
+function g1CmsBox(block) {
+  const section = g1CmsBlock(block);
+  const body = g1Node('div', '', 'g3-wrap g1-block__inner');
+  body.append(g1CmsHeading('Trong hộp có gì'));
+  const names = [
+    'Robot hút bụi', 'Trạm đế', 'Chổi chính (đã lắp sẵn)', 'Nắp chắn chổi (đã lắp sẵn)',
+    'Chổi cạnh (đã lắp sẵn)', 'Chất chống cặn (đã lắp sẵn)', 'Hộp chứa bụi (đã lắp sẵn)',
+    'Khay giữ miếng lau', 'Miếng lau', 'Túi chứa bụi', 'Dụng cụ vệ sinh',
+    'Dung dịch vệ sinh 200ml', 'Thanh nối dài dốc trạm đế', 'Hướng dẫn nhanh', 'Hướng dẫn sử dụng',
+  ];
+  const layout = g1Node('div', '', 'g1-pack-items g1-cms-box');
+  names.forEach((name, index) => {
+    const card = g1Node('figure');
+    const thumbs = (g1Media[24] || []).filter(asset => asset.role === 'Grid thumbnail');
+    const asset = thumbs[index] || (g1Media[24] || [])[index];
+    if (asset) card.append(g1CmsPicture(asset, '6.1-' + index, '399 × 399', '350 × 350'));
+    card.append(g1Live(name, 'figcaption'));
+    if (index >= 4) card.classList.add('g1-pack-past-mobile');
+    if (index >= 9) card.classList.add('g1-pack-past-desktop');
+    layout.append(card);
+  });
+  body.append(layout);
+  body.append(g1Bi('Desktop shows 9, mobile shows 4, then Xem thêm.', 'Desktop hiện 9 món, di động hiện 4, rồi Xem thêm.', 'p', 'g1-cms-muted'));
+  section.append(body);
+  return section;
+}
+
+function g1CmsSpec(block) {
+  const section = g1CmsBlock(block);
+  const body = g1Node('div', '', 'g3-wrap g1-block__inner');
+  body.append(g1CmsHeading('Thông số kỹ thuật'));
+  body.append(g1CmsPicture(g1CmsAsset('25-0'), '6.2-0', '900 × 450', '350 × 350'));
+  const groups = [
+    ['Kích thước & Trọng lượng', [['Kích thước robot', '350 x 350 x 89mm (thu cảm biến VersaLift)'], ['Trọng lượng robot', '4,53kg'], ['Kích thước trạm sạc', '457 x 340 x 590mm']]],
+    ['Pin & Sạc', [['Dung lượng pin', '6.400mAh']]],
+    ['Hiệu năng', [['Lực hút', '20.000Pa'], ['Khả năng vượt vật cản', '60mm (bậc thềm đôi)']]],
+  ];
+  const wrap = g1Node('div', '', 'g1-spec-groups');
+  for (const [title, rows] of groups) {
+    const group = g1Node('section');
+    group.append(g1Live(title, 'h3'));
+    const list = g1Node('dl', '', 'g3-spec-table');
+    for (const [label, value] of rows) list.append(g1Live(label, 'dt'), g1Live(value, 'dd'));
+    group.append(list);
+    wrap.append(group);
+  }
+  body.append(wrap);
+  body.append(g1Bi('Three groups are visible, then the rest. This is the live X50 sheet, shortened.', 'Hiện 3 nhóm, phần còn lại nằm sau nút. Đây là bảng X50, rút gọn.', 'p', 'g1-cms-muted'));
+  section.append(body);
+  return section;
+}
+
+function g1CmsModels(block) {
+  const section = g1CmsBlock(block);
+  const body = g1Node('div', '', 'g3-wrap g1-block__inner');
+  body.append(g1CmsHeading('Tìm robot phù hợp với bạn'));
+  const table = g1Node('table', '', 'g1-compare-table');
+  const head = table.createTHead().insertRow();
+  ['', 'X50 Ultra', 'X40 Ultra'].forEach(name => {
+    const cell = g1Node('th', name);
+    head.append(cell);
+  });
+  const rows = [
+    ['Khả năng vượt vật cản', '60mm (bậc thềm đôi)', '22mm'],
+    ['Điều hướng', 'VersaLift DToF', 'LDS'],
+    ['Lực hút tối đa', '20.000Pa', '12.000Pa'],
+    ['Nâng chổi chính', '✓', '✓'],
+  ];
+  const tbody = table.createTBody();
+  for (const row of rows) {
+    const line = tbody.insertRow();
+    for (const cell of row) line.insertCell().append(g1Live(cell));
+  }
+  body.append(table);
+  body.append(g1Bi('First column stays highlighted. Later rows exist on X50 and follow the same label rule.', 'Cột đầu được tô. X50 còn các dòng sau, cùng quy tắc nhãn.', 'p', 'g1-cms-muted'));
+  section.append(body);
+  return section;
+}
+
+function g1CmsRemarks(block) {
+  const section = g1CmsBlock(block);
+  const body = g1Node('div', '', 'g3-wrap g1-block__inner g1-remarks');
+  body.append(g1CmsHeading('Ghi chú'));
+  const lines = [
+    '*Như chưa từng có: so sánh với sản phẩm thế hệ trước, số liệu tính đến ngày ra mắt.',
+    '*6cm: khoảng cách giữa các bậc phải lớn hơn 4cm. Vật cản đơn tối đa 4,2cm trong phòng thí nghiệm.',
+    '*89mm: khi bật VersaLift, robot có thể làm sạch dưới đồ nội thất gần bằng chiều cao thân máy.',
+    '*Lên đến 20.000Pa: đo trong phòng thí nghiệm.',
+  ];
+  lines.forEach((line, index) => body.append(g1Live((index + 1) + '. ' + line, 'p')));
+  body.append(g1Bi('X50 has more lines in custom.remarks. Each line is one note.', 'X50 còn nhiều dòng trong custom.remarks. Mỗi dòng là một ghi chú.', 'p', 'g1-cms-muted'));
+  section.append(body);
+  return section;
+}
+
+function g1CmsFaq(block) {
+  const section = g1CmsBlock(block);
+  const body = g1Node('div', '', 'g3-wrap g1-block__inner');
+  body.append(g1CmsHeading('Câu hỏi thường gặp'));
+  const faq = g1Node('div', '', 'g3-faq');
+  const items = [
+    ['X50 Ultra có những nâng cấp chính nào so với X40 Ultra?', 'Lực hút, loại chổi chính, khả năng nâng cảm biến và chiều cao vượt chướng ngại vật.'],
+    ['Bộ phụ kiện bao gồm những gì?', 'Chổi đôi chống rối, chổi cạnh, bộ lọc, túi bụi, miếng lau và nước lau sàn.'],
+    ['X50 Ultra hỗ trợ những chế độ làm sạch nào?', 'Chỉ hút, chỉ lau, hút và lau, hút trước – lau sau.'],
+    ['Miếng lau có bị ẩm mốc sau khi lau vết bẩn dạng lỏng không?', 'Không. Có sấy khí nóng 45°C.'],
+    ['Có chỉnh được nhiệt độ nước tự làm sạch không?', 'Có. 80°C, 60°C, 45°C và nhiệt độ phòng, trong Dreamehome.'],
+  ];
+  for (const [question, answer] of items) {
+    const details = g1Node('details');
+    details.append(g1Live(question, 'summary'), g1Live(answer, 'p'));
+    faq.append(details);
+  }
+  body.append(faq);
+  section.append(body);
+  return section;
+}
+
+function g1CmsReviews(block) {
+  const section = g1CmsBlock(block);
+  section.classList.add('g3-light-panel');
+  const body = g1Node('div', '', 'g3-wrap g1-block__inner');
+  body.append(g1CmsHeading('Đánh giá của khách hàng'));
+  body.append(g1Bi(
+    'Judge.me widget. There is no product metafield to fill. Stars and text come from the app.',
+    'Widget Judge.me. Không có metafield sản phẩm để điền. Sao và chữ lấy từ app.',
+    'p',
+  ));
+  body.append(g1Live('Đánh giá', 'p', 'g1-cms-review-tab'));
+  section.append(body);
+  return section;
+}
+
+const g1CmsRenderers = {
+  buy: g1CmsBuy,
+  menu: g1CmsMenu,
+  hero: g1CmsHero,
+  bento: g1CmsBento,
+  experts: g1CmsExperts,
+  press: g1CmsPress,
+  reveal: g1CmsReveal,
+  pin: g1CmsPin,
+  compare: g1CmsCompare,
+  slot: g1CmsSlotView,
+  tabs: g1CmsTabbed,
+  pan: g1CmsPan,
+  columns: g1CmsColumns,
+  accordion: g1CmsAccordion,
+  carousel: g1CmsCarousel,
+  scroll: g1CmsScroll,
+  cards: g1CmsCards,
+  box: g1CmsBox,
+  spec: g1CmsSpec,
+  models: g1CmsModels,
+  remarks: g1CmsRemarks,
+  faq: g1CmsFaq,
+  reviews: g1CmsReviews,
+};
+
+function g1CmsGroup(stage, block, seen) {
+  if (seen.has(block.group) || block.group === 'buy' || block.group === 'menu') return;
+  seen.add(block.group);
+  const tab = g1CmsTabs.find(item => item[0] === block.group);
+  if (!tab) return;
+  const band = g1Node('div', '', 'g1-cms-tab');
+  band.append(g1Bi('Tab ' + tab[0] + ' · ' + tab[2], 'Tab ' + tab[0] + ' · ' + tab[1], 'h2'));
+  stage.append(band);
+}
+
+function g1CmsPair(value) {
+  const match = String(value || '').match(/(\d+)\s*×\s*(\d+)/);
+  return match ? match[1] + ' × ' + match[2] : '';
+}
+
+function g1CmsSpecs(block) {
+  return block.sizes.map((size, index) => {
+    let sel = '[data-g1-media="' + block.id + '-' + index + '"]';
+    if (block.id === 'Buy') sel = index === 0 ? '[data-g1-media="buy-0"]' : '[data-g1-media="buy-swatch-0"]';
+    return {
+      sel,
+      slot: block.en + ' · ' + size.name,
+      pc: g1CmsPair(size.sopD),
+      mb: g1CmsPair(size.sopM),
+      pcRatio: '',
+      mbRatio: '',
+      fmt: 'SOP',
+      sm: /logo|thumb|Column image/i.test(size.name),
+      sourceLabel: 'SOP upload',
+      copyTitle: 'Click to copy the SOP upload size',
+    };
+  }).filter(spec => spec.pc);
+}
+
+function g1CmsConfigs() {
+  return g1CmsBlocks.map(block => ({
+    id: block.id,
+    sel: '#' + g1CmsId(block),
+    name: block.en,
+    meta: block.group === 'buy' || block.group === 'menu' || block.group === 'reviews'
+      ? 'In template'
+      : 'Tab ' + block.group,
+    req: true,
+    specs: g1CmsSpecs(block),
+    cms: block,
+  }));
+}
+
+function g1CmsErrorRows(block) {
+  const rows = [];
+  for (const key of block.errors || []) {
+    const value = g1CmsErrors[key];
+    if (Array.isArray(value)) rows.push(...value);
+    else if (value) rows.push(value);
+  }
+  return rows;
+}
+
+function g1CmsFacts(rows) {
+  const list = g1Node('dl', '', 'g1-facts');
+  for (const [en, vi, value] of rows) {
+    const line = g1Node('div');
+    line.append(g1Bi(en, vi, 'dt'), value instanceof Node ? value : g1Live(String(value), 'dd'));
+    list.append(line);
+  }
+  return list;
+}
+
+function g1CmsCode(text) {
+  const code = g1Node('code', text);
+  code.translate = false;
+  return code;
+}
+
+function g1CmsDetails(block, panel) {
+  panel.replaceChildren();
+  const lang = g1CmsLang();
+  const teams = g1Node('div', '', 'g3-fields__teams');
+  teams.setAttribute('role', 'group');
+  const content = g1Node('div', '', 'g3-fields__content g3-section-fields__content');
+  const design = g1Node('div');
+  const text = g1Node('div');
+  const identity = [
+    ['Theme Editor section', 'Section trong Theme Editor', g1CmsPick(block, 'theme')],
+    ['Block name', 'Tên khối', block.block],
+    ['Block file', 'File khối', block.liquid],
+    ['Metafield', 'Metafield', block.metaLabel],
+    ['Metafield code', 'Mã metafield', block.meta],
+    ['Metaobject', 'Metaobject', block.moLabel + (block.mo !== '—' ? ' · ' + block.mo : '')],
+    ['How many', 'Số mục', g1CmsPick(block, 'count')],
+    ['Entry rule', 'Quy tắc đánh số', g1CmsPick(block, 'entry')],
+    ['Legacy handbook id', 'Mã handbook cũ', block.legacy || '—'],
+  ];
+  const factNodes = g1Node('div', '', 'g1-cms-identity');
+  for (const [en, vi, value] of identity) {
+    const row = g1Node('p');
+    row.append(g1Bi(en, vi, 'strong'), g1Live(' ' + value));
+    factNodes.append(row);
+  }
+  design.append(factNodes.cloneNode(true));
+  text.append(factNodes);
+  design.append(g1Bi(g1CmsHow.crop.en, g1CmsHow.crop.vi, 'p', 'g1-order-note'));
+  if (block.knownEn) design.append(g1Bi(block.knownEn, block.knownVi, 'p', 'g1-cms-warn'));
+  if (block.sizes.length) {
+    const table = g1Node('table');
+    const head = table.createTHead().insertRow();
+    for (const [en, vi] of [
+      ['Slot', 'Ô'],
+      ['SOP desktop', 'SOP desktop'],
+      ['SOP mobile', 'SOP di động'],
+      ['On X50, desktop', 'Đang dùng trên X50, desktop'],
+      ['On X50, mobile', 'Đang dùng trên X50, di động'],
+      ['Frame desktop', 'Khung desktop'],
+      ['Frame mobile', 'Khung di động'],
+    ]) head.append(g1Bi(en, vi, 'th'));
+    const body = table.createTBody();
+    for (const size of block.sizes) {
+      const row = body.insertRow();
+      for (const value of [size.name, size.sopD, size.sopM, size.x50D, size.x50M, size.frameD, size.frameM]) {
+        row.insertCell().append(g1Live(value || '—'));
+      }
+    }
+    design.append(table);
+    for (const size of block.sizes) {
+      if (size.noteEn) design.append(g1Bi(size.noteEn, size.noteVi, 'p', 'g1-order-note'));
+    }
+  } else design.append(g1Bi('No image on this block.', 'Khối này không có ảnh.', 'p'));
+  const imageFields = (block.fields || []).filter(field => field.team === 'design');
+  const textFields = (block.fields || []).filter(field => field.team === 'content');
+  function fieldTable(fields) {
+    const table = g1Node('table');
+    const head = table.createTHead().insertRow();
+    for (const [en, vi] of [['Field', 'Ô'], ['Code', 'Mã'], ['Required', 'Bắt buộc'], ['What it does', 'Dùng để']]) {
+      head.append(g1Bi(en, vi, 'th'));
+    }
+    const body = table.createTBody();
+    for (const field of fields) {
+      const row = body.insertRow();
+      row.insertCell().append(g1Live(field.label));
+      row.insertCell().append(g1CmsCode(field.code));
+      row.insertCell().append(g1Bi(field.req ? 'Yes' : 'No', field.req ? 'Có' : 'Không'));
+      row.insertCell().append(g1Bi(field.doesEn, field.doesVi));
+    }
+    return table;
+  }
+  if (imageFields.length) design.append(fieldTable(imageFields));
+  text.append(g1Bi(g1CmsHow.add.en, g1CmsHow.add.vi, 'p'));
+  text.append(g1Bi(g1CmsHow.empty.en, g1CmsHow.empty.vi, 'p', 'g1-order-note'));
+  text.append(g1Bi(g1CmsHow.headings.en, g1CmsHow.headings.vi, 'p', 'g1-order-note'));
+  text.append(g1Bi(g1CmsHow.staleMc.en, g1CmsHow.staleMc.vi, 'p', 'g1-order-note'));
+  if (block.settingsEn) text.append(g1Bi(block.settingsEn, block.settingsVi, 'p'));
+  if (textFields.length) text.append(fieldTable(textFields));
+  else text.append(g1Bi('No text field on the product for this block.', 'Khối này không có ô chữ trên sản phẩm.', 'p'));
+  const errors = g1CmsErrorRows(block);
+  if (errors.length) {
+    text.append(g1Bi('Common mistakes that still apply', 'Lỗi hay gặp, vẫn đúng', 'h3'));
+    const table = g1Node('table');
+    const head = table.createTHead().insertRow();
+    for (const [en, vi] of [['What you see', 'Thấy gì'], ['Why', 'Vì sao'], ['Fix', 'Sửa thế nào']]) head.append(g1Bi(en, vi, 'th'));
+    const body = table.createTBody();
+    for (const error of errors) {
+      const row = body.insertRow();
+      row.insertCell().append(g1Bi(error.enSee, error.viSee));
+      row.insertCell().append(g1Bi(error.enWhy, error.viWhy));
+      row.insertCell().append(g1Bi(error.enFix, error.viFix));
+    }
+    text.append(table);
+  }
+  if (block.knownEn) text.append(g1Bi(block.knownEn, block.knownVi, 'p', 'g1-cms-warn'));
+  const buttons = {};
+  function select(team) {
+    buttons.design.setAttribute('aria-pressed', String(team === 'design'));
+    buttons.content.setAttribute('aria-pressed', String(team === 'content'));
+    design.hidden = team !== 'design';
+    text.hidden = team !== 'content';
+  }
+  for (const [role, en, vi, pane] of [
+    ['design', 'Design', 'Thiết kế', design],
+    ['content', 'Content', 'Nội dung', text],
+  ]) {
+    const button = g1Node('button');
+    button.type = 'button';
+    button.append(g1Bi(en, vi, 'span'), g1Bi(role === 'design' ? 'Images & video' : 'Text fields', role === 'design' ? 'Ảnh và video' : 'Ô chữ', 'strong'));
+    button.addEventListener('click', () => select(role));
+    buttons[role] = button;
+    teams.append(button);
+    content.append(pane);
+  }
+  select(new URLSearchParams(location.search).get('team') === 'content' ? 'content' : 'design');
+  const footer = g1Node('div', '', 'g3-fields__footer');
+  const open = g1Node('button', '', 'g3-fields__reveal');
+  open.type = 'button';
+  open.append(g1Bi('Shopify fields', 'Trường Shopify'));
+  open.addEventListener('click', () => g1FieldBrowser.open(block.id.toLowerCase()));
+  const source = g1Node('a');
+  source.href = g1CmsProduct;
+  source.target = '_blank';
+  source.rel = 'noopener';
+  source.append(g1Bi('Live X50 Ultra', 'X50 Ultra đang bán'));
+  footer.append(open, source);
+  panel.append(teams, content, footer);
+  g1RefreshCmsLanguage();
+}
+
+function g1MountCmsDetails() {
+  for (const block of g1CmsBlocks) {
+    const tag = document.getElementById('sec-' + g1CmsId(block).replace(/^g1-/, ''));
+    const realTag = document.getElementById('sec-' + String(block.id).toLowerCase().replace(/[^a-z0-9]+/g, '-'));
+    const heading = realTag || tag;
+    if (!heading) continue;
+    const button = g1Node('button', '', 'g3-section-toggle');
+    button.type = 'button';
+    button.id = heading.id + '-toggle';
+    button.setAttribute('aria-expanded', 'false');
+    const content = g1Node('span', '', 'hb-sec-tag__inner');
+    for (const side of heading.firstElementChild.children) {
+      const span = g1Node('span', '', side.className);
+      span.append(...side.childNodes);
+      content.append(span);
+    }
+    const arrow = g1Node('span', '', 'g3-section-toggle__chevron');
+    arrow.setAttribute('aria-hidden', 'true');
+    content.lastElementChild.append(g1Bi('Details', 'Chi tiết', 'span', 'g3-section-toggle__label'), arrow);
+    button.append(content);
+    heading.classList.add('g3-section-heading');
+    heading.replaceChildren(button);
+    const panel = g1Node('section', '', 'g3-section-fields');
+    panel.id = heading.id + '-details';
+    panel.hidden = true;
+    panel.setAttribute('aria-labelledby', button.id);
+    button.setAttribute('aria-controls', panel.id);
+    heading.after(panel);
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') === 'true';
+      document.querySelectorAll('.g3-section-toggle[aria-expanded="true"]').forEach(other => {
+        if (other === button) return;
+        other.setAttribute('aria-expanded', 'false');
+        const otherPanel = document.getElementById(other.getAttribute('aria-controls'));
+        if (otherPanel) otherPanel.hidden = true;
+      });
+      button.setAttribute('aria-expanded', String(!open));
+      panel.hidden = open;
+      if (!open) g1CmsDetails(block, panel);
+    });
+  }
+}
+
+function g1CmsTable() {
+  const table = document.getElementById('g1-media-table');
+  table.replaceChildren();
+  const head = table.createTHead().insertRow();
+  for (const label of ['ID', 'Block', 'Slot', 'SOP desktop', 'SOP mobile', 'X50 desktop', 'X50 mobile', 'Frame desktop', 'Frame mobile']) {
+    head.append(g1Node('th', label));
+  }
+  const body = table.createTBody();
+  for (const block of g1CmsBlocks) {
+    for (const size of block.sizes) {
+      const row = body.insertRow();
+      row.insertCell().textContent = block.id;
+      row.insertCell().textContent = block.vi;
+      row.insertCell().textContent = size.name;
+      for (const value of [size.sopD, size.sopM, size.x50D, size.x50M, size.frameD, size.frameM]) {
+        row.insertCell().textContent = value || '—';
+      }
+    }
+  }
+}
+
+function g1RegisterCmsLanguage() {
+  for (const block of g1CmsBlocks) {
+    handbookVietnamese[block.en] = block.vi;
+    handbookVietnamese[block.id + ' · ' + block.en] = block.id + ' · ' + block.vi;
+  }
+  Object.assign(handbookVietnamese, {
+    'In template': 'Trong template',
+    'Tab 1': 'Tab 1',
+    'Tab 2': 'Tab 2',
+    'Tab 3': 'Tab 3',
+    'Tab 4': 'Tab 4',
+    'Tab 5': 'Tab 5',
+    'Tab 6': 'Tab 6',
+    'SOP upload': 'Cỡ SOP',
+    'Click to copy the SOP upload size': 'Bấm để chép cỡ SOP',
+    'Flagship reference sizes': 'Cỡ ảnh Flagship',
+    'SOP size is the upload target. X50 is the file on the live product. Frame is the measured render. The theme crops to the frame.': 'SOP là cỡ nên tải lên. X50 là file đang dùng. Khung là kích thước đã đo lúc render. Theme cắt theo khung.',
+    'Checked against the live Flagship template on': 'Đối chiếu template Flagship ngày',
+    'Legacy US order': 'Thứ tự US cũ',
+  });
+  for (const block of g1CmsBlocks) {
+    for (const size of block.sizes) {
+      handbookVietnamese[block.en + ' · ' + size.name] = block.vi + ' · ' + size.name;
+    }
+  }
+}
+
+function g1MountCmsHandbook() {
+  const stage = document.getElementById('g1-preview');
+  g1CmsIntro(stage);
+  const seen = new Set();
+  for (const block of g1CmsBlocks) {
+    g1CmsGroup(stage, block, seen);
+    const render = g1CmsRenderers[block.layout];
+    stage.append(render(block));
+  }
+  mountG1Controls(stage);
+  g1CmsTable();
+  const date = document.getElementById('g1-audit-date');
+  date.dateTime = '2026-12-04';
+  date.textContent = '04/12/2026';
+  g1RegisterCmsLanguage();
+  const configs = g1CmsConfigs();
+  initHandbook(configs);
+  const browser = prepareG1CmsFieldBrowser(configs);
+  window.g1FieldBrowser = initG3ShopifyFields(browser.sections, {
+    sectionData: browser.sectionData,
+    defaultSection: '1.1',
+    previewStylesheet: '/g1/guide.css',
+    mountControls: mountG1Controls,
+    sourceURL: g1CmsProduct,
+    exampleHeading: 'What to enter',
+    inline: false,
+  });
+  g1MountCmsDetails();
+  document.querySelector('[data-g3-open-fields]')?.addEventListener('click', event => {
+    const current = document.getElementById('hb-jump')?.value.replace(/^sec-/, '');
+    const block = g1CmsBlocks.find(item => item.id.toLowerCase().replace(/[^a-z0-9]+/g, '-') === current);
+    if (!block) return;
+    event.stopImmediatePropagation();
+    g1FieldBrowser.open(block.id.toLowerCase());
+  }, true);
+  document.addEventListener('hb-language-change', g1RefreshCmsLanguage);
+  g1RefreshCmsLanguage();
+}

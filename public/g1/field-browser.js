@@ -1,5 +1,37 @@
 'use strict';
 
+function prepareG1CmsFieldBrowser(configs) {
+  const sections = configs.map(config => {
+    const root = document.querySelector(config.sel);
+    return {
+      ...config,
+      markup: root ? root.outerHTML : '',
+      fieldIds: new Set(root ? Array.from(root.querySelectorAll('[data-g3-field]'), element => element.dataset.g3Field) : []),
+    };
+  });
+  return {
+    sections,
+    sectionData(section) {
+      const block = section.cms;
+      const vi = handbookLanguage.current() === 'vi';
+      const fields = (block.fields || []).map(field => ({
+        label: (vi ? block.metaLabel : block.meta) + ' · ' + field.label,
+        id: field.code,
+        team: field.team,
+        type: 'cms',
+        example: (field.req ? (vi ? 'Bắt buộc. ' : 'Required. ') : '') + (vi ? field.doesVi : field.doesEn),
+        showId: true,
+      }));
+      return {
+        fields,
+        media: new Map(),
+        note: vi ? block.entryVi : block.entryEn,
+        mapping: { name: vi ? block.block : block.block, path: '' },
+      };
+    },
+  };
+}
+
 function prepareG1FieldBrowser(configs) {
   const data = new Map();
   const renderFields = {

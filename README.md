@@ -9,11 +9,11 @@
 
 | Layout | US reference | Handbook | Download |
 | --- | --- | --- | --- |
-| G1 | X50 Ultra | [G1 handbook](https://dreame-theme-handbook.vercel.app/g1/) | [G1 media CSV](public/g1/media.csv) · [US design order CSV](public/g1/us-design-order.csv) |
+| G1 | X50 Ultra Flagship (VN CMS) | [G1 handbook](https://dreame-theme-handbook.vercel.app/g1/?lang=vi) | [G1 media CSV](public/g1/media.csv) · [Legacy US order CSV](public/g1/us-design-order.csv) |
 | G2 | L60 Pro Ultra | [G2 handbook](https://dreame-theme-handbook.vercel.app/) | [G2 media CSV](SPEC_SUMMARY.csv) |
 | G3 | Z30 | [G3 handbook](https://dreame-theme-handbook.vercel.app/g3/) | [G3 media CSV](public/g3/media.csv) |
 
-G1 uses the shared Media Handbook toolbar, responsive views and source-size badges. The X50 Ultra preview follows the 27 sections in **G1 Layout**. Section Details lists the VN module, **Media Order** export brief and **Content Input** fields. Media specs links to X50 Ultra US files and records original dimensions, captured CDN variants and rendered frames at 1440 × 900 and 390 × 844. The US design order CSV records source roles, crop differences and workbook export specs. G1-04 uses the live US mobile artwork ratio of 945 × 1450. G1-24 has distinct grid thumbnails and enlargement images for both devices. G1-09 and G1-11 show the shared clips with separate tab copy. The interactive **Shopify fields** browser lists the live US section element id and labels Liquid setting IDs as unverified when they are not in the page DOM. G3 still uses verified IDs from its theme template.
+G1 is the Flagship CMS entry guide for the VN content team. The preview follows the live template `product.dreame-flagship-product`: buy box, a 7-item sticky menu, blocks **1.1–6.5** under six tabs, then Judge.me. Details use the Theme Editor block name, the Vietnamese metafield label, and the `custom.*` code. Size badges copy the SOP upload size. Each block also lists the file on live X50 Ultra and the measured render frame. The theme crops to that frame and does not enforce the file size. The old US module order remains only as a legacy note and in the legacy CSV. G2 and G3 are unchanged.
 
 Choose **VI** or **EN** in G2 and G3. The language follows the layout links and the 390 px Mobile preview. Append `?lang=vi` to a handbook link to share the Vietnamese view. Add &sizes=1 to open a shared link with source-size badges visible. The G3 **Download CSV** button uses the selected language.
 
