@@ -851,11 +851,15 @@ function g1CmsMetafieldsView() {
   card.append(g1MetaRow('[Filter] Trạm sạc', dock));
   card.append(g1MetaRow('[Filter] Chổi chính', g1APill('Chổi đôi chống rối')));
 
-  card.append(g1MetaRow('[Filter] Giẻ lau', g1APill('Giẻ lau xoay')));
+  const mop = g1APill('Giẻ lau xoay');
+  mop.title = 'Giẻ lau xoay, Xoè giẻ';
+  card.append(g1MetaRow('[Filter] Giẻ lau', mop));
   card.append(g1MetaRow('[Filter] Lực hút', g1APill('≥ 20.000Pa')));
   card.append(g1MetaRow('[Filter] Xoè chổi cạnh', g1APill('Có')));
   card.append(g1MetaRow('[Filter] Lau sàn nước nóng', g1APill('Không')));
-  card.append(g1MetaRow('[Filter] Loại sàn phù hợp', g1APill('Sàn gỗ')));
+  const floor = g1APill('Sàn gỗ');
+  floor.title = 'Sàn gỗ, Sàn gạch, Sàn có thảm';
+  card.append(g1MetaRow('[Filter] Loại sàn phù hợp', floor));
   for (const label of ['[Filter] Chế độ lau sàn', '[Filter] Cuộn lăn tràn viền', '[Filter] Ngã phẳng 180 độ', '[Filter] Chống rối, cắt tóc', '[Filter] Diện tích', '[Filter] Bộ lọc']) {
     card.append(g1MetaRow(label, g1AddPill()));
   }
@@ -1304,7 +1308,7 @@ function g1EditorIcon(kind) {
   icon.setAttribute('aria-hidden', 'true');
   const svg = {
     section: '<svg viewBox="0 0 20 20" width="16" height="16"><path fill="currentColor" d="M3.5 6.25c0-1.519 1.231-2.75 2.75-2.75.414 0 .75.336.75.75s-.336.75-.75.75c-.69 0-1.25.56-1.25 1.25 0 .414-.336.75-.75.75s-.75-.336-.75-.75Z"/><path fill="currentColor" fill-rule="evenodd" d="M3.5 9.25c0-.966.784-1.75 1.75-1.75h9.5c.966 0 1.75.784 1.75 1.75v1.5c0 .966-.784 1.75-1.75 1.75h-9.5c-.966 0-1.75-.784-1.75-1.75v-1.5Zm1.75-.25c-.138 0-.25.112-.25.25v1.5c0 .138.112.25.25.25h9.5c.138 0 .25-.112.25-.25v-1.5c0-.138-.112-.25-.25-.25h-9.5Z"/><path fill="currentColor" d="M3.5 13.75c0 1.519 1.231 2.75 2.75 2.75.414 0 .75-.336.75-.75s-.336-.75-.75-.75c-.69 0-1.25-.56-1.25-1.25 0-.414-.336-.75-.75-.75s-.75.336-.75.75Z"/><path fill="currentColor" d="M13.75 3.5c1.519 0 2.75 1.231 2.75 2.75 0 .414-.336.75-.75.75s-.75-.336-.75-.75c0-.69-.56-1.25-1.25-1.25-.414 0-.75-.336-.75-.75s.336-.75.75-.75Z"/><path fill="currentColor" d="M13.75 16.5c1.519 0 2.75-1.231 2.75-2.75 0-.414-.336-.75-.75-.75s-.75.336-.75.75c0 .69-.56 1.25-1.25 1.25-.414 0-.75.336-.75.75s.336.75.75.75Z"/><path fill="currentColor" d="M11.75 4.25c0 .414-.336.75-.75.75h-2c-.414 0-.75-.336-.75-.75s.336-.75.75-.75h2c.414 0 .75.336.75.75Z"/><path fill="currentColor" d="M11 16.5c.414 0 .75-.336.75-.75s-.336-.75-.75-.75h-2c-.414 0-.75.336-.75.75s.336.75.75.75h2Z"/></svg>',
-    content: '<svg viewBox="0 0 20 20" width="16" height="16"><path fill="currentColor" d="M7.25 6.5a.75.75 0 0 0 0 1.5h5.5a.75.75 0 0 0 0-1.5h-5.5Zm-.75 3.5a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 0 1.5h-5.5a.75.75 0 0 1-.75-.75Zm.75 2a.75.75 0 0 0 0 1.5h3.5a.75.75 0 0 0 0-1.5h-3.5Z"/><path fill="currentColor" fill-rule="evenodd" d="M7.25 3.5a3.75 3.75 0 0 0-3.75 3.75v5.5a3.75 3.75 0 0 0 3.75 3.75h5.5a3.75 3.75 0 0 0 3.75-3.75v-5.5a3.75 3.75 0 0 0-3.75-3.75h-5.5Zm-2.25 3.75a2.25 2.25 0 0 1 2.25-2.25h5.5a2.25 2.25 0 0 1 2.25 2.25v5.5a2.25 2.25 0 0 1-2.25 2.25h-5.5a2.25 2.25 0 0 1-2.25-2.25v-5.5Z"/></svg>',
+    content: '<svg viewBox="0 0 16 16" width="16" height="16"><rect x="1.4" y="1.4" width="13.2" height="13.2" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="3.5" y="4.1" width="9" height="1.6" rx="0.4" fill="currentColor"/><rect x="3.5" y="7.2" width="9" height="1.6" rx="0.4" fill="currentColor"/><rect x="3.5" y="10.3" width="5.6" height="1.6" rx="0.4" fill="currentColor"/></svg>',
     link: '<svg viewBox="0 0 20 20" width="16" height="16"><path fill="currentColor" fill-rule="evenodd" d="M15.842 4.175a3.746 3.746 0 0 0-5.298 0l-2.116 2.117a3.75 3.75 0 0 0 .01 5.313l.338.336a.75.75 0 1 0 1.057-1.064l-.339-.337a2.25 2.25 0 0 1-.005-3.187l2.116-2.117a2.246 2.246 0 1 1 3.173 3.18l-1.052 1.047a.75.75 0 0 0 1.058 1.064l1.052-1.047a3.746 3.746 0 0 0 .006-5.305Zm-11.664 11.67a3.75 3.75 0 0 0 5.304 0l2.121-2.121a3.75 3.75 0 0 0 0-5.303l-.362-.362a.75.75 0 0 0-1.06 1.06l.362.362a2.25 2.25 0 0 1 0 3.182l-2.122 2.122a2.25 2.25 0 1 1-3.182-3.182l1.07-1.07a.75.75 0 1 0-1.062-1.06l-1.069 1.069a3.75 3.75 0 0 0 0 5.303Z"/></svg>',
     code: '',
     color: '<svg viewBox="0 0 20 20" width="16" height="16"><path fill="currentColor" fill-rule="evenodd" d="M5 3a.75.75 0 0 0 0 1.5h2.69l-5.013 5.012a1.75 1.75 0 0 0 0 2.475l4.086 4.086a1.75 1.75 0 0 0 2.474 0l6.543-6.543a.75.75 0 0 0 0-1.06l-4.793-4.793-.013-.014-.444-.443a.75.75 0 0 0-.53-.22H5Zm4.921 1.732.799.798.009.01 3.46 3.46-1.69 1.69-1.865-1.867a1.25 1.25 0 0 0-1.768 0l-1.293 1.293a1.25 1.25 0 0 0 0 1.768l1.866 1.866-1.262 1.262a.25.25 0 0 1-.354 0l-4.086-4.085a.25.25 0 0 1 0-.354l5.836-5.836a.25.25 0 0 1 .348-.005Zm.579 7.957.94-.94-1.69-1.688-.94.939 1.69 1.69Z"/><path fill="currentColor" d="M17 15a1.5 1.5 0 1 1-3 0c0-.53.614-2.122 1.057-3.2a.476.476 0 0 1 .886 0c.443 1.078 1.057 2.67 1.057 3.2Z"/></svg>',
