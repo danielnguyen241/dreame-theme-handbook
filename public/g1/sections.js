@@ -2,7 +2,7 @@
 // ids match g1CmsBlocks. The old US G1-01 … G1-27 module list is not this handbook.
 const g1Sections = [
   { id: 'Buy', jump: 'Buy box · Thông tin sản phẩm Dreame', tagId: 'Buy box', tagName: 'Thông tin sản phẩm Dreame', theme: 'Thông tin sản phẩm Dreame' },
-  { id: 'Menu', jump: 'Menu sản phẩm', tagId: 'Menu sản phẩm', tagName: '', theme: 'Menu sản phẩm' },
+  { id: 'Menu', jump: 'Menu sản phẩm', tagId: 'Menu', tagName: 'Menu sản phẩm', theme: 'Menu sản phẩm' },
   { id: '1.1', jump: '1.1 · Banner đầu trang', tagId: '1.1', tagName: 'Banner đầu trang', theme: '1. Tổng quan' },
   { id: '1.2', jump: '1.2 · Lưới tính năng nổi bật', tagId: '1.2', tagName: 'Lưới tính năng nổi bật', theme: '1. Tổng quan' },
   { id: '1.3', jump: '1.3 · Chuyên gia nói gì', tagId: '1.3', tagName: 'Chuyên gia nói gì', theme: '1. Tổng quan' },
@@ -39,5 +39,5 @@ const g1Sections = [
   { id: '6.3', jump: '6.3 · So sánh model', tagId: '6.3', tagName: 'So sánh model', theme: '6. Phụ kiện & Thông số' },
   { id: '6.4', jump: '6.4 · Ghi chú', tagId: '6.4', tagName: 'Ghi chú', theme: '6. Phụ kiện & Thông số' },
   { id: '6.5', jump: '6.5 · Câu hỏi thường gặp', tagId: '6.5', tagName: 'Câu hỏi thường gặp', theme: '6. Phụ kiện & Thông số' },
-  { id: 'Reviews', jump: 'Đánh giá khách hàng', tagId: 'Đánh giá khách hàng', tagName: '', theme: 'Đánh giá khách hàng' },
+  { id: 'Reviews', jump: 'Đánh giá khách hàng', tagId: 'Reviews', tagName: 'Đánh giá khách hàng', theme: 'Đánh giá khách hàng' },
 ];

@@ -1,6 +1,6 @@
 ID,Block,Slot,SOP desktop,SOP mobile,X50 desktop,X50 mobile,Frame desktop,Frame mobile,Note
-Buy,Khối mua hàng,Main image,≥1600 × 1600,≥1600 × 1600,900–2000 px square; variants 1296 × 1296,same file,590 × 590,366 × 366,Tối thiểu theo SOP. Theme phóng tới khoảng 2000 px.
-Buy,Khối mua hàng,Thumbnail,216 × 216 crop,216 × 216 crop,same gallery file,same gallery file,95 × 95,65 × 65,Theme cắt từ ảnh vuông.
+Buy,Thông tin sản phẩm Dreame,Main image,≥1600 × 1600,≥1600 × 1600,900–2000 px square; variants 1296 × 1296,same file,590 × 590,366 × 366,Tối thiểu theo SOP. Theme phóng tới khoảng 2000 px.
+Buy,Thông tin sản phẩm Dreame,Thumbnail,216 × 216 crop,216 × 216 crop,same gallery file,same gallery file,95 × 95,65 × 65,Theme cắt từ ảnh vuông.
 1.1,Banner đầu trang,Banner,2560 × 1067,800 × 1228,1920 × 800,800 × 1228,1440 × 600,390 × 599,"SOP là 12:5, lớn hơn file X50. X50 cùng tỉ lệ 12:5. Kiểu chữ nổi bật: tiêu đề ẩn từ ≤850px."
 1.2,Lưới tính năng nổi bật,"Tiles 1, 3, 8, 9",1600 × 1344,1200 × 1800,"400 × 336 (tiles 1, 3); 318 × 267 (tiles 8, 9)",400 × 600,349 × 293,350 × 525,Ô 8–9 không có khung đo riêng. SOP di động là ảnh dọc của Image mobile.
 1.2,Lưới tính năng nổi bật,Tile 2,1600 × 2400,1200 × 1800,400 × 600,400 × 514,422 × 543,350 × 525,Ô dọc.

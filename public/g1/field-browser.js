@@ -3,10 +3,12 @@
 function prepareG1CmsFieldBrowser(configs) {
   const sections = configs.map(config => {
     const root = document.querySelector(config.sel);
+    const mediaKeys = root ? Array.from(root.querySelectorAll('[data-g3-media]'), el => el.dataset.g3Media) : [];
     return {
       ...config,
       markup: root ? root.outerHTML : '',
       fieldIds: new Set(root ? Array.from(root.querySelectorAll('[data-g3-field]'), element => element.dataset.g3Field) : []),
+      mediaKeys,
     };
   });
   return {
@@ -14,19 +16,49 @@ function prepareG1CmsFieldBrowser(configs) {
     sectionData(section) {
       const block = section.cms;
       const vi = handbookLanguage.current() === 'vi';
-      const fields = (block.fields || []).map(field => ({
-        label: (vi ? block.metaLabel : block.meta) + ' · ' + field.label,
-        id: field.code,
-        team: field.team,
-        type: 'cms',
-        example: (field.req ? (vi ? 'Bắt buộc. ' : 'Required. ') : '') + (vi ? field.doesVi : field.doesEn),
-        showId: true,
-      }));
+      const media = new Map();
+      for (const spec of section.specs || []) {
+        const key = spec.sel?.match(/"([^"]+)"/)?.[1];
+        if (key) media.set(key, spec);
+      }
+      const allMedia = section.mediaKeys || [];
+      const hasMobileField = (block.fields || []).some(f => /_mobile$/.test(f.code));
+      const fields = (block.fields || []).map(field => {
+        let binding = {};
+        if (field.team === 'design' && allMedia.length) {
+          let slots = allMedia;
+          if (block.id === 'Buy' && field.code === 'media') slots = allMedia.filter(k => k.startsWith('buy-') && !k.startsWith('buy-swatch-'));
+          else if (block.id === '6.1' && field.code === 'box_overview') slots = allMedia.filter(k => k === '6.1-overview');
+          else if (block.id === '6.1' && field.code === 'image_large') slots = allMedia.filter(k => k.startsWith('6.1-large-'));
+          else if (block.id === '6.1' && field.code === 'image') slots = allMedia.filter(k => /^6\.1-\d+$/.test(k));
+          else if (block.id === '1.3' && field.code === 'image') slots = allMedia.filter(k => /^1\.3-[135]$/.test(k));
+          if (!slots.length) slots = allMedia;
+          const viewport = /_mobile$/.test(field.code) ? 'mobile'
+            : (field.code === 'image_desktop' || (hasMobileField && (field.code === 'image' || field.code === 'video'))) ? 'desktop'
+            : null;
+          const spec = media.get(slots[0]);
+          const info = spec
+            ? (viewport === 'mobile' && spec.mb ? spec.mb + ' px'
+              : viewport === 'desktop' ? spec.pc + ' px'
+              : spec.mb ? spec.pc + ' px / ' + spec.mb + ' px' : spec.pc + ' px')
+            : '';
+          binding = { media: slots[0], slots, viewport, info };
+        }
+        return {
+          label: (vi ? block.metaLabel : block.meta) + ' · ' + field.label,
+          id: field.code,
+          team: field.team,
+          type: 'cms',
+          example: (field.req ? (vi ? 'Bắt buộc. ' : 'Required. ') : '') + (vi ? field.doesVi : field.doesEn),
+          showId: true,
+          ...binding,
+        };
+      });
       return {
         fields,
-        media: new Map(),
+        media,
         note: vi ? block.entryVi : block.entryEn,
-        mapping: { name: vi ? block.block : block.block, path: '' },
+        mapping: { name: block.block, path: '' },
       };
     },
   };
