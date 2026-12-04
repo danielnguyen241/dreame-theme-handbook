@@ -1,42 +1,42 @@
-ID,Khối,Ô,SOP desktop,SOP di động,X50 desktop,X50 di động,Khung desktop,Khung di động,Ghi chú
-Buy,Thông tin sản phẩm Dreame,Main image,≥1600 × 1600,≥1600 × 1600,900–2000 px square; variants 1296 × 1296,same file,590 × 590,366 × 366,Tối thiểu theo SOP. Theme phóng tới khoảng 2000 px.
-Buy,Thông tin sản phẩm Dreame,Thumbnail,216 × 216 crop,216 × 216 crop,same gallery file,same gallery file,95 × 95,65 × 65,Theme cắt từ ảnh vuông.
+Mã,Khối,Ô,SOP máy tính,SOP điện thoại,X50 máy tính,X50 điện thoại,Khung máy tính,Khung điện thoại,Ghi chú
+Buy,Thông tin sản phẩm Dreame,Ảnh chính,≥1600 × 1600,≥1600 × 1600,900–2000 px vuông; biến thể 1296 × 1296,cùng file,590 × 590,366 × 366,Tối thiểu theo SOP. Theme phóng tới khoảng 2000 px.
+Buy,Thông tin sản phẩm Dreame,Ảnh nhỏ,216 × 216 (cắt vuông),216 × 216 (cắt vuông),cùng file gallery,cùng file gallery,95 × 95,65 × 65,Theme cắt từ ảnh vuông.
 1.1,Banner đầu trang,Banner,2560 × 1067,800 × 1228,1920 × 800,800 × 1228,1440 × 600,390 × 599,"SOP là 12:5, lớn hơn file X50. X50 cùng tỉ lệ 12:5. Kiểu chữ nổi bật: tiêu đề ẩn từ ≤850px."
-1.2,Lưới tính năng nổi bật,"Tiles 1, 3, 8, 9",1600 × 1344,1200 × 1800,"400 × 336 (tiles 1, 3); 318 × 267 (tiles 8, 9)",400 × 600,349 × 293,350 × 525,Ô 8–9 không có khung đo riêng. SOP di động là ảnh dọc của Image mobile.
-1.2,Lưới tính năng nổi bật,Tile 2,1600 × 2400,1200 × 1800,400 × 600,400 × 514,422 × 543,350 × 525,Ô dọc.
-1.2,Lưới tính năng nổi bật,"Tiles 4, 5",1600 × 1068,1200 × 1800,400 × 267,400 × 600,349 × 233,350 × 525,
-1.2,Lưới tính năng nổi bật,"Tiles 6, 7",1600 × 784,1200 × 1800,400 × 196,400 × 600,349 × 171,350 × 525,"File X50 nhỏ hơn SOP nhiều, dễ mờ trong khung desktop."
-1.3,Chuyên gia nói gì,Channel logo,200 × 200 (sample often 400 × 400),200 × 200,160 × 160,160 × 160,—,—,"Image là logo kênh, không phải ảnh cắt từ video."
-1.4,Truyền thông nói gì,Logo,400 × 400,400 × 400,400 × 400,400 × 400,—,—,Di động ghép hai thẻ mỗi khung.
-2.1,Video cuộn hiện chữ,Video or image,1920 × 1080 or 2560 × 1440,portrait still if used,video,video,1440 × 898,390 × 748,Mục 1 của X50 là video.
-2.2,Tab ghim cuộn 1,Background video,1920 × 1080 or 2560 × 1440,—,video on tab 1,video on tab 1,1440 × 900,350 × 197,Tab sau dùng video của mục đầu.
-2.3,So sánh 2 media,Still,1800 × 1490,—,cover 870 × 720 (entry dump also lists 400 × 331),684 × 560,436 × 360,350 × 280,"400 × 331 là số trong dump mục; spec đo ảnh bìa lớn hơn. Video khi rê chuột chỉ có trên desktop, SOP 1920 × 1080."
-2.4,Khối media + chữ,Media,1920 × 1080,"portrait, often 780 × 1440–1688",See the known shift,See the known shift,900 × 375,350 × 537,SOP là cỡ nên tải. Khung là số đo tại đúng vị trí template trên X50. File đang nằm ở vị trí đó bị lệch — xem ghi chú. Đừng coi file đó là đúng mục.
-2.5,Tab ghim cuộn 2,Background video,1920 × 1080 or 2560 × 1440,—,video on tab 1,video on tab 1,1440 × 900,350 × 197,
-2.6,Khối media + chữ,Media,1920 × 1080,"portrait, often 780 × 1440–1688",See the known shift,See the known shift,900 × 380,350 × 758,SOP là cỡ nên tải. Khung là số đo tại đúng vị trí template trên X50. File đang nằm ở vị trí đó bị lệch — xem ghi chú. Đừng coi file đó là đúng mục.
-2.7,Khối media + chữ,Media,1920 × 1080,"portrait, often 780 × 1440–1688",See the known shift,See the known shift,900 × 380,390 × 720,SOP là cỡ nên tải. Khung là số đo tại đúng vị trí template trên X50. File đang nằm ở vị trí đó bị lệch — xem ghi chú. Đừng coi file đó là đúng mục.
-3.1,Video cuộn hiện chữ,Video or image,1920 × 1080 or 2560 × 1440,—,video,video,1440 × 898,390 × 748,Hiệu ứng rise. Quãng cuộn 100.
-3.2,Khối media + chữ,Media,1920 × 1080,"portrait, often 780 × 1440–1688",See the known shift,See the known shift,900 × 380,390 × 720,SOP là cỡ nên tải. Khung là số đo tại đúng vị trí template trên X50. File đang nằm ở vị trí đó bị lệch — xem ghi chú. Đừng coi file đó là đúng mục.
-3.3,Khối media + chữ,Media,1920 × 1080,"portrait, often 780 × 1440–1688",See the known shift,See the known shift,900 × 507,350 × 758,SOP là cỡ nên tải. Khung là số đo tại đúng vị trí template trên X50. File đang nằm ở vị trí đó bị lệch — xem ghi chú. Đừng coi file đó là đúng mục.
-3.4,Media dạng tab 1,Tab image,2400 × 1200,—,400 × 200,400 × 350,900 × 450,350 × 306,File X50 quá nhỏ so với khung 900 × 450. Nên tải lại.
-3.5,Ảnh trượt khi cuộn,Pan image,2560 × 1635,portrait,2560 × 1635,780 × 2216,1440 × 1305,390 × 749,"Tỉ lệ SOP khoảng 1,57:1."
-3.6,Ảnh + chữ 2 cột,Column image,1800 × 1278,1200 × 980,840 × 597,684 × 560,420 × 298,350 × 286,"Dump mục ghi 400 × 284 / 400 × 327, có thể là bản nhỏ của cùng file. Spec đo 840 × 597 / 684 × 560."
-4.1,Video cuộn hiện chữ,Image or video,1920 × 1080 or 2560 × 1440,portrait still if used,2049 × 1228,750 × 761,1440 × 898,390 × 748,"Mục 3 của X50 là ảnh, không phải video."
-4.2,Khối media + chữ,Media,1920 × 1080,"portrait, often 780 × 1440–1688",See the known shift,See the known shift,900 × 450,350 × 286,SOP là cỡ nên tải. Khung là số đo tại đúng vị trí template trên X50. File đang nằm ở vị trí đó bị lệch — xem ghi chú. Đừng coi file đó là đúng mục.
-4.3,Accordion media 1,Item image,1600 × 1548,—,620 × 600,684 × 560,468 × 453,333 × 272,X50 nhỏ hơn SOP khá nhiều.
-4.4,Khối media + chữ,Media,1920 × 1080 (X50 overlay files are often 2560 × 1080),"portrait, often 780 × 1440–1688",See the known shift,See the known shift,1440 × 900,390 × 319,SOP là cỡ nên tải. Khung là số đo tại đúng vị trí template trên X50. File đang nằm ở vị trí đó bị lệch — xem ghi chú. Đừng coi file đó là đúng mục.
-4.5,Accordion media 2,Item image,1600 × 1548,—,620 × 600,684 × 560,468 × 453,333 × 272,
-5.1,Video cuộn hiện chữ,Image or video,1920 × 1080 or 2560 × 1440,portrait still if used,1920 × 1080,780 × 1688,1440 × 898,390 × 748,Mục 4 của X50 là ảnh.
-5.2,Khối media + chữ,Media,1920 × 1080,"portrait, often 780 × 1440–1688",See the known shift,See the known shift,900 × 506,350 × 197,SOP là cỡ nên tải. Khung là số đo tại đúng vị trí template trên X50. File đang nằm ở vị trí đó bị lệch — xem ghi chú. Đừng coi file đó là đúng mục.
-5.3,Media dạng tab 2,Tab image,2400 × 1200,—,1600 × 800 and 1200 × 600,800 × 700 and 640 × 560,900 × 450,350 × 306,
-5.4,Khối media + chữ,Media,1920 × 1080,"portrait, often 780 × 1440–1688",See the known shift,See the known shift,900 × 506,390 × 219,SOP là cỡ nên tải. Khung là số đo tại đúng vị trí template trên X50. File đang nằm ở vị trí đó bị lệch — xem ghi chú. Đừng coi file đó là đúng mục.
-5.5,Carousel thẻ ảnh,Card,1800 × 1080,—,800 × 480 and 1200 × 720,640 × 560 and 800 × 700,593 × 356,227 × 198,Tỉ lệ SOP là 5:3.
-5.6,Media cuộn,Slide,2400 × 1200,near-square mobile,400 × 200,400 × 327,900 × 450,350 × 286,File X50 quá nhỏ so với khung desktop.
-5.7,Khối media + chữ,Media,1920 × 1080,"portrait, often 780 × 1440–1688",See the known shift,See the known shift,900 × 410,350 × 286,SOP là cỡ nên tải. Khung là số đo tại đúng vị trí template trên X50. File đang nằm ở vị trí đó bị lệch — xem ghi chú. Đừng coi file đó là đúng mục.
-5.8,Lưới thẻ ảnh,Wide card,2400 × 1068,near-square,1800 × 801,855 × 1050,900 × 401,350 × 430,
-5.8,Lưới thẻ ảnh,Narrow card,2400 × 1068,near-square,885 × 801,855 × 1050,443 × 401,350 × 430,"Một thẻ X50 không có ảnh, chỉ có icon."
-5.9,Khối media + chữ,Media,1920 × 1080,"portrait, often 780 × 1440–1688",See the known shift,See the known shift,900 × 506,350 × 197,SOP là cỡ nên tải. Khung là số đo tại đúng vị trí template trên X50. File đang nằm ở vị trí đó bị lệch — xem ghi chú. Đừng coi file đó là đúng mục.
-6.1,Trong hộp – Danh sách,Thumbnail,600 × 600,600 × 600,300 × 300,300 × 300,399 × 399,350 × 350,"Một sách hướng dẫn của X50 là 572 × 581, không vuông."
-6.1,Trong hộp – Danh sách,Large preview,1200 × 1200,1200 × 1200,600 × 600,600 × 600,399 × 399,350 × 350,image_large trống thì dùng ảnh nhỏ.
-6.2,Bảng thông số,Dimension drawing,2400 × 1200,portrait,3000 × 1500,2400 × 2400,900 × 450,350 × 350,SOP là 2:1. Desktop X50 cũng 2:1 nhưng lớn hơn. File di động là vuông.
-6.3,So sánh model,Column image,90 × 90,90 × 90,96 × 96,96 × 96,—,—,Trống thì lấy ảnh sản phẩm được gắn.
+1.2,Lưới tính năng nổi bật,"Ô 1, 3, 8, 9",1600 × 1344,1200 × 1800,"400 × 336 (ô 1, 3); 318 × 267 (ô 8, 9)",400 × 600,349 × 293,350 × 525,Ô 8–9 không có khung đo riêng. SOP di động là ảnh dọc của Image mobile.
+1.2,Lưới tính năng nổi bật,Ô 2 (dọc),1600 × 2400,1200 × 1800,400 × 600,400 × 514,422 × 543,350 × 525,Ô dọc.
+1.2,Lưới tính năng nổi bật,"Ô 4, 5",1600 × 1068,1200 × 1800,400 × 267,400 × 600,349 × 233,350 × 525,
+1.2,Lưới tính năng nổi bật,"Ô 6, 7",1600 × 784,1200 × 1800,400 × 196,400 × 600,349 × 171,350 × 525,"File X50 nhỏ hơn SOP nhiều, dễ mờ trong khung desktop."
+1.3,Chuyên gia nói gì,Logo kênh,200 × 200 (mẫu thường 400 × 400),200 × 200,160 × 160,160 × 160,—,—,"Image là logo kênh, không phải ảnh cắt từ video."
+1.4,Truyền thông nói gì,Logo báo,400 × 400,400 × 400,400 × 400,400 × 400,—,—,Di động ghép hai thẻ mỗi khung.
+2.1,Video cuộn hiện chữ,Video hoặc ảnh,1920 × 1080 hoặc 2560 × 1440,ảnh dọc nếu dùng,video,video,1440 × 898,390 × 748,Mục 1 của X50 là video.
+2.2,Tab ghim cuộn 1,Video nền,1920 × 1080 hoặc 2560 × 1440,—,video ở tab 1,video ở tab 1,1440 × 900,350 × 197,Tab sau dùng video của mục đầu.
+2.3,So sánh 2 media,Ảnh bìa tĩnh,1800 × 1490,—,ảnh bìa 870 × 720 (dump mục cũng ghi 400 × 331),684 × 560,436 × 360,350 × 280,"400 × 331 là số trong dump mục; spec đo ảnh bìa lớn hơn. Video khi rê chuột chỉ có trên desktop, SOP 1920 × 1080."
+2.4,Khối media + chữ,Ảnh / Video,1920 × 1080,"ảnh dọc, thường 780 × 1440–1688",Bị lệch trên X50 (xem ghi chú),Bị lệch trên X50 (xem ghi chú),900 × 375,350 × 537,SOP là cỡ nên tải. Khung là số đo tại đúng vị trí template trên X50. File đang nằm ở vị trí đó bị lệch — xem ghi chú. Đừng coi file đó là đúng mục.
+2.5,Tab ghim cuộn 2,Video nền,1920 × 1080 hoặc 2560 × 1440,—,video ở tab 1,video ở tab 1,1440 × 900,350 × 197,
+2.6,Khối media + chữ,Ảnh / Video,1920 × 1080,"ảnh dọc, thường 780 × 1440–1688",Bị lệch trên X50 (xem ghi chú),Bị lệch trên X50 (xem ghi chú),900 × 380,350 × 758,SOP là cỡ nên tải. Khung là số đo tại đúng vị trí template trên X50. File đang nằm ở vị trí đó bị lệch — xem ghi chú. Đừng coi file đó là đúng mục.
+2.7,Khối media + chữ,Ảnh / Video,1920 × 1080,"ảnh dọc, thường 780 × 1440–1688",Bị lệch trên X50 (xem ghi chú),Bị lệch trên X50 (xem ghi chú),900 × 380,390 × 720,SOP là cỡ nên tải. Khung là số đo tại đúng vị trí template trên X50. File đang nằm ở vị trí đó bị lệch — xem ghi chú. Đừng coi file đó là đúng mục.
+3.1,Video cuộn hiện chữ,Video hoặc ảnh,1920 × 1080 hoặc 2560 × 1440,—,video,video,1440 × 898,390 × 748,Hiệu ứng rise. Quãng cuộn 100.
+3.2,Khối media + chữ,Ảnh / Video,1920 × 1080,"ảnh dọc, thường 780 × 1440–1688",Bị lệch trên X50 (xem ghi chú),Bị lệch trên X50 (xem ghi chú),900 × 380,390 × 720,SOP là cỡ nên tải. Khung là số đo tại đúng vị trí template trên X50. File đang nằm ở vị trí đó bị lệch — xem ghi chú. Đừng coi file đó là đúng mục.
+3.3,Khối media + chữ,Ảnh / Video,1920 × 1080,"ảnh dọc, thường 780 × 1440–1688",Bị lệch trên X50 (xem ghi chú),Bị lệch trên X50 (xem ghi chú),900 × 507,350 × 758,SOP là cỡ nên tải. Khung là số đo tại đúng vị trí template trên X50. File đang nằm ở vị trí đó bị lệch — xem ghi chú. Đừng coi file đó là đúng mục.
+3.4,Media dạng tab 1,Ảnh tab,2400 × 1200,—,400 × 200,400 × 350,900 × 450,350 × 306,File X50 quá nhỏ so với khung 900 × 450. Nên tải lại.
+3.5,Ảnh trượt khi cuộn,Ảnh trượt ngang,2560 × 1635,ảnh dọc,2560 × 1635,780 × 2216,1440 × 1305,390 × 749,"Tỉ lệ SOP khoảng 1,57:1."
+3.6,Ảnh + chữ 2 cột,Ảnh cột,1800 × 1278,1200 × 980,840 × 597,684 × 560,420 × 298,350 × 286,"Dump mục ghi 400 × 284 / 400 × 327, có thể là bản nhỏ của cùng file. Spec đo 840 × 597 / 684 × 560."
+4.1,Video cuộn hiện chữ,Ảnh hoặc video,1920 × 1080 hoặc 2560 × 1440,ảnh dọc nếu dùng,2049 × 1228,750 × 761,1440 × 898,390 × 748,"Mục 3 của X50 là ảnh, không phải video."
+4.2,Khối media + chữ,Ảnh / Video,1920 × 1080,"ảnh dọc, thường 780 × 1440–1688",Bị lệch trên X50 (xem ghi chú),Bị lệch trên X50 (xem ghi chú),900 × 450,350 × 286,SOP là cỡ nên tải. Khung là số đo tại đúng vị trí template trên X50. File đang nằm ở vị trí đó bị lệch — xem ghi chú. Đừng coi file đó là đúng mục.
+4.3,Accordion media 1,Ảnh mục,1600 × 1548,—,620 × 600,684 × 560,468 × 453,333 × 272,X50 nhỏ hơn SOP khá nhiều.
+4.4,Khối media + chữ,Ảnh / Video,1920 × 1080 (file overlay X50 thường là 2560 × 1080),"ảnh dọc, thường 780 × 1440–1688",Bị lệch trên X50 (xem ghi chú),Bị lệch trên X50 (xem ghi chú),1440 × 900,390 × 319,SOP là cỡ nên tải. Khung là số đo tại đúng vị trí template trên X50. File đang nằm ở vị trí đó bị lệch — xem ghi chú. Đừng coi file đó là đúng mục.
+4.5,Accordion media 2,Ảnh mục,1600 × 1548,—,620 × 600,684 × 560,468 × 453,333 × 272,
+5.1,Video cuộn hiện chữ,Ảnh hoặc video,1920 × 1080 hoặc 2560 × 1440,ảnh dọc nếu dùng,1920 × 1080,780 × 1688,1440 × 898,390 × 748,Mục 4 của X50 là ảnh.
+5.2,Khối media + chữ,Ảnh / Video,1920 × 1080,"ảnh dọc, thường 780 × 1440–1688",Bị lệch trên X50 (xem ghi chú),Bị lệch trên X50 (xem ghi chú),900 × 506,350 × 197,SOP là cỡ nên tải. Khung là số đo tại đúng vị trí template trên X50. File đang nằm ở vị trí đó bị lệch — xem ghi chú. Đừng coi file đó là đúng mục.
+5.3,Media dạng tab 2,Ảnh tab,2400 × 1200,—,1600 × 800 và 1200 × 600,800 × 700 và 640 × 560,900 × 450,350 × 306,
+5.4,Khối media + chữ,Ảnh / Video,1920 × 1080,"ảnh dọc, thường 780 × 1440–1688",Bị lệch trên X50 (xem ghi chú),Bị lệch trên X50 (xem ghi chú),900 × 506,390 × 219,SOP là cỡ nên tải. Khung là số đo tại đúng vị trí template trên X50. File đang nằm ở vị trí đó bị lệch — xem ghi chú. Đừng coi file đó là đúng mục.
+5.5,Carousel thẻ ảnh,Ảnh thẻ,1800 × 1080,—,800 × 480 và 1200 × 720,640 × 560 và 800 × 700,593 × 356,227 × 198,Tỉ lệ SOP là 5:3.
+5.6,Media cuộn,Ảnh trang,2400 × 1200,gần vuông trên di động,400 × 200,400 × 327,900 × 450,350 × 286,File X50 quá nhỏ so với khung desktop.
+5.7,Khối media + chữ,Ảnh / Video,1920 × 1080,"ảnh dọc, thường 780 × 1440–1688",Bị lệch trên X50 (xem ghi chú),Bị lệch trên X50 (xem ghi chú),900 × 410,350 × 286,SOP là cỡ nên tải. Khung là số đo tại đúng vị trí template trên X50. File đang nằm ở vị trí đó bị lệch — xem ghi chú. Đừng coi file đó là đúng mục.
+5.8,Lưới thẻ ảnh,Thẻ rộng (2 cột),2400 × 1068,gần vuông,1800 × 801,855 × 1050,900 × 401,350 × 430,
+5.8,Lưới thẻ ảnh,Thẻ hẹp (1 cột),2400 × 1068,gần vuông,885 × 801,855 × 1050,443 × 401,350 × 430,"Một thẻ X50 không có ảnh, chỉ có icon."
+5.9,Khối media + chữ,Ảnh / Video,1920 × 1080,"ảnh dọc, thường 780 × 1440–1688",Bị lệch trên X50 (xem ghi chú),Bị lệch trên X50 (xem ghi chú),900 × 506,350 × 197,SOP là cỡ nên tải. Khung là số đo tại đúng vị trí template trên X50. File đang nằm ở vị trí đó bị lệch — xem ghi chú. Đừng coi file đó là đúng mục.
+6.1,Trong hộp,Ảnh nhỏ,600 × 600,600 × 600,300 × 300,300 × 300,399 × 399,350 × 350,"Một sách hướng dẫn của X50 là 572 × 581, không vuông."
+6.1,Trong hộp,Ảnh phóng lớn,1200 × 1200,1200 × 1200,600 × 600,600 × 600,399 × 399,350 × 350,image_large trống thì dùng ảnh nhỏ.
+6.2,Bảng thông số,Ảnh sơ đồ kích thước,2400 × 1200,ảnh dọc,3000 × 1500,2400 × 2400,900 × 450,350 × 350,SOP là 2:1. Desktop X50 cũng 2:1 nhưng lớn hơn. File di động là vuông.
+6.3,So sánh model,Ảnh cột,90 × 90,90 × 90,96 × 96,96 × 96,—,—,Trống thì lấy ảnh sản phẩm được gắn.

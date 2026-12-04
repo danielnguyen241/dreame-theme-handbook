@@ -21,6 +21,9 @@ function prepareG1CmsFieldBrowser(configs) {
         const key = spec.sel?.match(/"([^"]+)"/)?.[1];
         if (key) media.set(key, spec);
       }
+      if (block.id === '1.2' && media.has('1.2-0')) {
+        media.set('1.2-0', { ...media.get('1.2-0'), slot: vi ? 'Lưới tính năng nổi bật (9 ô)' : 'Feature grid (9 tiles)' });
+      }
       const allMedia = section.mediaKeys || [];
       const hasMobileField = (block.fields || []).some(f => /_mobile$/.test(f.code));
       const fields = (block.fields || []).map(field => {
@@ -36,16 +39,29 @@ function prepareG1CmsFieldBrowser(configs) {
           const viewport = /_mobile$/.test(field.code) ? 'mobile'
             : (field.code === 'image_desktop' || (hasMobileField && (field.code === 'image' || field.code === 'video'))) ? 'desktop'
             : null;
-          const spec = media.get(slots[0]);
-          const info = spec
-            ? (viewport === 'mobile' && spec.mb ? spec.mb + ' px'
-              : viewport === 'desktop' ? spec.pc + ' px'
-              : spec.mb ? spec.pc + ' px / ' + spec.mb + ' px' : spec.pc + ' px')
-            : '';
+          let info = '';
+          if (block.id === '1.2' && field.code === 'image_desktop') {
+            info = vi
+              ? 'Ô 1, 3, 8, 9: 1600 × 1344 · Ô 2 (dọc): 1600 × 2400 · Ô 4, 5: 1600 × 1068 · Ô 6, 7: 1600 × 784 px'
+              : 'Tiles 1, 3, 8, 9: 1600 × 1344 · Tile 2 (tall): 1600 × 2400 · Tiles 4, 5: 1600 × 1068 · Tiles 6, 7: 1600 × 784 px';
+          } else if (block.id === '1.2' && field.code === 'image_mobile') {
+            info = '1200 × 1800 px (2:3)';
+          } else {
+            const seenSizes = [];
+            for (const sKey of slots) {
+              const sp = media.get(sKey);
+              if (!sp) continue;
+              const val = viewport === 'mobile' && sp.mb ? sp.mb + ' px'
+                : viewport === 'desktop' ? sp.pc + ' px'
+                : sp.mb ? sp.pc + ' px / ' + sp.mb + ' px' : sp.pc + ' px';
+              if (val && !seenSizes.includes(val)) seenSizes.push(val);
+            }
+            info = seenSizes.join(' · ');
+          }
           binding = { media: slots[0], slots, viewport, info };
         }
         return {
-          label: (vi ? block.metaLabel : block.meta) + ' · ' + field.label,
+          label: field.label,
           id: field.code,
           team: field.team,
           type: 'cms',
@@ -54,11 +70,20 @@ function prepareG1CmsFieldBrowser(configs) {
           ...binding,
         };
       });
+      const hasMetafield = /^custom\./.test(block.meta || '');
+      const moPart = block.mo && block.mo !== '—' ? (' · Metaobject: ' + block.mo) : '';
+      const pathNote = hasMetafield
+        ? (vi
+          ? 'Sản phẩm → Metafields → ' + block.metaLabel + ' (' + block.meta + moPart + '). ' + block.entryVi
+          : 'Product → Metafields → ' + block.metaLabel + ' (' + block.meta + moPart + '). ' + block.entryEn)
+        : (vi
+          ? 'File section: ' + block.liquid + '. ' + block.entryVi
+          : 'Section file: ' + block.liquid + '. ' + block.entryEn);
       return {
         fields,
         media,
-        note: vi ? block.entryVi : block.entryEn,
-        mapping: { name: block.block, path: '' },
+        note: pathNote,
+        mapping: { name: (vi ? block.themeVi : block.themeEn) + ' › ' + block.block, path: '' },
       };
     },
   };

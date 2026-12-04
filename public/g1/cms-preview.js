@@ -159,7 +159,7 @@ function g1CmsBuy(block) {
   ), 'pdp_notice');
   buy.append(notice);
 
-  buy.append(g1Field(g1Bi('Color (Màu): Black', 'Màu: Đen', 'h2', 'g1-buy__label'), 'option'));
+  buy.append(g1Field(g1Bi('Color: Black', 'Màu: Đen', 'h2', 'g1-buy__label'), 'option'));
   const swatches = g1Node('div', '', 'g1-cms-swatches');
   (g1Media[2] || []).slice(0, 2).forEach((asset, index) => {
     const button = g1Node('button', '', 'g1-cms-swatch');
@@ -176,7 +176,7 @@ function g1CmsBuy(block) {
 
   const compWrap = g1Field(g1Node('div', '', 'g1-cms-comp'), 'complementary');
   compWrap.append(
-    g1Bi('Frequently bought together (Thường được mua cùng)', 'Thường được mua cùng', 'h2', 'g1-buy__label'),
+    g1Bi('Frequently bought together', 'Thường được mua cùng', 'h2', 'g1-buy__label'),
     g1Live('Nước lau sàn chuyên dụng Dreame · 258.300đ', 'p'),
     g1Bi(
       'Up to 4 Shopify Search & Discovery complementary products (not custom.pdp_accessories).',
@@ -954,12 +954,11 @@ function g1CmsModels(block) {
   body.append(g1Bi('Find your perfect Robot', 'Tìm robot phù hợp với bạn', 'h2', 'g3-group-heading'));
   const table = g1Field(g1Node('table', '', 'g1-compare-table'), 'specs');
   const head = table.createTHead().insertRow();
-  const corner = g1Node('th');
+  head.append(g1Node('th'));
   const thumb = g1CmsAsset('25-1');
-  if (thumb) corner.append(g1MediaElement(thumb, '6.3-0'));
-  head.append(corner);
-  [['Mới', 'New', 'X50 Ultra'], ['', '', 'X40 Ultra']].forEach(([bVi, bEn, name]) => {
+  [['Mới', 'New', 'X50 Ultra', true], ['', '', 'X40 Ultra', false]].forEach(([bVi, bEn, name, showThumb]) => {
     const cell = g1Node('th');
+    if (showThumb && thumb) cell.append(g1MediaElement(thumb, '6.3-0'));
     if (bEn) cell.append(g1Field(g1Bi(bEn, bVi, 'span', 'g1-new'), 'badge'));
     cell.append(g1Field(g1Live(name, 'strong'), 'name'));
     head.append(cell);
@@ -1112,12 +1111,24 @@ const g1CmsRenderers = {
   reviews: g1CmsReviews,
 };
 
+const g1EditorSectionsEn = {
+  buy: 'Dreame Product Info',
+  menu: 'Product menu',
+  1: '1. Overview',
+  2: '2. Obstacle crossing',
+  3: '3. Powerful cleaning',
+  4: '4. PowerDock',
+  5: '5. Intelligence',
+  6: '6. Accessories & Specs',
+  reviews: 'Customer reviews',
+};
+
 function g1CmsGroup(stage, block, seen) {
   if (seen.has(block.group) || !/^[1-6]$/.test(block.group)) return;
   seen.add(block.group);
   const band = g1Node('div', '', 'g1-cms-tab');
   band.id = 'g1-tab-' + block.group;
-  band.append(g1Live(g1EditorSections[block.group], 'h2'));
+  band.append(g1Bi(g1EditorSectionsEn[block.group] || block.themeEn, g1EditorSections[block.group] || block.themeVi, 'h2'));
   stage.append(band);
 }
 
@@ -1274,42 +1285,91 @@ function g1CmsConfigs() {
   }).filter(Boolean);
 }
 
+const g1SlotViMap = {
+  'Main image': 'Ảnh chính',
+  'Thumbnail': 'Ảnh nhỏ',
+  'Banner': 'Banner',
+  'Tiles 1, 3, 8, 9': 'Ô 1, 3, 8, 9',
+  'Tile 2': 'Ô 2 (dọc)',
+  'Tiles 4, 5': 'Ô 4, 5',
+  'Tiles 6, 7': 'Ô 6, 7',
+  'Channel logo': 'Logo kênh',
+  'Logo': 'Logo báo',
+  'Video or image': 'Video hoặc ảnh',
+  'Image or video': 'Ảnh hoặc video',
+  'Background video': 'Video nền',
+  'Still': 'Ảnh bìa tĩnh',
+  'Media': 'Ảnh / Video',
+  'Tab image': 'Ảnh tab',
+  'Pan image': 'Ảnh trượt ngang',
+  'Column image': 'Ảnh cột',
+  'Item image': 'Ảnh mục',
+  'Card': 'Ảnh thẻ',
+  'Slide': 'Ảnh trang',
+  'Wide card': 'Thẻ rộng (2 cột)',
+  'Narrow card': 'Thẻ hẹp (1 cột)',
+  'Large preview': 'Ảnh phóng lớn',
+  'Dimension drawing': 'Ảnh sơ đồ kích thước',
+};
+
+function g1CellVi(value) {
+  if (!value || value === '—') return '—';
+  if (Object.hasOwn(g1SlotViMap, value)) return g1SlotViMap[value];
+  return String(value)
+    .replace(/^same gallery file$/i, 'cùng file gallery')
+    .replace(/^same file$/i, 'cùng file')
+    .replace(/^See the known shift$/i, 'Bị lệch trên X50 (xem ghi chú)')
+    .replace(/^video on tab 1$/i, 'video ở tab 1')
+    .replace(/^portrait still if used$/i, 'ảnh dọc nếu dùng')
+    .replace(/^portrait, often /i, 'ảnh dọc, thường ')
+    .replace(/^portrait$/i, 'ảnh dọc')
+    .replace(/^near-square mobile$/i, 'gần vuông trên di động')
+    .replace(/^near-square$/i, 'gần vuông')
+    .replace(/(\d+)\s*×\s*(\d+)\s+crop/gi, '$1 × $2 (cắt vuông)')
+    .replace(/(\d+)\s*×\s*(\d+)\s+or\s+(\d+)\s*×\s*(\d+)/gi, '$1 × $2 hoặc $3 × $4')
+    .replace(/(\d+)\s*×\s*(\d+)\s+and\s+(\d+)\s*×\s*(\d+)/gi, '$1 × $2 và $3 × $4')
+    .replace(/sample often/gi, 'mẫu thường')
+    .replace(/square; variants/gi, 'vuông; biến thể')
+    .replace(/\(tiles /gi, '(ô ')
+    .replace(/cover (\d+)/gi, 'ảnh bìa $1')
+    .replace(/entry dump also lists/gi, 'dump mục cũng ghi')
+    .replace(/X50 overlay files are often/gi, 'file overlay X50 thường là');
+}
+
 function g1CmsAnswer(block) {
   if (block.id === 'Buy') {
     return {
-      en: 'Add this in Theme Editor section Thông tin sản phẩm Dreame (main-product-dreame). Product title, gallery (product media, 1:1, SOP ≥1600×1600, frame 590×590 / 366×366, thumbnail crop 216×216), price and compare-at (VND, badge Giảm), option Màu with a variant image on each swatch, the Judge.me rating line, DealEasy blocks whose types are gift-with-product and bogo-banner, [PDP] Lưu ý (custom.pdp_notice, optional, empty on X50), and Thường được mua cùng = Shopify Search & Discovery complementary products, max 4, not custom.pdp_accessories. Buttons are Thêm vào giỏ / Mua ngay. Fixed by the theme, not per product: 4 service tiles, the share row, the breadcrumb, and the sticky buy bar. Mô tả sản phẩm is disabled on this template.',
-      vi: 'Thêm trong section Theme Editor Thông tin sản phẩm Dreame (main-product-dreame). Tên sản phẩm, gallery (Media của sản phẩm, 1:1, SOP ≥1600×1600, khung 590×590 / 366×366, thumbnail cắt 216×216), giá và giá gốc (VND, nhãn Giảm), tùy chọn Màu với ảnh biến thể, dòng sao Judge.me, khối DealEasy loại gift-with-product và bogo-banner, [PDP] Lưu ý (custom.pdp_notice, không bắt buộc, X50 đang trống), Thường được mua cùng = sản phẩm bổ trợ Shopify Search & Discovery, tối đa 4, không phải custom.pdp_accessories. Nút Thêm vào giỏ / Mua ngay. Theme gắn sẵn, không nhập theo sản phẩm: 4 ô chính sách, hàng chia sẻ, breadcrumb, thanh mua dính. Mô tả sản phẩm đang tắt trên template này.',
+      en: 'Configured in Theme Editor section Thông tin sản phẩm Dreame (main-product-dreame). Gallery uses Product Media (1:1, SOP ≥1600×1600), swatches use variant images, promo blocks use DealEasy (gift-with-product & bogo-banner), notice uses custom.pdp_notice (empty on X50), and complementary products come from Shopify Search & Discovery (max 4, not custom.pdp_accessories).',
+      vi: 'Cấu hình trong section Theme Editor Thông tin sản phẩm Dreame (main-product-dreame). Gallery lấy từ Media sản phẩm (1:1, SOP ≥1600×1600), màu dùng ảnh biến thể, quà tặng dùng DealEasy (gift-with-product & bogo-banner), lưu ý dùng custom.pdp_notice (X50 đang trống), mua kèm lấy từ Shopify Search & Discovery (tối đa 4, không dùng custom.pdp_accessories).',
     };
   }
   if (block.id === 'Menu') {
     return {
-      en: 'Section Menu sản phẩm (mc-product-tabbar). Do not type the menu items here. The left label is [Thẻ SP] Tên ngắn (custom.card_title), or the product title if that is empty. Each mc-product-content section’s Menu label becomes an item, in page order. A section whose blocks all render nothing is dropped. Live X50: Tổng quan · Vượt chướng ngại vật · Làm sạch mạnh mẽ · Trạm sạc đa năng · Thông minh · Phụ kiện & Thông số · Đánh giá. Note: Theme Editor also has a fallback "Mô tả (khi chưa có nội dung flagship)" custom-liquid section that renders only when media_banners, feature_highlights, and media_features are all empty.',
-      vi: 'Section Menu sản phẩm (mc-product-tabbar). Không gõ từng mục menu ở đây. Nhãn trái là [Thẻ SP] Tên ngắn (custom.card_title), trống thì dùng tên sản phẩm. Nhãn Menu của mỗi section mc-product-content thành một mục, theo thứ tự trang. Section mà mọi khối không ra gì thì bị bỏ. X50 đang là: Tổng quan · Vượt chướng ngại vật · Làm sạch mạnh mẽ · Trạm sạc đa năng · Thông minh · Phụ kiện & Thông số · Đánh giá. Lưu ý: Theme Editor có thêm section dự phòng "Mô tả (khi chưa có nội dung flagship)" chỉ hiện khi media_banners, feature_highlights và media_features đều trống.',
+      en: 'Section Menu sản phẩm (mc-product-tabbar). Menu items are generated automatically from each non-empty mc-product-content section’s Menu label; left label comes from custom.card_title (fallback: product title). Empty sections drop off automatically.',
+      vi: 'Section Menu sản phẩm (mc-product-tabbar). Các mục menu tự sinh theo nhãn Menu của từng section mc-product-content có nội dung; nhãn trái lấy từ custom.card_title (trống thì lấy tên sản phẩm). Section trống tự ẩn khỏi menu.',
     };
   }
   if (block.id === 'Reviews') {
     return {
-      en: 'Section Đánh giá khách hàng (mc-product-reviews), Judge.me, heading “Đánh giá của khách hàng”, menu label “Đánh giá”. Content does not enter a product metafield here.',
-      vi: 'Section Đánh giá khách hàng (mc-product-reviews), Judge.me, tiêu đề “Đánh giá của khách hàng”, menu “Đánh giá”. Không nhập metafield sản phẩm ở đây.',
+      en: 'Section Đánh giá khách hàng (mc-product-reviews), powered directly by the Judge.me widget — no product metafield to fill.',
+      vi: 'Section Đánh giá khách hàng (mc-product-reviews), lấy trực tiếp từ widget Judge.me — không có metafield sản phẩm cần điền.',
     };
   }
-  const shown = (block.fields || []).filter(field => field.code !== 'admin_title');
-  const fieldsEn = shown.map(field => field.code + (field.req ? ' (required)' : '')).join(', ');
-  const fieldsVi = shown.map(field => field.code + (field.req ? ' (bắt buộc)' : '')).join(', ');
-  const sizesEn = (block.sizes || []).map(size => size.name + ': SOP ' + size.sopD + ' / ' + size.sopM + '. X50 ' + size.x50D + ' / ' + size.x50M + '. Frame ' + size.frameD + ' / ' + size.frameM).join(' ');
-  const sizesVi = (block.sizes || []).map(size => {
-    const shifted = /known shift/i.test(size.x50D);
-    const x50 = shifted ? 'đang lệch, đừng lấy file đang hiện làm đúng mục' : (size.x50D + ' / ' + size.x50M);
-    const sopM = /portrait/i.test(size.sopM) ? 'dọc, thường 780 × 1440–1688' : size.sopM;
-    return size.name + ': SOP ' + size.sopD + ' / ' + sopM + '. X50 ' + x50 + '. Khung ' + size.frameD + ' / ' + size.frameM;
-  }).join(' ');
-  const sharedEn = block.mo && block.mo !== '—' ? ' If this entry is also used by another product, choose Add entry. Do not edit the shared entry.' : '';
-  const sharedVi = block.mo && block.mo !== '—' ? ' Nếu mục này đang được sản phẩm khác dùng, chọn Add entry, đừng sửa mục chung.' : '';
-  const bugEn = block.knownEn ? ' ' + block.knownEn : '';
-  const bugVi = block.knownVi ? ' ' + block.knownVi : '';
+  const extraEn = (block.id === '6.1'
+    ? ' Overview image uses custom.box_overview and title uses custom.box_overview_title (not [PDP] Trọn bộ sản phẩm).'
+    : block.id === '6.2'
+      ? ' Uses one custom.flagship_spec_sheet entry (not custom.specifications).'
+      : '');
+  const extraVi = (block.id === '6.1'
+    ? ' Ảnh tổng dùng custom.box_overview, tên ảnh tổng dùng custom.box_overview_title (không dùng [PDP] Trọn bộ sản phẩm).'
+    : block.id === '6.2'
+      ? ' Dùng 1 mục custom.flagship_spec_sheet (không dùng danh sách custom.specifications).'
+      : '');
+  const sharedEn = block.mo && block.mo !== '—' ? ' Always choose Add entry if another product references the existing entry.' : '';
+  const sharedVi = block.mo && block.mo !== '—' ? ' Nếu mục đã có sản phẩm khác dùng chung, bấm Add entry tạo mục riêng — không sửa đè.' : '';
   return {
-    en: 'Theme Editor tab: ' + block.themeEn + '. Block: ' + block.block + '. Add it at Product → Metafields → ' + block.metaLabel + ', code ' + block.meta + '. ' + block.entryEn + ' Fields: ' + (fieldsEn || 'none') + '. If it is empty, the block hides and the tab can disappear from the menu. ' + sizesEn + sharedEn + (block.id === '6.1' ? ' This is not [PDP] Trọn bộ sản phẩm. The overview file is [Flagship] 6.1 Trong hộp – Ảnh tổng (custom.box_overview) and its name is [Flagship] 6.1 Trong hộp – Tên ảnh tổng (custom.box_overview_title).' : '') + (block.id === '6.2' ? ' One custom.flagship_spec_sheet, not the [PDP] Thông số kỹ thuật list (custom.specifications).' : '') + bugEn,
-    vi: 'Tab Theme Editor: ' + block.themeVi + '. Khối: ' + block.block + '. Thêm ở Sản phẩm → Metafields → ' + block.metaLabel + ', mã ' + block.meta + '. ' + block.entryVi + ' Ô: ' + (fieldsVi || 'không có') + '. Trống thì khối ẩn, tab có thể mất khỏi menu. ' + sizesVi + sharedVi + (block.id === '6.1' ? ' Không phải [PDP] Trọn bộ sản phẩm. Ảnh tổng là [Flagship] 6.1 Trong hộp – Ảnh tổng (custom.box_overview), tên ảnh là [Flagship] 6.1 Trong hộp – Tên ảnh tổng (custom.box_overview_title).' : '') + (block.id === '6.2' ? ' Một mục custom.flagship_spec_sheet, không phải danh sách [PDP] Thông số kỹ thuật (custom.specifications).' : '') + bugVi,
+    en: 'Add in Shopify Admin → Product → Metafields → ' + block.metaLabel + ' (' + block.meta + '). ' + block.entryEn + ' Leave empty to hide this block.' + extraEn + sharedEn,
+    vi: 'Thêm tại Shopify Admin → Sản phẩm → Metafields → ' + block.metaLabel + ' (' + block.meta + '). ' + block.entryVi + ' Bỏ trống thì khối tự ẩn.' + extraVi + sharedVi,
   };
 }
 
@@ -1342,28 +1402,31 @@ function g1CmsDetails(block, panel) {
   const design = g1Node('div');
   const text = g1Node('div');
   const identity = [
-    ['Theme Editor section', 'Section trong Theme Editor', g1CmsPick(block, 'theme')],
-    ['Block name', 'Tên khối', block.block],
-    ['Block file', 'File khối', block.liquid],
-    ['Metafield', 'Metafield', block.metaLabel],
-    ['Metafield code', 'Mã metafield', block.meta],
-    ['Metaobject', 'Metaobject', block.moLabel + (block.mo !== '—' ? ' · ' + block.mo : '')],
-    ['How many', 'Số mục', g1CmsPick(block, 'count')],
-    ['Entry rule', 'Quy tắc đánh số', g1CmsPick(block, 'entry')],
-    ['Legacy handbook id', 'Mã handbook cũ', block.legacy || '—'],
+    ['Theme Editor tab', 'Tab Theme Editor', g1Bi(block.themeEn, block.themeVi, 'span')],
+    ['Block', 'Tên khối', g1Live(block.block, 'span')],
+    ['Liquid file', 'File khối', g1CmsCode(block.liquid)],
+    ['Metafield', 'Metafield', g1Live(block.metaLabel, 'span')],
+    ['Metafield key', 'Mã metafield', block.meta && block.meta !== '—' ? g1CmsCode(block.meta) : g1Live('—', 'span')],
+    ['Metaobject', 'Metaobject', block.mo && block.mo !== '—' ? g1CmsCode(block.mo) : g1Live(block.moLabel || '—', 'span')],
+    ['Entry count', 'Số mục', g1Bi(block.countEn, block.countVi, 'span')],
+    ['Numbering rule', 'Quy tắc đánh số', g1Bi(block.entryEn, block.entryVi, 'span')],
   ];
+  function buildIdentityGrid() {
+    const dl = g1Node('dl', '', 'g1-cms-identity');
+    for (const [en, vi, valueNode] of identity) {
+      const item = g1Node('div', '', 'g1-cms-identity__item');
+      item.append(g1Bi(en + ':', vi + ':', 'dt'));
+      const dd = g1Node('dd');
+      dd.append(valueNode.cloneNode(true));
+      item.append(dd);
+      dl.append(item);
+    }
+    return dl;
+  }
   const answer = g1CmsAnswer(block);
   const lead = g1Bi(answer.en, answer.vi, 'p', 'g1-cms-answer');
-  design.append(lead.cloneNode(true));
-  text.append(lead);
-  const factNodes = g1Node('div', '', 'g1-cms-identity');
-  for (const [en, vi, value] of identity) {
-    const row = g1Node('p');
-    row.append(g1Bi(en, vi, 'strong'), g1Live(' ' + value, 'span'));
-    factNodes.append(row);
-  }
-  design.append(factNodes.cloneNode(true));
-  text.append(factNodes);
+  design.append(lead.cloneNode(true), buildIdentityGrid());
+  text.append(lead, buildIdentityGrid());
   design.append(g1Bi(g1CmsHow.crop.en, g1CmsHow.crop.vi, 'p', 'g1-order-note'));
   if (block.knownEn) design.append(g1Bi(block.knownEn, block.knownVi, 'p', 'g1-cms-warn'));
   if (block.sizes.length) {
@@ -1371,18 +1434,19 @@ function g1CmsDetails(block, panel) {
     const head = table.createTHead().insertRow();
     for (const [en, vi] of [
       ['Slot', 'Ô'],
-      ['SOP desktop', 'SOP desktop'],
-      ['SOP mobile', 'SOP di động'],
-      ['On X50, desktop', 'Đang dùng trên X50, desktop'],
-      ['On X50, mobile', 'Đang dùng trên X50, di động'],
-      ['Frame desktop', 'Khung desktop'],
-      ['Frame mobile', 'Khung di động'],
+      ['SOP desktop', 'SOP máy tính'],
+      ['SOP mobile', 'SOP điện thoại'],
+      ['On X50, desktop', 'X50 máy tính'],
+      ['On X50, mobile', 'X50 điện thoại'],
+      ['Frame desktop', 'Khung máy tính'],
+      ['Frame mobile', 'Khung điện thoại'],
     ]) head.append(g1Bi(en, vi, 'th'));
     const body = table.createTBody();
     for (const size of block.sizes) {
       const row = body.insertRow();
       for (const value of [size.name, size.sopD, size.sopM, size.x50D, size.x50M, size.frameD, size.frameM]) {
-        row.insertCell().append(g1Live(value || '—', 'span'));
+        const raw = value || '—';
+        row.insertCell().append(g1Bi(raw, g1CellVi(raw), 'span'));
       }
     }
     design.append(table);
@@ -1518,30 +1582,56 @@ function g1CmsTable() {
   const table = document.getElementById('g1-media-table');
   table.replaceChildren();
   const head = table.createTHead().insertRow();
-  for (const label of ['ID', 'Block', 'Slot', 'SOP desktop', 'SOP mobile', 'X50 desktop', 'X50 mobile', 'Frame desktop', 'Frame mobile']) {
-    head.append(g1Node('th', label));
+  for (const [en, vi] of [
+    ['ID', 'Mã'],
+    ['Block', 'Khối'],
+    ['Slot', 'Ô'],
+    ['SOP desktop', 'SOP máy tính'],
+    ['SOP mobile', 'SOP điện thoại'],
+    ['X50 desktop', 'X50 máy tính'],
+    ['X50 mobile', 'X50 điện thoại'],
+    ['Frame desktop', 'Khung máy tính'],
+    ['Frame mobile', 'Khung điện thoại'],
+  ]) {
+    head.append(g1Bi(en, vi, 'th'));
   }
+  const rowById = new Map(g1Sections.map(r => [r.id, r]));
   const body = table.createTBody();
   for (const block of g1CmsJumpBlocks()) {
+    const secRow = rowById.get(block.id);
+    const blockEn = secRow?.tagName || block.en;
+    const blockVi = secRow?.tagNameVi || block.vi;
     for (const size of block.sizes) {
       const row = body.insertRow();
       row.insertCell().textContent = block.id;
-      row.insertCell().textContent = block.vi;
-      row.insertCell().textContent = size.name;
+      row.insertCell().append(g1Bi(blockEn, blockVi, 'span'));
+      row.insertCell().append(g1Bi(size.name, g1CellVi(size.name), 'span'));
       for (const value of [size.sopD, size.sopM, size.x50D, size.x50M, size.frameD, size.frameM]) {
-        row.insertCell().textContent = value || '—';
+        const raw = value || '—';
+        row.insertCell().append(g1Bi(raw, g1CellVi(raw), 'span'));
       }
     }
   }
 }
 
 function g1RegisterCmsLanguage() {
+  for (const row of g1Sections) {
+    if (row.tagName && row.tagNameVi) handbookVietnamese[row.tagName] = row.tagNameVi;
+    if (row.theme && row.themeVi) handbookVietnamese[row.theme] = row.themeVi;
+    if (row.jump && row.jumpVi) handbookVietnamese[row.jump] = row.jumpVi;
+    if (row.tagId && row.tagName && row.tagNameVi) {
+      handbookVietnamese[row.tagId + ' · ' + row.tagName] = row.tagId + ' · ' + row.tagNameVi;
+    }
+  }
   for (const block of g1CmsBlocks) {
     handbookVietnamese[block.en] = block.vi;
     handbookVietnamese[block.id + ' · ' + block.en] = block.id + ' · ' + block.vi;
+    if (block.themeEn && block.themeVi) handbookVietnamese[block.themeEn] = block.themeVi;
   }
   Object.assign(handbookVietnamese, {
     'In template': 'Trong template',
+    'Menu': 'Menu',
+    'Reviews': 'Đánh giá',
     'SOP upload': 'Cỡ SOP',
     'SOP upload · SOP': 'Cỡ SOP',
     'SOP upload · 1:1': 'Cỡ SOP · 1:1',
@@ -1590,7 +1680,7 @@ function g1RegisterCmsLanguage() {
   }
   for (const block of g1CmsBlocks) {
     for (const size of block.sizes) {
-      handbookVietnamese[block.en + ' · ' + size.name] = block.vi + ' · ' + size.name;
+      handbookVietnamese[block.en + ' · ' + size.name] = block.vi + ' · ' + g1CellVi(size.name);
     }
   }
 }
@@ -1598,6 +1688,8 @@ function g1RegisterCmsLanguage() {
 function g1RebuildJump() {
   const select = document.getElementById('hb-jump');
   if (!select) return;
+  const currentValue = select.value;
+  const vi = g1CmsLang() === 'vi';
   select.querySelectorAll('optgroup').forEach(node => node.remove());
   [...select.options].forEach(opt => {
     if (opt.value && !opt.hasAttribute('data-hb-extra')) opt.remove();
@@ -1606,10 +1698,11 @@ function g1RebuildJump() {
   for (const row of g1Sections) {
     const opt = document.createElement('option');
     opt.value = 'sec-' + row.tagId.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-    opt.textContent = row.jump;
+    opt.textContent = vi ? row.jumpVi : row.jump;
     opt.translate = false;
     select.insertBefore(opt, extra);
   }
+  if (currentValue) select.value = currentValue;
 }
 
 function g1MountCmsHandbook() {
