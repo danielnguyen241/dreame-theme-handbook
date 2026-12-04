@@ -22,8 +22,8 @@ const g1CmsHow = {
     vi: 'Có thể đè tên tab hoặc tiêu đề khối bằng metafield sản phẩm custom.flagship_headings (metaobject flagship_headings). Trống = theo theme. Gõ "-" = ẩn. X50 không dùng metafield này.',
   },
   staleMc: {
-    en: 'The Oct 2026 SOP calls the section "MC - …" and says the new theme is not published. Both are stale. The live Theme Editor names are taken from the template JSON ("1. Tổng quan" … "6. Phụ kiện & Thông số"). A signed-in Theme Editor screenshot was not available.',
-    vi: 'SOP tháng 10/2026 gọi section là "MC - …" và nói theme mới chưa publish. Cả hai đều cũ. Tên trong Theme Editor lấy từ JSON template ("1. Tổng quan" … "6. Phụ kiện & Thông số"). Chưa có ảnh Theme Editor lúc đã đăng nhập.',
+    en: 'The Oct 2026 SOP calls the section "MC - …" and says the new theme is not published. Both are stale. The live Theme Editor names ("1. Tổng quan" … "6. Phụ kiện & Thông số") match the published Flagship template.',
+    vi: 'SOP tháng 10/2026 gọi section là "MC - …" và nói theme mới chưa publish. Cả hai đều cũ. Tên trong Theme Editor ("1. Tổng quan" … "6. Phụ kiện & Thông số") khớp đúng template Flagship đang chạy live.',
   },
 };
 
@@ -1226,7 +1226,7 @@ const g1CmsBlocks = [
     ],
     errors: ['scroll', 'shared'],
   },
-  g1CmsSlot('5.7', '5', 'text_media', 10, 'above_media', 'value_first', '900 × 410', '350 × 286', 'G1-23'),
+  g1CmsSlot('5.7', '5', 'text_media', 10, 'above_media', 'value_first', '900 × 410', '350 × 286', 'G1-22'),
   {
     id: '5.8',
     en: 'Image card grid',
