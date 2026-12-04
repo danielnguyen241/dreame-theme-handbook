@@ -119,26 +119,6 @@ function g1CmsBlock(block) {
   return section;
 }
 
-function g1CmsIntro(stage) {
-  const note = g1Node('section', '', 'g1-cms-intro g3 g3-light-panel');
-  note.append(g1Bi(
-    'Flagship CMS entry guide',
-    'Cẩm nang nhập Flagship trên CMS',
-    'h2',
-  ));
-  note.append(g1Bi(
-    'Open Jump to section, then Details on that block. The six tabs are 1. Tổng quan, 2. Vượt chướng ngại vật, 3. Làm sạch mạnh mẽ, 4. Trạm sạc đa năng, 5. Thông minh, 6. Phụ kiện & Thông số, then Đánh giá. The custom-liquid fallback (Mô tả khi chưa có nội dung flagship) is not its own row. It shows only when media_banners, feature_highlights, and media_features are all empty.',
-    'Mở Jump to section, rồi bấm Chi tiết của khối đó. Sáu tab là 1. Tổng quan, 2. Vượt chướng ngại vật, 3. Làm sạch mạnh mẽ, 4. Trạm sạc đa năng, 5. Thông minh, 6. Phụ kiện & Thông số, rồi Đánh giá. Khối custom-liquid (Mô tả khi chưa có nội dung flagship) không có dòng riêng. Nó chỉ hiện khi media_banners, feature_highlights và media_features đều trống.',
-    'p',
-  ));
-  note.append(g1Bi(
-    'Artwork in the preview is the US reference file already in this handbook, used only so the frame is visible. Badges show the SOP upload size. X50 file size and the measured frame are in Details. The 11 media-and-text blocks are labeled by entry index. Live X50 is off by one, and that shifted pairing is not shown as the correct content.',
-    'Ảnh trong bản xem là file tham chiếu US sẵn có trong handbook, chỉ để thấy khung. Huy hiệu là cỡ SOP. Cỡ file X50 và khung đo nằm trong Chi tiết. 11 khối media + chữ ghi theo số mục. X50 đang lệch một mục, và cặp lệch đó không được trình bày như nội dung đúng.',
-    'p',
-  ));
-  stage.append(note);
-}
-
 function g1CmsBuy(block) {
   const section = g1CmsBlock(block);
   section.classList.add('g3-light-panel', 'guide-buybox');
@@ -423,18 +403,38 @@ function g1CmsCompare(block) {
   return section;
 }
 
+// US handbook files so the frame is visible. Not the VN CMS entry, and not the shifted X50 list.
+const g1CmsSlotMedia = {
+  '2.4': '11-0',
+  '2.6': '12-0',
+  '2.7': '12-1',
+  '3.2': '12-3',
+  '3.3': '12-4',
+  '4.2': '16-1',
+  '4.4': '17-7',
+  '5.2': '19-1',
+  '5.4': '20-4',
+  '5.7': '23-1',
+  '5.9': '23-3',
+};
+
 function g1CmsSlotView(block) {
   const section = g1CmsBlock(block);
-  const body = g1Node('div', '', 'g3-wrap g1-block__inner g1-slot g1-slot--' + block.slotLayout);
+  const body = g1Node('div', '', 'g3-wrap g1-block__inner g1-slot g1-slot--' + block.slotLayout + ' g1-slot--mob-' + block.mobilePos);
   body.append(g1Live(block.meta + ' · mục #' + block.entryIndex, 'p', 'g1-slot__kicker'));
-  body.append(g1Bi(block.slotLayoutEn, block.slotLayoutVi, 'h2', 'g3-group-heading'));
-  body.append(g1Bi(
+  const stage = g1Node('div', '', 'g1-slot__stage');
+  const copy = g1Node('div', '', 'g1-slot__copy');
+  copy.append(g1Bi(block.slotLayoutEn, block.slotLayoutVi, 'h2', 'g3-group-heading'));
+  copy.append(g1Bi(
     'Template block ' + block.id + '. Mobile text: ' + block.mobilePos + '.',
     'Khối template ' + block.id + '. Chữ mobile: ' + block.mobilePos + '.',
     'p',
   ));
   const size = block.sizes[0];
-  body.append(g1CmsFrame(size.frameD, size.frameM, size.frameD + ' / ' + size.frameM));
+  const media = g1CmsPicture(g1CmsAsset(g1CmsSlotMedia[block.id]), block.id + '-0', size.frameD, size.frameM);
+  media.classList.remove('g1-desktop-art');
+  stage.append(media, copy);
+  body.append(stage);
   body.append(g1Bi(block.knownEn, block.knownVi, 'p', 'g1-cms-warn'));
   section.append(body);
   return section;
@@ -1430,7 +1430,6 @@ function g1BuildEditorSidebar() {
 
 function g1MountCmsHandbook() {
   const stage = document.getElementById('g1-preview');
-  g1CmsIntro(stage);
   const seen = new Set();
   for (const block of g1CmsJumpBlocks()) {
     g1CmsGroup(stage, block, seen);
