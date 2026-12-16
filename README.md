@@ -12,6 +12,7 @@
 | G1 | X50 Ultra Flagship (VN CMS) | [G1 handbook](https://dreame-theme-handbook.vercel.app/g1/?lang=vi) | [G1 media CSV](public/g1/media.csv) · [Legacy US order CSV](public/g1/us-design-order.csv) |
 | G2 | L60 Pro Ultra | [G2 handbook](https://dreame-theme-handbook.vercel.app/) | [G2 media CSV](SPEC_SUMMARY.csv) |
 | G3 | Z30 | [G3 handbook](https://dreame-theme-handbook.vercel.app/g3/) | [G3 media CSV](public/g3/media.csv) |
+| Rules | Image & Video Media Standards (PC & Mobile) | [Media Rules (VI)](https://dreame-theme-handbook.vercel.app/rules/?lang=vi) · [EN](https://dreame-theme-handbook.vercel.app/rules/) | — |
 
 G1 is the Flagship CMS entry guide for the VN content team. The preview follows the live template `product.dreame-flagship-product`: buy box, a 7-item sticky menu, blocks **1.1–6.5** under six tabs, then Judge.me. Details use the Theme Editor block name, the Vietnamese metafield label, and the `custom.*` code. Size badges copy the SOP upload size. Each block also lists the file on live X50 Ultra and the measured render frame. The theme crops to that frame and does not enforce the file size. The old US module order remains only as a legacy note and in the legacy CSV. G2 and G3 are unchanged.
 

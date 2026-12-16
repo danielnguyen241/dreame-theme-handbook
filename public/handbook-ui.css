@@ -233,8 +233,83 @@ body.is-embed {
   --hb-bar-height: 0px;
 }
 
-body.is-embed .hb-topbar {
+body.is-embed .hb-topbar,
+body.is-embed .hb-rules-strip {
   display: none !important;
+}
+
+/* Shared 1-line Media Rules summary strip */
+.hb-rules-strip {
+  width: 100%;
+  background: #fbf8f1;
+  border-bottom: 1px solid #e2d8c7;
+  color: #3a2f21;
+}
+
+.hb-rules-strip__inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.hb-rules-strip__items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-width: 0;
+}
+
+.hb-rules-strip__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #efe5d1;
+  color: #5b3f12;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.hb-rules-strip__item {
+  white-space: nowrap;
+}
+
+.hb-rules-strip__item strong {
+  color: #1f170e;
+  font-weight: 700;
+}
+
+.hb-rules-strip__sep {
+  color: #b7a78e;
+}
+
+.hb-rules-strip__link {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 6px;
+  border: 1px solid #cdb893;
+  background: #ffffff;
+  color: #5b3f12;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.hb-rules-strip__link:hover {
+  background: #f2e4c7;
+  border-color: #b4935d;
 }
 
 body.hb-vp-mobile {
@@ -605,7 +680,7 @@ body.hb-show-all [data-hb-item] > .hb-spec-box,
   .hb-topbar__inner {
     grid-template-columns: minmax(0, 1fr) auto auto;
     grid-template-rows: 40px 36px 16px;
-    gap: 3px 9px;
+    gap: 3px 6px;
     padding: 6px 12px;
   }
 
@@ -623,8 +698,29 @@ body.hb-show-all [data-hb-item] > .hb-spec-box,
   }
 
   .hb-seg :is(button, a, span) {
+    min-inline-size: 24px;
     min-height: 23px;
-    padding-inline: 7px;
+    padding-inline: 6px;
+    font-size: 10.5px;
+  }
+
+  .hb-rules-strip__inner {
+    padding: 8px 12px;
+    font-size: 11px;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+  }
+
+  .hb-rules-strip__items {
+    gap: 4px 10px;
+  }
+
+  .hb-rules-strip__sep {
+    display: none;
+  }
+
+  .hb-rules-strip__item {
+    white-space: normal;
   }
 
   .hb-jump-field {

@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Dreame Media Standards · Image &amp; Video Rules</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/handbook-ui.css">
+  <link rel="stylesheet" href="/rules/rules.css">
+  <script src="/handbook-vi.js" defer></script>
+  <script src="/handbook-language.js" defer></script>
+  <script src="/rules/rules.js" defer></script>
+</head>
+<body class="rules-page">
+  <header class="hb-topbar rules-topbar">
+    <div class="hb-topbar__inner rules-topbar__inner">
+      <div class="hb-brand">
+        <strong>DREAME</strong>
+        <span class="hb-brand__sub">Media Handbook</span>
+      </div>
+      <div class="hb-field hb-layout-field">
+        <span class="hb-field-label">Layout</span>
+        <nav class="hb-seg hb-layout" aria-label="Layout">
+          <a href="/g1/" data-hb-layout-link aria-label="Dreame G1 design handbook">G1</a>
+          <a href="/" data-hb-layout-link aria-label="Dreame L60 Pro Ultra G2 handbook">G2</a>
+          <a href="/g3/" data-hb-layout-link aria-label="Dreame G3 layout handbook">G3</a>
+          <span class="is-active" aria-current="page">Rules</span>
+        </nav>
+      </div>
+      <div class="hb-field hb-language-field">
+        <span class="hb-field-label">Language</span>
+        <div class="hb-seg hb-language" role="group" aria-label="Language">
+          <button type="button" data-hb-language="vi" aria-pressed="false" lang="vi" aria-label="Tiếng Việt">VI</button>
+          <button type="button" class="is-active" data-hb-language="en" aria-pressed="true" lang="en" aria-label="English">EN</button>
+        </div>
+      </div>
+      <button type="button" id="rules-copy-btn" class="hb-btn hb-primary">Copy Summary</button>
+      <div class="hb-tip">
+        <span>Applies to all Desktop &amp; Mobile assets uploaded to Dreame VN Shopify across G1, G2, and G3.</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="rules-main">
+    <section class="rules-hero" aria-labelledby="rules-heading">
+      <p class="rules-eyebrow">Desktop &amp; Mobile · Shopify Standard</p>
+      <h1 id="rules-heading">Image &amp; Video Media Standards</h1>
+      <p class="rules-lead">Standard file formats, file size limits, dimensions, naming convention, and Shopify upload rules for Content, Design, and Production teams.</p>
+
+      <div class="rules-kpi-grid">
+        <article class="rules-kpi">
+          <span class="rules-kpi__label">Static Image</span>
+          <strong class="rules-kpi__value" translate="no">WebP · &lt; 350 KB</strong>
+          <p class="rules-kpi__note">Shopify hard limit: &lt; 20 MB (Desktop &amp; Mobile)</p>
+        </article>
+        <article class="rules-kpi">
+          <span class="rules-kpi__label">Animated GIF (Image Slot)</span>
+          <strong class="rules-kpi__value" translate="no">GIF · &lt; 20 MB</strong>
+          <p class="rules-kpi__note">Follows Image slot limit, not 40 MB Video limit</p>
+        </article>
+        <article class="rules-kpi">
+          <span class="rules-kpi__label">Video (Video Slot)</span>
+          <strong class="rules-kpi__value" translate="no">MP4 · &lt; 40 MB</strong>
+          <p class="rules-kpi__note">Full HD 1080p · Loop background ideally &lt; 10–15 MB</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="rules-section" aria-labelledby="rules-sec-1">
+      <div class="rules-section__head">
+        <span class="rules-num" translate="no">01</span>
+        <div>
+          <h2 id="rules-sec-1">Format, File Size &amp; Dimensions</h2>
+          <p>Applies to both Desktop and Mobile exports. Always match the exact slot dimensions and aspect ratio in G1, G2, or G3.</p>
+        </div>
+      </div>
+
+      <div class="rules-table-wrap" tabindex="0" role="region" aria-label="Media format and file size limits">
+        <table class="rules-table">
+          <thead>
+            <tr>
+              <th>Media Type</th>
+              <th>Format</th>
+              <th>Recommended Size</th>
+              <th>Max Limit (PC &amp; Mobile)</th>
+              <th>Dimensions &amp; Export Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Static Image</strong></td>
+              <td>
+                <strong translate="no">WebP</strong>
+                <small>JPG fallback; PNG only when transparency is required (logo, icon, cutout).</small>
+              </td>
+              <td>
+                <strong translate="no">&lt; 350 KB</strong>
+                <small>Cards / gallery ideally &lt; 200 KB for fast page speed.</small>
+              </td>
+              <td><span class="rules-badge rules-badge--warn" translate="no">&lt; 20 MB</span></td>
+              <td>Export separate Desktop &amp; Mobile files matching each section's exact ratio in the Handbook.</td>
+            </tr>
+            <tr>
+              <td><strong>GIF (in Image Slot)</strong></td>
+              <td><strong translate="no">GIF</strong></td>
+              <td>
+                <strong>Keep as light as possible</strong>
+                <small>Trim duration &amp; scale down frame dimensions to stay smooth on mobile.</small>
+              </td>
+              <td><span class="rules-badge rules-badge--warn" translate="no">&lt; 20 MB</span></td>
+              <td>Uploaded into Shopify Image fields, so Shopify enforces the 20 MB Image cap (not 40 MB). Applies to both PC &amp; Mobile.</td>
+            </tr>
+            <tr>
+              <td><strong>Video (in Video Slot)</strong></td>
+              <td>
+                <strong translate="no">MP4 (H.264)</strong>
+                <small>Avoid MOV files for better cross-browser playback.</small>
+              </td>
+              <td>
+                <strong translate="no">&lt; 10–15 MB</strong>
+                <small>For muted autoplay background loops (remove audio track).</small>
+              </td>
+              <td><span class="rules-badge rules-badge--gold" translate="no">&lt; 40 MB</span></td>
+              <td>Full HD 1080p (24–30 fps). Provide a matching .webp cover poster when the slot uses a poster image.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="rules-callout" role="note">
+        <strong>Important slot rule:</strong>
+        <span>The &lt; 40 MB limit applies only to dedicated Video slots. Any animated .gif placed into a Desktop or Mobile Image slot follows Shopify's &lt; 20 MB image upload limit.</span>
+      </div>
+    </section>
+
+    <section class="rules-section" aria-labelledby="rules-sec-2">
+      <div class="rules-section__head">
+        <span class="rules-num" translate="no">02</span>
+        <div>
+          <h2 id="rules-sec-2">File Naming Convention</h2>
+          <p>Use lowercase letters without accents, no spaces, and separate words with hyphens.</p>
+        </div>
+      </div>
+
+      <div class="rules-pattern-box">
+        <span class="rules-pattern-box__label">Standard Pattern</span>
+        <code class="rules-code" translate="no">[model]-[section-or-feature]-[pc|mob].[ext]</code>
+      </div>
+
+      <div class="rules-compare-grid">
+        <div class="rules-card rules-card--ok">
+          <h3>Correct Examples</h3>
+          <ul class="rules-example-list">
+            <li><code translate="no">dreame-h16-pro-steam-hero-pc.webp</code></li>
+            <li><code translate="no">dreame-h16-pro-steam-cha-sach-mob.gif</code></li>
+            <li><code translate="no">dreame-l60-pro-ultra-overview-pc.mp4</code></li>
+          </ul>
+        </div>
+        <div class="rules-card rules-card--bad">
+          <h3>Avoid</h3>
+          <ul class="rules-example-list">
+            <li>
+              <code translate="no">02 Chà sạch_VER 1.gif</code>
+              <small>Accented characters, spaces, and uppercase letters</small>
+            </li>
+            <li>
+              <code translate="no">Banner Hero Final (2).PNG</code>
+              <small>Spaces, special brackets, and unoptimized PNG</small>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="rules-section" aria-labelledby="rules-sec-3">
+      <div class="rules-section__head">
+        <span class="rules-num" translate="no">03</span>
+        <div>
+          <h2 id="rules-sec-3">Upload &amp; Alt Text Rules (Content Listing)</h2>
+          <p>Required checklist for the Content team when publishing products, landing pages, or blog posts on Shopify.</p>
+        </div>
+      </div>
+
+      <div class="rules-compare-grid">
+        <div class="rules-card">
+          <h3>Direct Shopify Upload Only</h3>
+          <ul class="rules-bullet-list">
+            <li>Upload 100% of images and videos directly via Shopify Admin → Content → Files or inside the Theme Editor.</li>
+            <li>Never copy-paste external image URLs from Haravan, Shopee, Google Drive, or other websites to avoid broken links and slow loading.</li>
+          </ul>
+        </div>
+        <div class="rules-card">
+          <h3>Alt Text for Static Images</h3>
+          <ul class="rules-bullet-list">
+            <li>Write natural, concise Vietnamese Alt text (30–90 characters) containing the product name and visual feature, without keyword stuffing.</li>
+            <li>
+              <span class="rules-tag rules-tag--ok">Good</span>
+              <span class="rules-sample" translate="no">Máy hút bụi lau sàn Dreame H16 Pro Steam làm sạch hơi nước nóng</span>
+            </li>
+            <li>
+              <span class="rules-tag rules-tag--bad">Avoid</span>
+              <span class="rules-sample" translate="no">hinh-1.webp</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="rules-section rules-layouts-section" aria-labelledby="rules-sec-layouts">
+      <h2 id="rules-sec-layouts">Check Exact Pixel Sizes by Layout</h2>
+      <div class="rules-layout-cards">
+        <a class="rules-layout-card" href="/g1/" data-hb-layout-link>
+          <span class="rules-layout-card__id" translate="no">G1</span>
+          <strong>Flagship CMS Handbook</strong>
+          <span>X50 Ultra · Blocks 1.1–6.5 &amp; metafields</span>
+        </a>
+        <a class="rules-layout-card" href="/" data-hb-layout-link>
+          <span class="rules-layout-card__id" translate="no">G2</span>
+          <strong>G2 PDP Handbook</strong>
+          <span>L60 Pro Ultra · L / D / H Series</span>
+        </a>
+        <a class="rules-layout-card" href="/g3/" data-hb-layout-link>
+          <span class="rules-layout-card__id" translate="no">G3</span>
+          <strong>G3 Layout Handbook</strong>
+          <span>Z30 · 21 reusable sections</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <div id="hb-toast" class="hb-toast" role="status" aria-live="polite"></div>
+</body>
+</html>

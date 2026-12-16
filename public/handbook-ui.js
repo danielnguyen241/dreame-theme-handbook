@@ -15,6 +15,36 @@ function initHandbook(sections) {
   if (isEmbed) {
     document.body.classList.add('is-embed');
     document.body.classList.toggle('hb-show-all', startWithSizes);
+  } else {
+    var stageWrap = document.querySelector('main.hb-stage-wrap');
+    if (stageWrap && !stageWrap.querySelector('.hb-rules-strip')) {
+      var strip = document.createElement('div');
+      strip.className = 'hb-rules-strip';
+      strip.setAttribute('role', 'region');
+      strip.setAttribute('aria-label', 'Media standards summary');
+      var rulesUrl = new URL('/rules/', location.origin);
+      if (typeof handbookLanguage !== 'undefined') {
+        rulesUrl.searchParams.set('lang', handbookLanguage.current());
+      }
+      strip.innerHTML =
+        '<div class="hb-rules-strip__inner">' +
+          '<div class="hb-rules-strip__items">' +
+            '<span class="hb-rules-strip__badge">Media Rules (PC &amp; Mobile)</span>' +
+            '<span class="hb-rules-strip__item"><strong>Image:</strong> <span>WebP &lt; 350 KB (max &lt; 20 MB, incl. GIF)</span></span>' +
+            '<span class="hb-rules-strip__sep" aria-hidden="true">·</span>' +
+            '<span class="hb-rules-strip__item"><strong>Video:</strong> <span translate="no">MP4 &lt; 40 MB</span></span>' +
+            '<span class="hb-rules-strip__sep" aria-hidden="true">·</span>' +
+            '<span class="hb-rules-strip__item"><span>Lowercase hyphenated filename</span></span>' +
+            '<span class="hb-rules-strip__sep" aria-hidden="true">·</span>' +
+            '<span class="hb-rules-strip__item"><span>Direct Shopify upload + Alt text</span></span>' +
+          '</div>' +
+          '<a class="hb-rules-strip__link" href="' + rulesUrl.pathname + rulesUrl.search + '" data-hb-layout-link>Full rules →</a>' +
+        '</div>';
+      stageWrap.prepend(strip);
+      if (typeof handbookLanguage !== 'undefined') {
+        handbookLanguage.localize(strip);
+      }
+    }
   }
 
   // Ensure toast element exists
