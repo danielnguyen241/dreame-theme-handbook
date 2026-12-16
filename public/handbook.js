@@ -129,9 +129,11 @@ document.querySelectorAll('[data-dpdp-m22]').forEach(function(sec) {
   if (slides.length < 2) return;
   var cur = 0;
 
+  var hasFullBg = !!sec.querySelector('[data-m22-fullbg]');
+
   function go(idx) {
     cur = Math.max(0, Math.min(slides.length - 1, idx));
-    sec.classList.toggle('is-full-bg', cur === 0);
+    if (hasFullBg) sec.classList.toggle('is-full-bg', cur === 0);
     slides.forEach(function(s, i) { s.classList.toggle('is-active', i === cur); });
     dots.forEach(function(d, i) { d.classList.toggle('is-active', i === cur); });
     if (prev) prev.disabled = cur === 0;
@@ -430,12 +432,9 @@ initHandbook([
       ]
     },
     {
-      sel: '.dpdp-m22', id: 'G2-11', name: 'M22 · Feature Slider (3 Slides)', req: false, meta: '3 slides + 2 icons',
+      sel: '.dpdp-m22', id: 'G2-11', name: 'M22 · Feature Slider (3 Slides)', req: false, meta: '3600×1800 / 1028×514',
       specs: [
-        { sel: '.dpdp-m22__slide:nth-child(1)', slot: 'Slide 1 background', pc: '5120 × 2160', mb: '776 × 2168', fmt: 'Image' },
-        { sel: '.dpdp-m22__slide:nth-child(2), .dpdp-m22__slide:nth-child(3)', slot: 'Slides 2–3', pc: '3600 × 1800', mb: '1028 × 514', fmt: 'Image' },
-        { sel: '.dpdp-m22__icon-item:nth-child(1)', slot: 'SideReach icon', pc: '264 × 264', mb: '264 × 264', fmt: 'Image', sm: true },
-        { sel: '.dpdp-m22__icon-item:nth-child(2)', slot: 'MopExtend icon', pc: '272 × 248', mb: '272 × 248', fmt: 'Image', sm: true }
+        { sel: '.dpdp-m22__slide', slot: 'Slide image (×3)', pc: '3600 × 1800', mb: '1028 × 514', fmt: 'Image' }
       ]
     },
     {

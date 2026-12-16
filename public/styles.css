@@ -1297,6 +1297,14 @@
   inset: 0;
 }
 
+.dpdp-m22__slide-media picture,
+.dpdp-m22__slide-media picture > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .dpdp-m22__features {
   position: absolute;
   top: 0;
@@ -3090,6 +3098,8 @@
   .dpdp-m22__slide-media picture > img {
     width: 100% !important;
     height: auto !important;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
   }
 }
 
